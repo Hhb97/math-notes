@@ -1,7 +1,7 @@
-// 大学数学学习目录：面向高中毕业生，按「衔接 → 核心 → 题型」组织
+// 大学数学学习目录：面向高中毕业生，按「衔接 → 核心 → 题型 → 进阶」组织
 window.NAV = [
   {
-    id: 'gaoshu', title: '高等数学', desc: '从高中函数与极限直觉出发，走向导数、积分、级数与微分方程',
+    id: 'gaoshu', title: '高等数学', desc: '从高中函数与极限直觉出发，走向导数、积分、级数与进阶分析',
     children: [
       { title: '入门衔接', children: [
         { title: '从高中数学到大学数学：变了什么', path: 'gaoshu/bridge' },
@@ -19,11 +19,18 @@ window.NAV = [
         { title: '级数与幂级数', path: 'gaoshu/series' },
         { title: '微分方程入门', path: 'gaoshu/ode' },
         { title: '高数题型地图', path: 'gaoshu/map' }
+      ]},
+      { title: '进阶专题', children: [
+        { title: '极限的严格语言：ε-N 与 ε-δ', path: 'gaoshu/epsilon' },
+        { title: '方向导数、梯度与拉格朗日乘数', path: 'gaoshu/gradient' },
+        { title: '重积分：二重与三重积分', path: 'gaoshu/multiple-integral' },
+        { title: '曲线积分与曲面积分：场论三定理', path: 'gaoshu/curve-surface' },
+        { title: '傅里叶级数', path: 'gaoshu/fourier' }
       ]}
     ]
   },
   {
-    id: 'xiandai', title: '线性代数', desc: '从解方程组出发，理解行列式、矩阵、向量空间与特征值',
+    id: 'xiandai', title: '线性代数', desc: '从解方程组出发，走向向量空间、特征值、二次型与矩阵分解',
     children: [
       { title: '入门衔接', children: [
         { title: '线性代数在学什么：从方程组开始', path: 'xiandai/bridge' },
@@ -39,11 +46,18 @@ window.NAV = [
       { title: '进阶主题', children: [
         { title: '特征值与特征向量', path: 'xiandai/eigen' },
         { title: '线代题型地图', path: 'xiandai/map' }
+      ]},
+      { title: '进阶专题', children: [
+        { title: '内积空间与施密特正交化', path: 'xiandai/inner-product' },
+        { title: '二次型与正定矩阵', path: 'xiandai/quadratic' },
+        { title: '线性变换与矩阵表示', path: 'xiandai/linear-transform' },
+        { title: '相似变换与 Jordan 标准形', path: 'xiandai/jordan' },
+        { title: '奇异值分解 SVD', path: 'xiandai/svd' }
       ]}
     ]
   },
   {
-    id: 'lisan', title: '离散数学', desc: '从逻辑与集合入手，走进关系、图论、计数与递推',
+    id: 'lisan', title: '离散数学', desc: '从逻辑与集合入手，走向图论、计数、证明方法与代数结构',
     children: [
       { title: '逻辑与集合', children: [
         { title: '离散数学在学什么：和连续数学有什么不同', path: 'lisan/bridge' },
@@ -58,11 +72,18 @@ window.NAV = [
         { title: '组合计数', path: 'lisan/count' },
         { title: '递推关系', path: 'lisan/recurrence' },
         { title: '离散题型地图', path: 'lisan/map' }
+      ]},
+      { title: '进阶专题', children: [
+        { title: '证明方法：归纳、反证与构造', path: 'lisan/proof' },
+        { title: '偏序、格与布尔代数', path: 'lisan/lattice' },
+        { title: '图的矩阵、连通性与最短路', path: 'lisan/graph-advanced' },
+        { title: '二分图匹配与网络流', path: 'lisan/network' },
+        { title: '生成函数与递推求解', path: 'lisan/generating' }
       ]}
     ]
   },
   {
-    id: 'gailv', title: '概率论', desc: '从随机事件与古典概型出发，走向分布、数字特征与极限定理',
+    id: 'gailv', title: '概率论', desc: '从随机事件与古典概型出发，走向多维分布、条件期望与随机过程',
     children: [
       { title: '入门衔接', children: [
         { title: '概率论在学什么：从频率到概率', path: 'gailv/bridge' },
@@ -79,6 +100,13 @@ window.NAV = [
         { title: '联合分布与边缘分布', path: 'gailv/joint' },
         { title: '大数定律与中心极限定理：直觉版', path: 'gailv/lln' },
         { title: '概率题型地图', path: 'gailv/map' }
+      ]},
+      { title: '进阶专题', children: [
+        { title: '随机变量的变换与多维分布', path: 'gailv/transform' },
+        { title: '条件期望', path: 'gailv/conditional-expect' },
+        { title: '矩母函数与特征函数', path: 'gailv/mgf' },
+        { title: '数理统计入门：估计与检验', path: 'gailv/inference' },
+        { title: '随机过程入门：马尔可夫链', path: 'gailv/markov' }
       ]}
     ]
   }
