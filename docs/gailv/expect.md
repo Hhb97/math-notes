@@ -80,6 +80,48 @@ answer: 概率不超过 $4/9\approx0.444$
 > [!CAUTION] 方差里常数项会消失
 > $D(X+b)=D(X)$，因为平移不改变波动。但 $D(aX)=a^2D(X)$，系数要平方。
 
+
+## 四、期望的线性性不需要独立
+
+这是概率里最好用的性质，也是被误解最多的：
+
+```math
+label: 线性性（无条件成立）
+E(aX+bY+c)=aE(X)+bE(Y)+c
+```
+
+无论 $X,Y$ 是否独立都成立。但方差没有这种性质：
+
+```math
+label: 方差的可加性需要不相关
+D(X\pm Y)=D(X)+D(Y)\pm2\operatorname{Cov}(X,Y);\qquad
+X,Y\text{ 独立}\Rightarrow D(X\pm Y)=D(X)+D(Y)
+```
+
+```math
+label: 计算方差的两个公式
+D(X)=E(X^2)-\big[E(X)\big]^2;\qquad
+\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)
+```
+
+```example
+title: 用线性性秒解「配对问题」
+step: $n$ 封信随机装进 $n$ 个信封，求装对的期望封数
+step: 令 $X_i$ 表示第 $i$ 封是否装对，$E(X_i)=1/n$
+step: $E(\sum X_i)=\sum E(X_i)=n\cdot\frac1n=1$
+answer: 无论 $n$ 多大，平均装对 1 封
+```
+
+- 期望是「加权平均」，不是「最可能值」。
+- 相关系数 $\rho=\dfrac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}\in[-1,1]$，只衡量线性相关。
+
+
+## 五、自测清单
+
+- [ ] 能用线性性算「配对问题」的期望，并解释为什么不需要独立
+- [ ] 能说出方差可加的条件，并举一个「独立但非线性」的例子说明仍然可加
+- [ ] 能用 $D(X)=E(X^2)-[E(X)]^2$ 计算方差
+
 ```quiz
 choice | 若 $Y=2X+3$，则 $D(Y)=$ | $2D(X)+3$ ;; $2D(X)$ ;; $4D(X)$ ;; $4D(X)+3$ | C | 常数不影响方差，系数要平方。
 blank | 方差的计算公式 $D(X)=$ | $E(X^2)-[E(X)]^2$ ;; E(X^2)-(E(X))^2 | 这是常用计算公式。

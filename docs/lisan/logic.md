@@ -77,6 +77,46 @@ p\to q\Leftrightarrow\neg p\lor q,\qquad \neg(p\to q)\Leftrightarrow p\land\neg 
 > [!CAUTION] 否定蕴含时别写错
 > $\neg(p\to q)$ 等价于 $p\land\neg q$，不是 $\neg p\to\neg q$。这是考试高频错误。
 
+
+## 四、等值演算的三步套路
+
+判断两个命题公式是否等值，不用列真值表，按固定三步变形即可：
+
+1. **消去 $\to$ 和 $\leftrightarrow$**：$p\to q\equiv\neg p\vee q$；
+2. **把否定往里推**（德摩根）：$\neg(p\wedge q)\equiv\neg p\vee\neg q$；
+3. **用分配律、吸收律、幂等律化简**。
+
+```math
+label: 六条必背等值式
+p\to q\equiv\neg p\vee q;\qquad
+\neg(p\wedge q)\equiv\neg p\vee\neg q;\qquad
+p\vee(p\wedge q)\equiv p;\qquad
+p\wedge(p\vee q)\equiv p;\qquad
+p\vee\neg p\equiv\mathbf{T};\qquad
+p\wedge\neg p\equiv\mathbf{F}
+```
+
+```example
+title: 证明 $(p\to q)\to p$ 与 $p$ 不等值
+step: $(p\to q)\to p\equiv\neg(\neg p\vee q)\vee p$
+step: 德摩根：$(p\wedge\neg q)\vee p$
+step: 吸收律：$\equiv p$
+answer: 其实等值——吸收律常常能把「看起来复杂」的式子直接吃掉
+```
+
+> [!CAUTION] 蕴含的真值表反直觉
+> $p\to q$ 只在 $p$ 真 $q$ 假时为假。所以「若 2+2=5，则月亮是奶酪」是真命题——前提为假时，蕴含恒真。
+
+- 判断重言式：化简到只剩 $\mathbf{T}$；或找反例赋值。
+- 逻辑等价与「值相等」是一回事，可以放心地做代数变形。
+
+
+## 五、自测清单
+
+- [ ] 能把含 $\to$、$\leftrightarrow$ 的公式化成只剩 $\neg,\wedge,\vee$ 的形式
+- [ ] 能用吸收律把 $(p\wedge\neg q)\vee p$ 化简成 $p$
+- [ ] 能解释为什么前提为假时蕴含式恒真
+
 ```quiz
 choice | 当 $p$ 为真、$q$ 为假时，$p\to q$ 的真值是 | 真 ;; 假 ;; 不确定 ;; 取决于上下文 | B | 蕴含式只有前件真后件假时为假。
 blank | $\neg(p\lor q)$ 等值于 | $\neg p\land\neg q$ ;; 非p且非q | 德摩根律。

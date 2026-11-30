@@ -5,8 +5,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var content = $('content'), navEl = $('nav'), tocEl = $('toc'), docHead = $('docHead'), practiceEl = $('practice');
   var SITE = '大学数学笔记 · 从高中到大学';
-  var CAT_EN = { gaoshu: 'CALCULUS', xiandai: 'LINEAR ALGEBRA', lisan: 'DISCRETE MATH', gailv: 'PROBABILITY' };
-  var CAT_ICON = { gaoshu: '∫', xiandai: 'A', lisan: '∈', gailv: 'P' };
+  var CAT_EN = { gaoshu: 'CALCULUS', xiandai: 'LINEAR ALGEBRA', lisan: 'DISCRETE MATH', gailv: 'PROBABILITY', applied: 'PRACTICE' };
+  var CAT_ICON = { gaoshu: '∫', xiandai: 'A', lisan: '∈', gailv: 'P', applied: '≈' };
 
   var cache = {}, pages = [], byPath = {}, current = { path: null }, spy = null;
   var quizIndex = null, quizReady = null, quizById = null;
@@ -103,11 +103,19 @@
     return { meta: meta, body: md.slice(m[0].length) };
   }
 
+  // 行内公式里的 < 会破坏 HTML 结构，渲染前统一替换成 \lt
+  function guardMath(md) {
+    return md.replace(/\$[^$\n]{1,200}\$/g, function (m) {
+      return m.replace(/</g, '\\lt ');
+    });
+  }
+
   var BLOCK = {
     math: function (code) {
       var lines = code.split(/\r?\n/), label = '';
       if (/^label\s*:/.test(lines[0])) { label = lines.shift().replace(/^label\s*:\s*/, ''); }
-      var body = lines.join('\n').trim();
+      // 裸 < 会被浏览器当成标签开头，公式里的 < 一律写成 \lt
+      var body = lines.join('\n').trim().replace(/</g, '\\lt ');
       if (!/^\$\$/.test(body)) body = '$$\n' + body + '\n$$';
       return '<div class="math-block">' + (label ? '<span class="math-label">' + esc(label) + '</span>' : '') + body + '</div>';
     },
@@ -131,7 +139,14 @@
         (steps.length ? '<ol>' + steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>' : '') +
         (answer ? '<div class="answer">' + answer + '</div>' : '') + '</div>';
     },
-    quiz: function () { return ''; }
+    quiz: function () { return ''; },
+    svg: function (code) {
+      var caption = '', lines = code.split(/\r?\n/);
+      if (/^caption\s*:/.test(lines[0])) { caption = lines.shift().replace(/^caption\s*:\s*/, ''); }
+      var svg = lines.join('\n').trim();
+      if (!/^<svg/.test(svg)) return '';
+      return '<div class="diagram">' + svg + (caption ? '<div class="diagram-cap">' + esc(caption) + '</div>' : '') + '</div>';
+    }
   };
 
   marked.use({ gfm: true, renderer: {
@@ -479,7 +494,7 @@
     fetchDoc(path).then(function (md) {
       if (current.path !== path) return;
       var fm = parseFront(md);
-      content.innerHTML = marked.parse(fm.body);
+      content.innerHTML = marked.parse(guardMath(fm.body));
       enhance(path);
       buildCrumbs(p);
       if (p) {
@@ -503,6 +518,47 @@
     });
   }
   window.addEventListener('hashchange', route);
+
+  /* ================= 图形放大 ================= */
+  var zoomEl = null;
+  function closeZoom() {
+    if (!zoomEl) return;
+    zoomEl.classList.remove('on');
+    document.body.classList.remove('zoomed');
+    var el = zoomEl;
+    zoomEl = null;
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 170);
+  }
+  function openZoom(svg) {
+    if (!zoomEl) {
+      zoomEl = document.createElement('div');
+      zoomEl.className = 'svg-zoom';
+      zoomEl.innerHTML = '<div class="svg-zoom-box"><button type="button" class="svg-zoom-close" aria-label="关闭">×</button>' +
+        '<div class="svg-zoom-body"></div><div class="svg-zoom-hint">点击空白处或按 Esc 关闭</div></div>';
+      document.body.appendChild(zoomEl);
+      zoomEl.addEventListener('click', function (e) {
+        if (e.target.closest('.svg-zoom-close')) { closeZoom(); return; }
+        if (!e.target.closest('svg')) closeZoom();
+      });
+    }
+    var body = zoomEl.querySelector('.svg-zoom-body');
+    var clone = svg.cloneNode(true);
+    clone.removeAttribute('width');
+    clone.removeAttribute('height');
+    body.innerHTML = '';
+    body.appendChild(clone);
+    requestAnimationFrame(function () {
+      zoomEl.classList.add('on');
+      document.body.classList.add('zoomed');
+    });
+  }
+  content.addEventListener('click', function (e) {
+    var svg = e.target.closest ? e.target.closest('.diagram svg') : null;
+    if (svg) openZoom(svg);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && zoomEl) closeZoom();
+  }, true);
 
   function updateProgress() {
     var d = document.documentElement, max = d.scrollHeight - d.clientHeight;

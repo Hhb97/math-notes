@@ -20,6 +20,33 @@ tags: [曲线积分, 曲面积分, 场论]
 注意 | 参数化 | 把曲线写成 $x=x(t),y=y(t)$，化为定积分计算
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608 169.42" width="608" height="169.42" style="max-width:608px"><g transform="translate(-4,-17.8)"><rect x="20" y="66" width="152" height="74" rx="9" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/></g>
+<g transform="translate(-4,-17.8)"><text x="96" y="101" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">格林公式</text></g>
+<g transform="translate(-4,-17.8)"><text x="96" y="117" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">平面区域 ↔ 边界曲线</text></g>
+<g transform="translate(-4,-17.8)"><rect x="232" y="66" width="152" height="74" rx="9" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/></g>
+<g transform="translate(-4,-17.8)"><text x="308" y="101" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">斯托克斯公式</text></g>
+<g transform="translate(-4,-17.8)"><text x="308" y="117" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">曲面 ↔ 边界曲线</text></g>
+<g transform="translate(-4,-17.8)"><rect x="444" y="66" width="152" height="74" rx="9" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/></g>
+<g transform="translate(-4,-17.8)"><text x="520" y="101" font-size="13" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">高斯公式</text></g>
+<g transform="translate(-4,-17.8)"><text x="520" y="117" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">体积 ↔ 闭曲面</text></g>
+<g transform="translate(-4,-17.8)"><line x1="176" y1="104" x2="220" y2="104" stroke="var(--muted)" stroke-width="1.7" stroke-linecap="round"/></g>
+<g transform="translate(-4,-17.8)"><path d="M 226 104 L 218.57 106.97 L 218.57 101.03 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-4,-17.8)"><line x1="388" y1="104" x2="432" y2="104" stroke="var(--muted)" stroke-width="1.7" stroke-linecap="round"/></g>
+<g transform="translate(-4,-17.8)"><path d="M 438 104 L 430.57 106.97 L 430.57 101.03 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-4,-17.8)"><text x="201" y="96" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="middle">升一维</text></g>
+<g transform="translate(-4,-17.8)"><text x="413" y="96" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="middle">再升一维</text></g>
+<g transform="translate(-4,-17.8)"><text x="20" y="44" font-size="12" fill="var(--text)" stroke="none" text-anchor="start" font-weight="600">同一件事：区域内部的「旋度 / 散度」总和，等于边界上的「环量 / 通量」</text></g>
+<g transform="translate(-4,-17.8)"><text x="20" y="168" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">记忆口诀：边界上的积分 = 内部导数的积分；维数越高，边界越低一维</text></g></svg>
+```
+
+
+
+
+
+
+
+
 ```math
 label: 第二型曲线积分的参数化
 \int_L P\,dx+Q\,dy=\int_a^b\big(P(x(t),y(t))x'(t)+Q(x(t),y(t))y'(t)\big)dt
@@ -75,6 +102,44 @@ label: 势函数与积分
 
 > [!CAUTION] 单连通条件不能漏
 > 区域有洞时，$Q_x=P_y$ 不一定推出路径无关。经典反例是 $\frac{-y}{x^2+y^2}dx+\frac{x}{x^2+y^2}dy$ 在原点外的区域。
+
+
+## 四、方向与定向：最容易丢分的地方
+
+三大定理的公式好背，错几乎都错在**方向**上：
+
+```defs
+格林 | 正向边界 | 沿边界走时区域在左侧（逆时针）
+斯托克斯 | 右手法则 | 右手四指沿曲线方向，拇指指向曲面法向
+高斯 | 外法向 | 闭曲面一律取外侧
+```
+
+```math
+label: 三定理的统一形式
+\int_{\partial\Omega}\omega=\int_{\Omega}d\omega
+```
+
+这个统一形式说明它们其实是同一个定理在不同维数下的样子：**边界上的积分 = 内部的导数积分**。
+
+保守场的四条等价命题，做题时按需取用：
+
+- 环量 $\oint_L \mathbf{F}\cdot d\mathbf{r}=0$ 对任意闭曲线成立；
+- 路径积分与路径无关；
+- 存在势函数 $u$ 使 $\mathbf{F}=\nabla u$；
+- $\nabla\times\mathbf{F}=\mathbf{0}$（单连通区域内）。
+
+> [!CAUTION] 区域的连通性
+> 「旋度为零 ⟹ 保守」要求区域单连通。$\mathbf{F}=\left(\dfrac{-y}{x^2+y^2},\dfrac{x}{x^2+y^2}\right)$ 在挖掉原点的区域里旋度为零，但绕原点一圈的环量是 $2\pi$。
+
+- 算之前先画图，标清法向与曲线方向。
+- 遇到不闭的曲线，补一段直线使其闭合，再用格林公式减去补上的部分。
+
+
+## 五、自测清单
+
+- [ ] 能分别说出格林、斯托克斯、高斯公式对方向/定向的约定
+- [ ] 能把保守场的四条等价命题互相推导
+- [ ] 能解释为什么「旋度为零」在挖洞区域推不出保守
 
 ```quiz
 choice | 格林公式把闭曲线积分转化为什么 | 二重积分 ;; 三重积分 ;; 曲线积分 ;; 曲面积分 | A | 格林公式把平面闭曲线积分化为区域上的二重积分。

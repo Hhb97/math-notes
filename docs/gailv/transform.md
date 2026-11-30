@@ -71,6 +71,45 @@ f_{X+Y}(z)=\int_{-\infty}^{+\infty}f_X(x)f_Y(z-x)\,dx
 > [!CAUTION] 别忘记雅可比的倒数方向
 > 从 $(x,y)$ 变到 $(u,v)$ 时密度乘的是 $\left|\partial(x,y)/\partial(u,v)\right|$，不是它的倒数。写反会导致结果差平方倍。
 
+
+## 四、变量变换的两种算法
+
+求 $Y=g(X)$ 的分布，有两条路：
+
+```defs
+分布函数法 | 先写 $F_Y(y)=P(g(X)\le y)$，解不等式 | 万能，单调性不要求
+密度变换法 | $f_Y(y)=f_X\big(g^{-1}(y)\big)\left|\dfrac{d}{dy}g^{-1}(y)\right|$ | 快，要求 $g$ 单调可导
+```
+
+多维情形要乘雅可比行列式：
+
+```math
+label: 二维变换
+f_{U,V}(u,v)=f_{X,Y}\big(x(u,v),y(u,v)\big)\,\big|J\big|,\qquad
+J=\frac{\partial(x,y)}{\partial(u,v)}
+```
+
+```example
+title: 和的分布就是卷积
+step: $Z=X+Y$，令 $U=X$，$V=X+Y$
+step: 反解 $x=u,\ y=v-u$，$|J|=1$
+step: 对 $u$ 积分消去
+answer: $f_Z(z)=\displaystyle\int f_{X,Y}(u,z-u)\,du$
+```
+
+> [!TIP] max / min 有捷径
+> $P(\max\le t)=\prod P(X_i\le t)$，$P(\min>t)=\prod P(X_i>t)$。独立同分布时直接套，不用求密度。
+
+- 变换前先确定 $Y$ 的取值范围，这是最容易漏的一步。
+- 非单调变换（如 $Y=X^2$）用分布函数法更安全。
+
+
+## 五、自测清单
+
+- [ ] 能用分布函数法求 $Y=X^2$ 的密度
+- [ ] 能写出二维变换的雅可比公式并解释它的作用
+- [ ] 能用 $P(\max\le t)=\prod F(t)$ 快速求极值分布
+
 ```quiz
 choice | $Y=aX+b$（$a>0$）时，$Y$ 的方差是 | $aD(X)+b$ ;; $aD(X)$ ;; $a^2D(X)$ ;; $a^2D(X)+b$ | C | 平移不影响方差，系数平方。
 blank | 二维变换中需要计算的偏导行列式称为 | 雅可比行列式 ;; Jacobian | 密度变换要乘它的绝对值。

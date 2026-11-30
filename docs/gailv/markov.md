@@ -20,6 +20,48 @@ tags: [随机过程, 马尔可夫链, 进阶]
 定义 | 转移矩阵 | 由 $p_{ij}$ 组成的矩阵，每行元素和为 1
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364.58 282.22" width="364.58" height="282.22" style="max-width:364.58px"><g transform="translate(-24,-9)"><circle cx="66" cy="118" r="21" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/></g>
+<g transform="translate(-24,-9)"><text x="66" y="123" font-size="13.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">晴</text></g>
+<g transform="translate(-24,-9)"><circle cx="306" cy="46" r="21" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/></g>
+<g transform="translate(-24,-9)"><text x="306" y="51" font-size="13.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">阴</text></g>
+<g transform="translate(-24,-9)"><circle cx="306" cy="208" r="21" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/></g>
+<g transform="translate(-24,-9)"><text x="306" y="213" font-size="13.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">雨</text></g>
+<g transform="translate(-24,-9)"><line x1="93.49" y1="119.15" x2="276.74" y2="64.17" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(-24,-9)"><path d="M 281.77 62.67 L 276.29 67.02 L 274.79 62.05 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-24,-9)"><line x1="278.51" y1="44.85" x2="95.26" y2="99.83" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(-24,-9)"><path d="M 90.23 101.33 L 95.71 96.98 L 97.21 101.95 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-24,-9)"><line x1="87.18" y1="135.56" x2="271.71" y2="204.75" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(-24,-9)"><path d="M 276.62 206.6 L 269.62 206.74 L 271.45 201.88 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-24,-9)"><line x1="284.82" y1="190.44" x2="100.29" y2="121.25" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(-24,-9)"><path d="M 95.38 119.4 L 102.38 119.26 L 100.55 124.12 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-24,-9)"><line x1="294" y1="72" x2="294" y2="174.75" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(-24,-9)"><path d="M 294 180 L 291.4 173.5 L 296.6 173.5 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-24,-9)"><line x1="318" y1="182" x2="318" y2="79.25" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(-24,-9)"><path d="M 318 74 L 320.6 80.5 L 315.4 80.5 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-24,-9)"><rect x="178.39" y="75.78" width="26" height="18" rx="9" fill="var(--surface)" stroke="none"/></g>
+<g transform="translate(-24,-9)"><text x="191.39" y="90.78" font-size="10.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">0.5</text></g>
+<g transform="translate(-24,-9)"><rect x="167.61" y="60.22" width="26" height="18" rx="9" fill="var(--surface)" stroke="none"/></g>
+<g transform="translate(-24,-9)"><text x="180.61" y="75.22" font-size="10.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">0.3</text></g>
+<g transform="translate(-24,-9)"><rect x="172.69" y="158.5" width="26" height="18" rx="9" fill="var(--surface)" stroke="none"/></g>
+<g transform="translate(-24,-9)"><text x="185.69" y="173.5" font-size="10.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">0.2</text></g>
+<g transform="translate(-24,-9)"><rect x="173.31" y="139.5" width="26" height="18" rx="9" fill="var(--surface)" stroke="none"/></g>
+<g transform="translate(-24,-9)"><text x="186.31" y="154.5" font-size="10.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">0.4</text></g>
+<g transform="translate(-24,-9)"><rect x="281" y="94.72" width="26" height="18" rx="9" fill="var(--surface)" stroke="none"/></g>
+<g transform="translate(-24,-9)"><text x="294" y="109.72" font-size="10.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">0.7</text></g>
+<g transform="translate(-24,-9)"><rect x="305" y="96.72" width="26" height="18" rx="9" fill="var(--surface)" stroke="none"/></g>
+<g transform="translate(-24,-9)"><text x="318" y="111.72" font-size="10.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">0.6</text></g>
+<g transform="translate(-24,-9)"><text x="40" y="40" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="start">这里只画状态间的转移，自环（留在原地）从略</text></g>
+<g transform="translate(-24,-9)"><text x="40" y="272" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">每一行三个转移概率之和为 1；矩阵 P 的每行元素加起来等于 1</text></g></svg>
+```
+
+
+
+
+
+
+
+
 ```math
 label: 一步转移矩阵
 P=(p_{ij}),\qquad p_{ij}\ge0,\quad \sum_j p_{ij}=1
@@ -71,6 +113,39 @@ u_i=P(\text{最终被某吸收态吸收}\mid X_0=i)
 
 > [!CAUTION] 稳态不一定存在
 > 周期为 2 的链可能在两个分布间来回震荡，不收敛到单一稳态。做题前先检查不可约与周期性。
+
+
+## 四、平稳分布怎么求
+
+马尔可夫链的长期行为由平稳分布刻画：$\boldsymbol{\pi}=\boldsymbol{\pi}P$，且 $\sum\pi_i=1$。
+
+```math
+label: 平稳分布的两个条件
+\boldsymbol{\pi}P=\boldsymbol{\pi};\qquad \sum_i\pi_i=1
+```
+
+求解步骤固定：把 $\boldsymbol{\pi}P=\boldsymbol{\pi}$ 写成 $(\boldsymbol{\pi}(P-I)=\mathbf{0})$，解线性方程组，再用归一化条件定出唯一解。
+
+```example
+title: 两状态链的平稳分布
+step: $P=\begin{pmatrix}0.8&0.2\\0.4&0.6\end{pmatrix}$
+step: 设 $\pi=(\pi_1,\pi_2)$，方程 $0.2\pi_1=0.4\pi_2$
+step: 结合 $\pi_1+\pi_2=1$
+answer: $\pi=(2/3,\ 1/3)$
+```
+
+> [!TIP] 细致平衡是充分条件
+> 若存在 $\pi$ 使 $\pi_i p_{ij}=\pi_j p_{ji}$（可逆链），则 $\pi$ 就是平稳分布，且不用解方程组——这是 MCMC 采样的理论基础。
+
+- 平稳分布存在不唯一（多个闭类时）；不可约且非周期时极限分布就是平稳分布。
+- 转移矩阵每行和为 1，检查这个能抓住大多数建模错误。
+
+
+## 五、自测清单
+
+- [ ] 能由 $\pi P=\pi$ 与归一化条件解出平稳分布
+- [ ] 能说明细致平衡条件为什么能推出平稳分布
+- [ ] 能判断一条链是否不可约、是否周期
 
 ```quiz
 choice | 转移矩阵每一行的元素之和等于 | 0 ;; 1 ;; 状态数 ;; 不一定 | B | 每行是从某状态出发的概率分布。

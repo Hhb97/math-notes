@@ -149,6 +149,43 @@ kbd { font:500 11px/1 var(--mono,monospace); padding:3px 5px; border-radius:5px;
 .prose p, .prose ul, .prose ol { margin:.9em 0; }
 .prose ul, .prose ol { padding-left:1.5em; }
 .prose li { margin:.35em 0; }
+/* 自测清单：去掉圆点，让方框与文字悬挂对齐 */
+.prose ul:has(> li > input[type=checkbox]) { list-style:none; padding-left:.1em; }
+.prose ul:has(> li > input[type=checkbox]) > li { position:relative; padding-left:1.65em; }
+.prose ul:has(> li > input[type=checkbox]) > li > input[type=checkbox] {
+  position:absolute; left:0; top:.45em; width:13px; height:13px; margin:0;
+  accent-color:var(--accent); cursor:pointer;
+}
+
+/* ============ 图形块 ============ */
+.diagram {
+  margin:1.5em 0; padding:16px 18px 10px; border:1px solid var(--border);
+  border-radius:14px; background:var(--surface); color:var(--text);
+  display:flex; flex-direction:column; align-items:center; box-shadow:var(--shadow-sm);
+}
+.diagram svg { width:100%; max-width:100%; height:auto; display:block; cursor:zoom-in; }
+.diagram svg text { font-family:var(--font); fill:currentColor; }
+.diagram .diagram-cap { margin-top:10px; font-size:12.5px; color:var(--muted); text-align:center; }
+.diagram:hover { border-color:var(--border-strong); }
+
+.svg-zoom {
+  position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center;
+  padding:24px; background:rgba(12,16,32,.58); backdrop-filter:blur(3px);
+  opacity:0; transition:opacity .16s ease;
+}
+.svg-zoom.on { opacity:1; }
+.svg-zoom-box {
+  position:relative; width:min(94vw,1160px); max-height:90vh; overflow:auto;
+  padding:26px 24px 14px; background:var(--surface); border-radius:16px; box-shadow:var(--shadow-lg);
+}
+.svg-zoom-box svg { width:100%; height:auto; display:block; }
+.svg-zoom-close {
+  position:absolute; top:8px; right:10px; width:30px; height:30px; border:0; border-radius:8px;
+  background:var(--surface-2); color:var(--text-2); font-size:17px; line-height:1; cursor:pointer;
+}
+.svg-zoom-close:hover { background:var(--surface-3); }
+.svg-zoom-hint { margin-top:10px; text-align:center; font-size:12px; color:var(--muted); }
+body.zoomed { overflow:hidden; }
 .prose strong { font-weight:680; color:var(--text); }
 .prose blockquote { margin:1.3em 0; padding:.7em 1.1em; border-left:3px solid var(--border-strong); background:var(--surface-2); border-radius:0 10px 10px 0; color:var(--text-2); }
 .prose blockquote > :first-child { margin-top:0; }

@@ -20,6 +20,38 @@ tags: [偏序, 格, 布尔代数]
 注意 | 典型例子 | 整除关系、集合包含关系都是偏序
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 314.22" width="308" height="314.22" style="max-width:308px"><g transform="translate(-10,-5)"><line x1="150" y1="34" x2="72" y2="116" stroke="var(--border-strong)" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(-10,-5)"><line x1="150" y1="34" x2="150" y2="116" stroke="var(--border-strong)" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(-10,-5)"><line x1="72" y1="116" x2="104" y2="196" stroke="var(--border-strong)" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(-10,-5)"><line x1="150" y1="116" x2="104" y2="196" stroke="var(--border-strong)" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(-10,-5)"><line x1="150" y1="116" x2="196" y2="196" stroke="var(--border-strong)" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(-10,-5)"><line x1="104" y1="196" x2="150" y2="268" stroke="var(--border-strong)" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(-10,-5)"><line x1="196" y1="196" x2="150" y2="268" stroke="var(--border-strong)" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(-10,-5)"><circle cx="150" cy="34" r="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/></g>
+<g transform="translate(-10,-5)"><text x="150" y="38" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">12</text></g>
+<g transform="translate(-10,-5)"><circle cx="72" cy="116" r="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6"/></g>
+<g transform="translate(-10,-5)"><text x="72" y="120" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">4</text></g>
+<g transform="translate(-10,-5)"><circle cx="150" cy="116" r="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6"/></g>
+<g transform="translate(-10,-5)"><text x="150" y="120" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">6</text></g>
+<g transform="translate(-10,-5)"><circle cx="104" cy="196" r="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6"/></g>
+<g transform="translate(-10,-5)"><text x="104" y="200" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">2</text></g>
+<g transform="translate(-10,-5)"><circle cx="196" cy="196" r="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6"/></g>
+<g transform="translate(-10,-5)"><text x="196" y="200" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">3</text></g>
+<g transform="translate(-10,-5)"><circle cx="150" cy="268" r="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/></g>
+<g transform="translate(-10,-5)"><text x="150" y="272" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">1</text></g>
+<g transform="translate(-10,-5)"><text x="214" y="32" font-size="10.5" fill="var(--accent)" stroke="none" text-anchor="start">12 = 最大元</text></g>
+<g transform="translate(-10,-5)"><text x="232" y="276" font-size="10.5" fill="var(--accent)" stroke="none" text-anchor="start">1 = 最小元</text></g>
+<g transform="translate(-10,-5)"><text x="26" y="300" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">哈斯图省掉自反与传递的边，只画「紧邻」的覆盖关系</text></g></svg>
+```
+
+
+
+
+
+
+
+
 ```math
 label: 偏序的三条件
 a\preceq a;\quad a\preceq b\ \text{且}\ b\preceq a\Rightarrow a=b;\quad a\preceq b\ \text{且}\ b\preceq c\Rightarrow a\preceq c
@@ -78,6 +110,46 @@ answer: 幂集构成一个布尔代数
 
 > [!CAUTION] 偏序图不是哈斯图
 > 哈斯图要去掉自环和可由传递推出的边，只保留「覆盖」关系。画满所有边会让图难以辨认。
+
+
+## 四、从偏序到布尔代数
+
+三层结构依次加强：
+
+```defs
+偏序集 | 有自反、反对称、传递的关系 | 哈斯图表示
+格 | 任意两元素都有上确界与下确界 | $\vee$、$\wedge$ 封闭
+布尔代数 | 有补分配格 | 可对应逻辑运算与集合运算
+```
+
+```math
+label: 格的分配律与补元
+a\wedge(b\vee c)=(a\wedge b)\vee(a\wedge c);\qquad
+a\vee a'=\mathbf{1},\quad a\wedge a'=\mathbf{0}
+```
+
+判定口诀：**先画哈斯图，再看「任意两点有没有最近公共上界、最远公共下界」**。有，就是格；再检查分配律，成立才是分配格。
+
+```example
+title: 幂集格是布尔代数
+step: 取 $X=\{1,2\}$，$\mathcal{P}(X)$ 在 $\subseteq$ 下是偏序集
+step: 任意两个子集的并与交就是上确界与下确界
+step: 补元为 $A'=X-A$，且满足分配律
+answer: $(\mathcal{P}(X),\cup,\cap,^c)$ 是布尔代数
+```
+
+> [!TIP] 布尔函数与范式
+> 任何布尔函数都能写成「最小项之和」（析取范式）或「最大项之积」（合取范式），这也解释了为什么用与门、或门、非门就能搭出任何逻辑电路。
+
+- 哈斯图只画覆盖关系，省掉自反与传递边。
+- 最大元/最小元不一定存在；存在时唯一。
+
+
+## 五、自测清单
+
+- [ ] 能判断一个偏序集是不是格（任意两点是否有上确界与下确界）
+- [ ] 能画出 $\{1,2,3,6\}$ 在整除关系下的哈斯图
+- [ ] 能说明幂集格为什么是布尔代数
 
 ```quiz
 choice | 偏序关系必须满足 | 自反、对称、传递 ;; 自反、反对称、传递 ;; 对称、传递 ;; 反自反、对称 | B | 这是偏序的定义。

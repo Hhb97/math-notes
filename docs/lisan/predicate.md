@@ -75,6 +75,46 @@ label: 量词顺序的区别
 > [!CAUTION] 别把「并非所有」说成「全都不是」
 > 「并非所有人都及格」是 $\exists x\neg P(x)$，意思是「至少有人不及格」；「所有人都不及格」是 $\forall x\neg P(x)$，强度完全不同。
 
+
+## 四、量词的否定与顺序
+
+量词只有两条否定规则，但用错的人极多：
+
+```math
+label: 量词否定的两条规则
+\neg(\forall x\,P(x))\equiv\exists x\,\neg P(x);\qquad
+\neg(\exists x\,P(x))\equiv\forall x\,\neg P(x)
+```
+
+否定时**量词翻转、谓词取反、顺序不变**。
+
+量词的顺序不能交换：
+
+| 命题 | 含义 | 强度 |
+| --- | --- | --- |
+| $\forall x\exists y,\ x+y=0$ | 每个 $x$ 都能找到对应的 $y$ | 真（$y=-x$） |
+| $\exists y\forall x,\ x+y=0$ | 有一个 $y$ 对所有 $x$ 都成立 | 假 |
+
+```example
+title: 否定「所有学生都通过了所有考试」
+step: 原式：$\forall s\,\forall e\,\text{Pass}(s,e)$
+step: 依次否定：$\exists s\,\exists e\,\neg\text{Pass}(s,e)$
+answer: 「存在某个学生，有某门考试没通过」
+```
+
+> [!TIP] 翻译自然语言的三步
+> 先确定论域，再找量词（「所有/存在」），最后把谓词写成原子命题。论域选错，整句就错。
+
+- 「没有一个」= $\neg\exists$；「不都是」= $\exists\neg$，两者完全不同。
+- 自由变元与约束变元要分清，换名时别把自由变元也换了。
+
+
+## 五、自测清单
+
+- [ ] 能正确否定 $\forall x\exists y\,P(x,y)$ 并说明每一步依据
+- [ ] 能用「每个 x 有 y」与「有一个 y 对所有 x」的区别解释量词顺序
+- [ ] 能把一句含「所有」「有的」「没有一个」的中文准确符号化
+
 ```quiz
 choice | $\neg\exists x P(x)$ 等值于 | $\exists x\neg P(x)$ ;; $\forall x\neg P(x)$ ;; $\neg\forall x P(x)$ ;; $P(x)$ | B | 否定存在量词得到全称量词加内部否定。
 blank | 量词否定时，$\forall$ 与什么互换 | $\exists$ ;; 存在量词 | 量词互换，否定移到谓词前。

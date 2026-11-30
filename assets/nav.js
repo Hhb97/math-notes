@@ -25,7 +25,9 @@ window.NAV = [
         { title: '方向导数、梯度与拉格朗日乘数', path: 'gaoshu/gradient' },
         { title: '重积分：二重与三重积分', path: 'gaoshu/multiple-integral' },
         { title: '曲线积分与曲面积分：场论三定理', path: 'gaoshu/curve-surface' },
-        { title: '傅里叶级数', path: 'gaoshu/fourier' }
+        { title: '傅里叶级数', path: 'gaoshu/fourier' },
+        { title: '空间向量与解析几何', path: 'gaoshu/space-geom' },
+        { title: '泰勒展开与近似', path: 'gaoshu/taylor' }
       ]}
     ]
   },
@@ -52,7 +54,8 @@ window.NAV = [
         { title: '二次型与正定矩阵', path: 'xiandai/quadratic' },
         { title: '线性变换与矩阵表示', path: 'xiandai/linear-transform' },
         { title: '相似变换与 Jordan 标准形', path: 'xiandai/jordan' },
-        { title: '奇异值分解 SVD', path: 'xiandai/svd' }
+        { title: '奇异值分解 SVD', path: 'xiandai/svd' },
+        { title: '最小二乘与正交投影', path: 'xiandai/least-squares' }
       ]}
     ]
   },
@@ -78,7 +81,8 @@ window.NAV = [
         { title: '偏序、格与布尔代数', path: 'lisan/lattice' },
         { title: '图的矩阵、连通性与最短路', path: 'lisan/graph-advanced' },
         { title: '二分图匹配与网络流', path: 'lisan/network' },
-        { title: '生成函数与递推求解', path: 'lisan/generating' }
+        { title: '生成函数与递推求解', path: 'lisan/generating' },
+        { title: '有限自动机与正则语言', path: 'lisan/automata' }
       ]}
     ]
   },
@@ -106,7 +110,22 @@ window.NAV = [
         { title: '条件期望', path: 'gailv/conditional-expect' },
         { title: '矩母函数与特征函数', path: 'gailv/mgf' },
         { title: '数理统计入门：估计与检验', path: 'gailv/inference' },
-        { title: '随机过程入门：马尔可夫链', path: 'gailv/markov' }
+        { title: '随机过程入门：马尔可夫链', path: 'gailv/markov' },
+        { title: '蒙特卡洛与随机模拟', path: 'gailv/monte-carlo' }
+      ]}
+    ]
+  },
+  {
+    id: 'applied', title: '数学与实作', desc: '把四科接回真实问题：建模、数值计算、工具验算、写作表达与复习方法',
+    children: [
+      { title: '建模与计算', children: [
+        { title: '数学建模：从问题到方程', path: 'applied/modeling' },
+        { title: '数值方法：牛顿法与数值积分', path: 'applied/numeric' },
+        { title: '用 Python 验算数学', path: 'applied/compute' }
+      ]},
+      { title: '表达与复习', children: [
+        { title: '数学写作与符号规范', path: 'applied/writing' },
+        { title: '期末复习：把笔记收成一张图', path: 'applied/exam' }
       ]}
     ]
   }

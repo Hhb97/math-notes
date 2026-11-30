@@ -20,6 +20,36 @@ tags: [特征值, 特征向量, 对角化]
 注意 | 零向量 | 特征向量必须是非零向量
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 441.67 317.42" width="441.67" height="317.42" style="max-width:441.67px"><g transform="translate(-42,6.2)"><line x1="58" y1="177.85" x2="418" y2="177.85" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-42,6.2)"><line x1="131.64" y1="274" x2="131.64" y2="24" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-42,6.2)"><path d="M 418 177.85 L 411.5 180.44 L 411.5 175.25 Z" fill="var(--border-strong)" stroke="none"/></g>
+<g transform="translate(-42,6.2)"><path d="M 131.64 24 L 134.23 30.5 L 129.04 30.5 Z" fill="var(--border-strong)" stroke="none"/></g>
+<g transform="translate(-42,6.2)"><text x="416" y="197.85" font-size="12" fill="var(--muted)" stroke="none" text-anchor="end">x</text></g>
+<g transform="translate(-42,6.2)"><text x="140.64" y="20" font-size="12" fill="var(--muted)" stroke="none" text-anchor="start">y</text></g>
+<g transform="translate(-42,6.2)"><line x1="131.64" y1="177.85" x2="207.26" y2="145.26" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/></g>
+<g transform="translate(-42,6.2)"><path d="M 213.45 142.59 L 207.1 148.96 L 204.46 142.83 Z" fill="var(--accent)" stroke="none"/></g>
+<g transform="translate(-42,6.2)"><line x1="131.64" y1="177.85" x2="289.07" y2="110" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 4"/></g>
+<g transform="translate(-42,6.2)"><path d="M 295.27 107.33 L 288.92 113.71 L 286.28 107.58 Z" fill="var(--teal)" stroke="none"/></g>
+<g transform="translate(-42,6.2)"><text x="205.45" y="156.59" font-size="12" fill="var(--accent)" stroke="none" text-anchor="end">v</text></g>
+<g transform="translate(-42,6.2)"><text x="303.27" y="101.33" font-size="12" fill="var(--teal)" stroke="none" text-anchor="start">Av = 2v</text></g>
+<g transform="translate(-42,6.2)"><line x1="131.64" y1="177.85" x2="248.73" y2="220.66" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round"/></g>
+<g transform="translate(-42,6.2)"><path d="M 254.36 222.72 L 246.37 222.95 L 248.41 217.38 Z" fill="var(--amber)" stroke="none"/></g>
+<g transform="translate(-42,6.2)"><line x1="131.64" y1="177.85" x2="305.66" y2="162.35" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round"/></g>
+<g transform="translate(-42,6.2)"><path d="M 311.64 161.82 L 304.5 165.44 L 303.97 159.52 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-42,6.2)"><text x="248.36" y="228.72" font-size="12" fill="var(--amber)" stroke="none" text-anchor="end">w</text></g>
+<g transform="translate(-42,6.2)"><text x="319.64" y="173.82" font-size="12" fill="var(--muted)" stroke="none" text-anchor="start">Aw</text></g>
+<g transform="translate(-42,6.2)"><circle cx="131.64" cy="177.85" r="2.6" fill="var(--border-strong)" stroke="none"/></g>
+<g transform="translate(-42,6.2)"><text x="300" y="292" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">A 把 v 拉长为 2 倍但方向不变（特征向量），把 w 转了个方向</text></g></svg>
+```
+
+
+
+
+
+
+
+
 ```math
 label: 特征方程的标准写法
 |\lambda E-A|=0\quad\Longleftrightarrow\quad A\xi=\lambda\xi,\ \xi\ne0
@@ -73,6 +103,39 @@ A=P\Lambda P^{-1},\quad \Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)
 
 > [!CAUTION] 特征向量不能为零
 > 任何向量都满足 $A0=\lambda0$，如果允许零向量，每个数都会变成「特征值」。定义里明确要求 $\xi\ne0$。
+
+
+## 四、代数重数与几何重数
+
+特征值 $\lambda_0$ 的**代数重数**是它在特征多项式里的重数，**几何重数**是特征子空间 $\dim\ker(A-\lambda_0 I)$ 的维数。永远有
+
+```math
+label: 两个重数的关系
+1\le \dim\ker(A-\lambda_0I)\le m_{\text{代数}}(\lambda_0)
+```
+
+矩阵可对角化的充要条件：**每个特征值的两个重数都相等**（等价于有 $n$ 个线性无关的特征向量）。
+
+```example
+title: 为什么 $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ 不可对角化
+step: 特征多项式 $(\lambda-1)^2$，代数重数 2
+step: 解 $(A-I)\mathbf{x}=0$ 得 $x_2=0$，只有一维解空间
+step: 几何重数 1 < 2
+answer: 特征向量不够，不能对角化，只能化成 Jordan 形
+```
+
+> [!TIP] 实对称矩阵的特殊待遇
+> 实对称矩阵一定可正交对角化，特征值全为实数，不同特征值的特征向量自动正交。这条性质在线代里几乎是「免费的午餐」。
+
+- 求特征值：先算 $|\lambda I-A|=0$，再对每个 $\lambda$ 解 $(\lambda I-A)\mathbf{x}=\mathbf{0}$。
+- 验证答案：$\sum\lambda_i=\operatorname{tr}A$，$\prod\lambda_i=|A|$，两个检查能抓住大部分计算错误。
+
+
+## 五、自测清单
+
+- [ ] 能区分代数重数与几何重数，并各举一个两者不等的例子
+- [ ] 能用迹与行列式验算特征值算得对不对
+- [ ] 能说明实对称矩阵为什么一定能正交对角化
 
 ```quiz
 choice | 矩阵特征方程是 | $\|\lambda E-A\|=0$ ;; $|\lambda E-A|=0$ ;; $\lambda E-A=0$ ;; $A-\lambda E=0$ | B | 特征方程是特征多项式等于零，即行列式 $|\lambda E-A|=0$。

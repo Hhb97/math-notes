@@ -68,6 +68,43 @@ label: 有界与收敛的区别
 \text{收敛}\Rightarrow\text{有界},\qquad \text{有界}\nRightarrow\text{收敛}\quad(\text{如 }a_n=(-1)^n)
 ```
 
+
+## 四、ε 论证的写作模板
+
+严格证明极限不是「感觉它趋于」，而是**给定 ε 造出 δ**。写作模板固定：
+
+```defs
+开头 | 任取 | 「任给 $\varepsilon>0$」
+构造 | 找 δ | 「取 $\delta=\min\{1,\varepsilon/3\}$」——先给答案，再验算
+验证 | 代入放缩 | 「当 $0<|x-x_0|<\delta$ 时，$|f(x)-A|\le 3|x-x_0|<\varepsilon$」
+收尾 | 结论 | 「故 $\lim f(x)=A$」
+```
+
+放缩常用的三条不等式：
+
+```math
+|\sin x|\le|x|,\qquad \big||a|-|b|\big|\le|a-b|,\qquad
+|a_1+\cdots+a_n|\le|a_1|+\cdots+|a_n|
+```
+
+```example
+title: 证明 $\lim\limits_{x\to2}(3x-1)=5$
+step: 任给 $\varepsilon>0$，要 $|3x-1-5|=3|x-2|<\varepsilon$
+step: 只需 $|x-2|<\varepsilon/3$
+step: 取 $\delta=\varepsilon/3>0$
+answer: 当 $0<|x-2|<\delta$ 时 $|f(x)-5|<\varepsilon$，故极限为 5
+```
+
+- $\delta$ 依赖 $\varepsilon$，但**不能**依赖 $x$。
+- 出现 $\min\{1,\dots\}$ 是为了把 $|x-x_0|$ 限制在有界范围里，方便放缩。
+
+
+## 五、自测清单
+
+- [ ] 能按「任取 ε → 构造 δ → 验证 → 结论」四步写出一个 ε-δ 证明
+- [ ] 能解释为什么 δ 允许依赖 ε、但不允许依赖 x
+- [ ] 能说明 $\min\{1,\varepsilon/3\}$ 里那个 1 的作用
+
 ```quiz
 choice | 在 ε-N 定义中，N 通常依赖于什么 | 只依赖于数列 ;; 依赖于 ε ;; 依赖于 n ;; 不依赖任何量 | B | 给定 ε 后才确定 N。
 blank | 函数极限的 ε-δ 定义中，$0<\|x-x_0\|$ 的作用是 | 排除 x=x0 本身 ;; 去心 | 极限只看附近，不看该点。

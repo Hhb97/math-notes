@@ -77,6 +77,48 @@ label: 笛卡尔积的大小
 > [!CAUTION] 集合与多重集不同
 > 集合里元素不重复，$\{1,1,2\}=\{1,2\}$。计数问题里若允许重复，要用多重集或直接用乘法原理。
 
+
+## 四、集合恒等式与计数公式
+
+集合运算与逻辑运算一一对应（$\cup\leftrightarrow\vee$，$\cap\leftrightarrow\wedge$，$^c\leftrightarrow\neg$），所以逻辑里的等值式可以整套搬过来。
+
+```math
+label: 三条最常用的恒等式
+A-(B\cup C)=(A-B)\cap(A-C);\qquad
+(A\cup B)^c=A^c\cap B^c;\qquad
+A\subseteq B\iff A\cup B=B
+```
+
+计数方面，两个公式几乎覆盖所有基础题：
+
+```math
+label: 容斥与幂集
+|A\cup B|=|A|+|B|-|A\cap B|;\qquad
+|A\cup B\cup C|=\sum|A|-\sum|A\cap B|+|A\cap B\cap C|;\qquad
+|\mathcal{P}(A)|=2^{|A|}
+```
+
+```example
+title: 1 到 100 中既不是 2 也不是 3 的倍数
+step: $|A_2|=50$，$|A_3|=33$，$|A_2\cap A_3|=|A_6|=16$
+step: 是倍数的共 $50+33-16=67$
+step: 剩下的 $100-67=33$ 个
+answer: 共 33 个
+```
+
+> [!CAUTION] 幂集别漏空集
+> $|\mathcal{P}(A)|=2^{|A|}$ 里包含了 $\varnothing$ 和 $A$ 本身。$|A|=3$ 时有 8 个子集，不是 6 个。
+
+- 证明集合相等：双向包含，或对任意元素证「属于左边 ⟺ 属于右边」。
+- 笛卡尔积：$|A\times B|=|A|\cdot|B|$，且一般 $A\times B\ne B\times A$。
+
+
+## 五、自测清单
+
+- [ ] 能把集合恒等式与逻辑等值式对应起来记忆
+- [ ] 能用容斥原理算「1 到 100 中与 6 互素的数」的个数
+- [ ] 能说明幂集为什么有 $2^{|A|}$ 个元素
+
 ```quiz
 choice | 集合 $A\times B$ 的元素个数为 | $\|A\|+\|B\|$ ;; $\|A\|\times\|B\|$ ;; $\|A\|-\|B\|$ ;; 无法确定 | B | 笛卡尔积的大小是两个集合大小的乘积。
 blank | 含 $n$ 个元素的集合，幂集有几个元素 | $2^n$ ;; 2的n次方 | 每个元素选或不选。

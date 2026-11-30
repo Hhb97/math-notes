@@ -81,6 +81,43 @@ answer: $\beta_1,\beta_2$ 正交，单位化后得标准正交基
 > [!CAUTION] 别把投影系数写反
 > 投影系数是 $\langle\alpha_k,\beta_i\rangle/\langle\beta_i,\beta_i\rangle$，分母是已构造向量的自内积。写反会导致结果不正交。
 
+
+## 四、内积给出的三样东西
+
+内积不只是「对应相乘再相加」，它一次性给出长度、角度和投影：
+
+```math
+label: 三个基本量
+\|\mathbf{x}\|=\sqrt{\langle\mathbf{x},\mathbf{x}\rangle};\qquad
+\cos\theta=\frac{\langle\mathbf{x},\mathbf{y}\rangle}{\|\mathbf{x}\|\|\mathbf{y}\|};\qquad
+\operatorname{proj}_{\mathbf{u}}\mathbf{v}=\frac{\langle\mathbf{v},\mathbf{u}\rangle}{\langle\mathbf{u},\mathbf{u}\rangle}\mathbf{u}
+```
+
+施密特正交化的本质就是**不断减掉在已有方向上的投影**：
+
+```example
+title: 施密特正交化两步
+step: $\mathbf{u}_1=\mathbf{a}_1$
+step: $\mathbf{u}_2=\mathbf{a}_2-\dfrac{\langle\mathbf{a}_2,\mathbf{u}_1\rangle}{\langle\mathbf{u}_1,\mathbf{u}_1\rangle}\mathbf{u}_1$
+step: 单位化：$\mathbf{e}_i=\mathbf{u}_i/\|\mathbf{u}_i\|$
+answer: 得到的 $\{\mathbf{e}_i\}$ 是标准正交基，且与原组张成同一空间
+```
+
+正交矩阵 $Q$（$Q^\top Q=I$）保持长度与角度，所以它在数值计算里特别受宠——误差不会被放大。
+
+> [!TIP] 最小二乘就是投影
+> 方程 $A\mathbf{x}=\mathbf{b}$ 无解时，最优近似解满足 $A^\top A\hat{\mathbf{x}}=A^\top\mathbf{b}$，几何上就是「把 $\mathbf{b}$ 投影到 $A$ 的列空间」。
+
+- 正交 ⟺ 内积为 0；正交组 ⟹ 线性无关。
+- 判断正交矩阵：列向量两两正交且长度为 1，或 $Q^\top Q=I$。
+
+
+## 五、自测清单
+
+- [ ] 能用内积写出长度、夹角、投影三个公式
+- [ ] 能对两个三维向量做一遍施密特正交化
+- [ ] 能说明最小二乘解为什么等价于「把 b 投影到列空间」
+
 ```quiz
 choice | 两向量正交的条件是 | 内积为 1 ;; 内积为 0 ;; 范数相等 ;; 平行 | B | 正交定义为内积为零。
 blank | 施密特正交化的作用是 | 把无关向量组变成正交组 ;; 正交化 | 保持张成空间不变。

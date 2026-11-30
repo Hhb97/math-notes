@@ -73,6 +73,41 @@ B=P^{-1}AP\quad\Rightarrow\quad \operatorname{tr}(B)=\operatorname{tr}(A),\ |B|=
 > [!CAUTION] 相似与合同不同
 > 相似是 $P^{-1}AP$，保持特征值；合同是 $P^TAP$，用于二次型。两者不要混用。
 
+
+## 四、同一变换，不同矩阵
+
+线性变换是几何对象，矩阵只是它在某组基下的「照片」。换一组基，矩阵变成 $B=P^{-1}AP$，但秩、特征值、行列式、迹都不变。
+
+```math
+label: 两个核心子空间
+\ker T=\{\mathbf{x}:T\mathbf{x}=\mathbf{0}\};\qquad
+\operatorname{Im}T=\{T\mathbf{x}\};\qquad
+\dim\ker T+\dim\operatorname{Im}T=\dim V
+```
+
+这个维数定理（秩-零化度定理）说明：**信息要么被保留（像空间），要么被丢掉（核），总量守恒**。
+
+```example
+title: 求一个变换的矩阵
+step: $T(x,y)=(x+y,\ 2x)$，取标准基 $\mathbf{e}_1,\mathbf{e}_2$
+step: $T\mathbf{e}_1=(1,2)$，$T\mathbf{e}_2=(1,0)$
+step: 按列拼起来
+answer: $[T]=\begin{pmatrix}1&1\\2&0\end{pmatrix}$
+```
+
+> [!TIP] 怎么选基让矩阵好看
+> 想让矩阵是对角形，就取特征向量作基；想让它接近对角形，就取 Jordan 链作基；想做 SVD，就取奇异向量作基。
+
+- 复合变换对应矩阵乘法，顺序不能反。
+- 判断线性：$T(\mathbf{0})=\mathbf{0}$ 是必要条件，先用它快速排除。
+
+
+## 五、自测清单
+
+- [ ] 能说明「同一变换在不同基下的矩阵相似」以及相似保持哪些量
+- [ ] 能用秩-零化度定理算出一个变换的核与像的维数
+- [ ] 能由 $T$ 在标准基上的像写出变换矩阵
+
 ```quiz
 choice | 下列映射中是线性变换的是 | $T(x)=x+1$ ;; $T(x,y)=(2x,y)$ ;; $T(x)=x^2$ ;; $T(x)=\sin x$ | B | 只有第二个保持加法和数乘且无常数项。
 blank | 同一线性变换在不同基下的矩阵满足 | 相似关系 ;; 相似 | $B=P^{-1}AP$。
