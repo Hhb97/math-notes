@@ -5,8 +5,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var content = $('content'), navEl = $('nav'), tocEl = $('toc'), docHead = $('docHead'), practiceEl = $('practice');
   var SITE = '大学数学笔记 · 从高中到大学';
-  var CAT_EN = { gaoshu: 'CALCULUS', xiandai: 'LINEAR ALGEBRA', lisan: 'DISCRETE MATH', gailv: 'PROBABILITY', applied: 'PRACTICE' };
-  var CAT_ICON = { gaoshu: '∫', xiandai: 'A', lisan: '∈', gailv: 'P', applied: '≈' };
+  var CAT_EN = { gaoshu: 'CALCULUS', xiandai: 'LINEAR ALGEBRA', lisan: 'DISCRETE MATH', gailv: 'PROBABILITY', applied: 'PRACTICE', ai: 'MATH FOR AI' };
+  var CAT_ICON = { gaoshu: '∫', xiandai: 'A', lisan: '∈', gailv: 'P', applied: '≈', ai: '∇' };
 
   var cache = {}, pages = [], byPath = {}, current = { path: null }, spy = null;
   var quizIndex = null, quizReady = null, quizById = null;

@@ -639,6 +639,183 @@ def d_newton():
     return f.wrap()
 
 
+# ==================== 图 17：训练闭环 ====================
+def d_ai_loop():
+    f = Fig()
+    f.text(300, 22, '前向：算出预测，再算损失', 10.5, MUT, 'middle')
+    f.box(20, 42, 112, 52, '数据 x', STRONG, 'var(--surface)', 12, TXT, '一批样本')
+    f.box(178, 42, 152, 52, '模型 f_θ', ACC, 'var(--surface)', 12, TXT, 'W₂σ(W₁x + b)')
+    f.box(376, 42, 108, 52, '预测 ŷ', STRONG, 'var(--surface)', 12, TXT, '前向输出')
+    f.box(528, 42, 92, 52, '损失 L', STRONG, 'var(--surface)', 12, TXT, '差多少')
+    f.arrow(132, 68, 176, 68, MUT, 1.6, 7)
+    f.arrow(330, 68, 374, 68, MUT, 1.6, 7)
+    f.arrow(484, 68, 526, 68, MUT, 1.6, 7)
+    f.box(478, 178, 142, 52, '梯度 ∇L', AMB, 'var(--surface)', 12, TXT, '反向传播')
+    f.box(178, 178, 152, 52, '更新参数', AMB, 'var(--surface)', 12, TXT, 'θ ← θ − η∇L')
+    f.arrow(574, 94, 574, 176, AMB, 1.6, 7)
+    f.arrow(478, 204, 332, 204, AMB, 1.6, 7)
+    f.arrow(254, 178, 254, 96, AMB, 1.6, 7)
+    f.text(556, 142, '反向：算梯度', 10.5, AMB, 'end')
+    f.text(404, 172, '链式法则逐层回传', 10.5, AMB, 'middle')
+    f.text(240, 130, '参数动了一点', 10.5, AMB, 'end')
+    f.text(300, 262, '前向算损失，反向算梯度，优化器按梯度改参数——循环到损失不再下降', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 图 18：向量夹角与投影 ====================
+def d_ai_cos():
+    f = Fig()
+    p = Plot(f, 70, 30, 330, 296, (-1.4, 2.9), (-1.0, 2.7))
+    p.axes('x', 'y')
+    ax, ay = 2.2, 1.0
+    bx, by = 0.8, 1.9
+    t = (ax * bx + ay * by) / (bx * bx + by * by)
+    qx, qy = t * bx, t * by
+    pts = [(math.cos(i * 2 * math.pi / 120), math.sin(i * 2 * math.pi / 120)) for i in range(121)]
+    f.path([p.P(x, y) for x, y in pts], GRID, 1.0, '3 4')
+    p.seg(ax, ay, qx, qy, TEA, 1.3, '4 4')
+    p.seg(0, 0, qx, qy, TEA, 1.3, '4 4')
+    p.dot(qx, qy, 3.0, TEA)
+    p.arrow(0, 0, ax, ay, ACC, 2.0, 8)
+    p.arrow(0, 0, bx, by, AMB, 2.0, 8)
+    p.label(ax, ay, 'a', 13, ACC, 'start', 11, 16)
+    p.label(bx, by, 'b', 13, AMB, 'start', 8, -5)
+    ang_a = math.atan2(ay, ax)
+    ang_b = math.atan2(by, bx)
+    arc = []
+    for i in range(25):
+        u = ang_a + (ang_b - ang_a) * i / 24
+        arc.append(p.P(0.62 * math.cos(u), 0.62 * math.sin(u)))
+    f.path(arc, MUT, 1.2)
+    tm = (ang_a + ang_b) / 2
+    p.label(0.88 * math.cos(tm), 0.88 * math.sin(tm), 'θ', 12, MUT, 'middle', 0, 4)
+    f.text(p.X(1.35), p.Y(0.10), 'cos θ = 0.74', 11.5, MUT)
+    f.text(300, 352, '夹角越小越相似；虚线是 a 在 b 上的投影，长度正是 a·b/|b|', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 图 19：两个学习率的下降轨迹 ====================
+def d_ai_gd():
+    f = Fig()
+    p = Plot(f, 66, 28, 372, 288, (-2.35, 2.35), (-1.45, 1.45))
+    p.axes('θ₁', 'θ₂')
+    for c in (0.4, 1.0, 1.8, 2.8, 4.0):
+        a, b = math.sqrt(c), math.sqrt(c) / 2
+        e = [(a * math.cos(i * 2 * math.pi / 160), b * math.sin(i * 2 * math.pi / 160)) for i in range(161)]
+        f.path([p.P(x, y) for x, y in e], GRID, 1.1)
+    p.dot(0, 0, 3.2, STRONG)
+
+    def run(eta, steps):
+        x, y, xs, ys = 1.9, 1.05, [1.9], [1.05]
+        for _ in range(steps):
+            x, y = x - eta * 2 * x, y - eta * 8 * y
+            xs.append(x)
+            ys.append(y)
+        return xs, ys
+
+    for eta, col, dash, steps in ((0.06, ACC, None, 14), (0.19, AMB, '5 4', 9)):
+        xs, ys = run(eta, steps)
+        f.path([p.P(x, y) for x, y in zip(xs, ys)], col, 1.8, dash)
+        for x, y in zip(xs, ys):
+            p.dot(x, y, 2.2, col)
+    p.label(1.9, 1.05, '同一起点', 10.5, MUT, 'start', 6, -10)
+    lx, ly = p.X(-2.18), p.Y(1.34)
+    f.line(lx, ly, lx + 26, ly, ACC, 2.0)
+    f.text(lx + 32, ly + 4, 'η = 0.06', 11, ACC, 'start', '600')
+    f.line(lx, ly + 22, lx + 26, ly + 22, AMB, 2.0, '5 4')
+    f.text(lx + 32, ly + 26, 'η = 0.19', 11, AMB, 'start', '600')
+    f.text(300, 336, '同一张损失曲面：小步长一路下坡，大步长在陡的方向来回越界', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 图 20：注意力权重矩阵 ====================
+def d_ai_attn():
+    f = Fig()
+    toks = ['我', '爱', '学', '数学']
+    W = [[0.55, 0.20, 0.10, 0.15],
+         [0.25, 0.45, 0.18, 0.12],
+         [0.10, 0.20, 0.40, 0.30],
+         [0.08, 0.12, 0.32, 0.48]]
+    cw, chh, gx, gy = 74, 34, 74, 64
+    f.text(gx + 2 * cw - 1, 34, '键 K', 11, MUT, 'middle', '600')
+    for j, t in enumerate(toks):
+        f.text(gx + j * cw + 35, gy - 11, t, 12, MUT, 'middle')
+    for i, row in enumerate(W):
+        f.text(gx - 12, gy + i * chh + chh / 2 + 4, toks[i], 12, MUT, 'end')
+        for j, w in enumerate(row):
+            x = gx + j * cw
+            y = gy + i * chh
+            f.add((x, y, x + cw - 3, y + chh - 3),
+                  '<rect x="%s" y="%s" width="%s" height="%s" rx="5" fill="%s" opacity="%s" stroke="none"/>'
+                  % (n(x), n(y), n(cw - 3), n(chh - 3), ACC, n(0.10 + 0.85 * w)))
+            strong = abs(w - max(row)) < 1e-9
+            f.text(x + (cw - 3) / 2, y + chh / 2 + 4, '%.2f' % w, 11,
+                   TXT if strong else MUT, 'middle', '700' if strong else None)
+            if strong:
+                f.add((x, y, x + cw - 3, y + chh - 3),
+                      '<rect x="%s" y="%s" width="%s" height="%s" rx="5" fill="none" stroke="%s" stroke-width="1.8"/>'
+                      % (n(x), n(y), n(cw - 3), n(chh - 3), STRONG))
+    f.text(gx + 4 * cw + 6, gy + 2 * chh + 4, '行和 = 1', 11, MUT)
+    f.text(gx + 2 * cw, gy + 4 * chh + 26, '左边是查询、上面是键；颜色越深权重越大，每行和为 1', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 图 21：温度对分布的影响 ====================
+def d_ai_temp():
+    f = Fig()
+    z = [2.2, 1.4, 0.6, 0.0, -0.8]
+
+    def sm(T):
+        e = [math.exp(v / T) for v in z]
+        s = sum(e)
+        return [v / s for v in e]
+
+    base = 214
+    f.line(24, base, 592, base, STRONG, 1.5)
+    for k, T in enumerate((0.5, 1.0, 2.0)):
+        ps = sm(T)
+        x0 = 44 + k * 190
+        f.text(x0 + 64, 36, 'T = %s' % ('0.5' if k == 0 else ('1' if k == 1 else '2')), 12, TXT, 'middle', '600')
+        for i, pr in enumerate(ps):
+            h = pr * 172
+            x = x0 + i * 26
+            f.add((x, base - h, x + 20, base),
+                  '<rect x="%s" y="%s" width="20" height="%s" rx="3" fill="%s" opacity="%s" stroke="none"/>'
+                  % (n(x), n(base - h), n(h), ACC, n(0.35 + 0.6 * pr)))
+            f.text(x + 10, base + 16, 'ABCDE'[i], 10.5, MUT, 'middle')
+        i = ps.index(max(ps))
+        f.text(x0 + i * 26 + 10, base - ps[i] * 172 - 8, '%.2f' % ps[i], 10.5, ACC, 'middle', '600')
+    f.text(300, 268, '温度越低越尖、越高越平；概率最大的那一项始终没变', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 图 22：过拟合与验证误差 ====================
+def d_ai_overfit():
+    f = Fig()
+    p = Plot(f, 66, 30, 466, 248, (0, 10), (0, 0.72))
+    p.axes('模型复杂度', '')
+
+    def tr(x):
+        return 0.52 * math.exp(-x / 2.1) + 0.05
+
+    def va(x):
+        return 0.56 * math.exp(-x / 1.6) + 0.075 + 0.0105 * max(0.0, x - 4.4) ** 2
+
+    p.band(3.5, 0, 5.5, 0.72, TEA, 0.07)
+    yl = p.Y(0.40)
+    f.add((26, yl - 10, 46, yl + 10),
+          '<text x="34" y="%s" font-size="11" fill="%s" stroke="none" '
+          'transform="rotate(-90 34 %s)" text-anchor="middle">误差</text>' % (n(yl + 4), MUT, n(yl + 4)))
+    p.curve(tr, 0.1, 10, ACC, 2.2)
+    p.curve(va, 0.1, 10, AMB, 2.2)
+    p.vline(4.4, TEA, '5 4', 1.3)
+    f.text(p.X(4.4) + 6, p.Y(0.64), '最优复杂度', 11, TEA, 'start', '600')
+    f.text(p.X(9.8), p.Y(tr(9.8)) - 14, '训练误差', 11, ACC, 'end', '600')
+    f.text(p.X(9.8), p.Y(va(9.8)) - 14, '验证误差', 11, AMB, 'end', '600')
+    f.text(300, 334, '复杂度上去训练误差一直降，验证误差先降后升——谷底就是该停的地方', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
 # ==================== 登记表 ====================
 FIGURES = {
     'gaoshu/derivative': [(('## 一、', '## 二、'), d_secant)],
@@ -657,6 +834,12 @@ FIGURES = {
     'gailv/lln': [(('## 一、', '## 二、'), d_lln)],
     'gailv/markov': [(('## 一、', '## 二、'), d_markov)],
     'applied/numeric': [(('## 一、',), d_newton)],
+    'ai/bridge': [(('## 一、',), d_ai_loop)],
+    'ai/vector': [(('## 二、',), d_ai_cos)],
+    'ai/gradient': [(('## 三、',), d_ai_gd)],
+    'ai/attention': [(('## 二、',), d_ai_attn)],
+    'ai/sampling': [(('## 一、',), d_ai_temp)],
+    'ai/eval': [(('## 一、',), d_ai_overfit)],
 }
 
 
@@ -681,6 +864,11 @@ def main():
             svg = builder()
             block = ['```svg', svg, '```', '']
             idx = None
+            if '<!--FIG-->' in lines:
+                # 页面里显式标了插入位置，优先用它
+                at = lines.index('<!--FIG-->') + 1
+                lines[at:at] = [''] + block
+                continue
             for i, ln in enumerate(lines):
                 if any(ln.startswith(a) for a in anchors):
                     idx = i

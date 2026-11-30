@@ -128,5 +128,26 @@ window.NAV = [
         { title: '期末复习：把笔记收成一张图', path: 'applied/exam' }
       ]}
     ]
+  },
+  {
+    id: 'ai', title: '数学在 AI 的应用', desc: '把四科接回模型内部：向量表示、梯度训练、概率损失、注意力与采样、评估与读论文',
+    children: [
+      { title: '起点与表示', children: [
+        { title: '数学在 AI 里到底用在哪', path: 'ai/bridge' },
+        { title: '向量与相似度：模型眼里的「意思」', path: 'ai/vector' }
+      ]},
+      { title: '训练与损失', children: [
+        { title: '梯度下降与反向传播', path: 'ai/gradient' },
+        { title: '概率视角：极大似然、交叉熵与 KL', path: 'ai/probability' }
+      ]},
+      { title: '结构与生成', children: [
+        { title: '注意力机制里的数学', path: 'ai/attention' },
+        { title: '采样与生成：从分布到具体输出', path: 'ai/sampling' }
+      ]},
+      { title: '评估与阅读', children: [
+        { title: '泛化与评估：模型到底好不好', path: 'ai/eval' },
+        { title: 'AI 数学地图：怎么读一篇论文', path: 'ai/map' }
+      ]}
+    ]
   }
 ];

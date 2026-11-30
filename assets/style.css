@@ -260,6 +260,7 @@ hr { border:0; border-top:1px solid var(--border); margin:2.4em 0; }
 .cat-card[data-cat="xiandai"] { --cat:#8b5cf6; }
 .cat-card[data-cat="lisan"] { --cat:#14b8a6; }
 .cat-card[data-cat="gailv"] { --cat:#f59e0b; }
+.cat-card[data-cat="ai"] { --cat:#e11d48; }
 .cat-card .cat-en { font-size:10.5px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; color:var(--cat); }
 .cat-card .ch { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
 .cat-card b { font-size:17px; }
