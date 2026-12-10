@@ -40,6 +40,35 @@ tags: [论文阅读, 符号表, 数学地图, 模块对照, LayerNorm]
 | 采样与解码 | 带温度的 softmax 加截断 | [采样与生成](#/ai/sampling) |
 | 评估指标 | 比例的估计与置信区间 | [泛化与评估](#/ai/eval) |
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454.75 326.27" width="454.75" height="326.27" style="max-width:454.75px"><g transform="translate(-28,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">论文里卡住的地方，通常只有四类</text></g>
+<g transform="translate(-28,7.05)"><rect x="44" y="46" width="188" height="46" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-28,7.05)"><text x="138" y="72.85" font-size="11" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">看到 ‖·‖、cos、内积</text></g>
+<g transform="translate(-28,7.05)"><line x1="236" y1="69" x2="258.75" y2="69" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-28,7.05)"><path d="M 264 69 L 257.5 71.6 L 257.5 66.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-28,7.05)"><text x="274" y="65" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="start" font-weight="600">向量与相似度</text></g>
+<g transform="translate(-28,7.05)"><text x="274" y="83" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="start">需要的基础：范数、投影、夹角</text></g>
+<g transform="translate(-28,7.05)"><rect x="44" y="104" width="188" height="46" rx="9" fill="none" stroke="var(--teal)" stroke-width="1.5"/></g>
+<g transform="translate(-28,7.05)"><text x="138" y="130.85" font-size="11" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">看到 ∇、∂L/∂θ、链式</text></g>
+<g transform="translate(-28,7.05)"><line x1="236" y1="127" x2="258.75" y2="127" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-28,7.05)"><path d="M 264 127 L 257.5 129.6 L 257.5 124.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-28,7.05)"><text x="274" y="123" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="start" font-weight="600">梯度与反向传播</text></g>
+<g transform="translate(-28,7.05)"><text x="274" y="141" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="start">需要的基础：偏导、链式法则</text></g>
+<g transform="translate(-28,7.05)"><rect x="44" y="162" width="188" height="46" rx="9" fill="none" stroke="var(--amber)" stroke-width="1.5"/></g>
+<g transform="translate(-28,7.05)"><text x="138" y="188.85" font-size="11" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">看到 log p、KL、CE</text></g>
+<g transform="translate(-28,7.05)"><line x1="236" y1="185" x2="258.75" y2="185" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-28,7.05)"><path d="M 264 185 L 257.5 187.6 L 257.5 182.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-28,7.05)"><text x="274" y="181" font-size="11.5" fill="var(--amber)" stroke="none" text-anchor="start" font-weight="600">极大似然与交叉熵</text></g>
+<g transform="translate(-28,7.05)"><text x="274" y="199" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="start">需要的基础：对数、期望、凸性</text></g>
+<g transform="translate(-28,7.05)"><rect x="44" y="220" width="188" height="46" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-28,7.05)"><text x="138" y="246.85" font-size="11" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">看到 softmax、采样、温度</text></g>
+<g transform="translate(-28,7.05)"><line x1="236" y1="243" x2="258.75" y2="243" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-28,7.05)"><path d="M 264 243 L 257.5 245.6 L 257.5 240.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-28,7.05)"><text x="274" y="239" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="start" font-weight="600">概率分布与采样</text></g>
+<g transform="translate(-28,7.05)"><text x="274" y="257" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="start">需要的基础：分布、归一化、方差</text></g>
+<g transform="translate(-28,7.05)"><text x="300" y="300" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">读论文卡住时先判是哪一类，再回来补那一节，比从头重学快得多</text></g></svg>
+```
+
 ```math
 label: LayerNorm 只有三步
 \operatorname{LN}(x)=\gamma\odot\frac{x-\mu}{\sqrt{\sigma^{2}+\epsilon}}+\beta,\qquad
@@ -85,6 +114,46 @@ answer: 一个乍看复杂的式子，拆开只有「减均值、除标准差、
 
 > [!CAUTION] 别在符号上耗太久
 > 论文的核心贡献通常在「结构 + 损失」，不在记号。卡住超过二十分钟，先跳过去看实验和伪代码，回头再补。
+
+**把读论文的流程落到一篇具体的论文上。**
+
+```example
+title: 读 Transformer 原论文时的数学卡点
+step: 卡点一：$\text{Attention}(Q,K,V)=\text{softmax}\left(\dfrac{QK^{\mathsf T}}{\sqrt{d_k}}\right)V$
+step: 　 需要：矩阵乘法的形状推演。$Q$ 是 $n\times d_k$，$K^{\mathsf T}$ 是 $d_k\times n$，积是 $n\times n$
+step: 卡点二：为什么除 $\sqrt{d_k}$ —— 需要：方差的性质（独立和的方差相加）
+step: 卡点三：位置编码用 $\sin/\cos$ —— 需要：三角恒等式，相对位置可由线性变换得到
+step: 卡点四：层归一化 —— 需要：均值方差的定义，以及为什么要重新缩放
+answer: 四个卡点分别落在线代、概率、三角、统计——都是本站覆盖的内容
+```
+
+**「形状推演」是读论文最高频的技能**，而且最容易练：
+
+```text
+看到任何一个公式，先把每个符号的形状标出来
+形状对不上，说明理解错了（或者论文写错了，这也常有）
+形状对上了，至少保证你读的是对的式子
+```
+
+**读论文的三遍法：**
+
+| 遍数 | 读什么 | 目标 |
+| --- | --- | --- |
+| 第一遍 | 标题、摘要、图表、结论 | 判断值不值得细读，5 分钟 |
+| 第二遍 | 正文，跳过证明细节 | 搞清方法和动机，1 小时 |
+| 第三遍 | 逐式推导，必要时重现 | 真正掌握，可能要一天 |
+
+**绝大多数论文只需要第一遍**；真正要用的那几篇才值得第三遍。**一上来就逐式推导，是读论文效率低的主要原因。**
+
+**卡住时的优先级：**
+
+```text
+① 先看能不能跳过 —— 很多细节不影响理解主线
+② 跳不过就查这个符号的定义，常常只是记号不熟
+③ 还是不懂再回来补那一节数学
+```
+
+**顺序反过来（一卡住就去补数学）会把时间全花在支线上。**
 
 ## 五、自测清单
 

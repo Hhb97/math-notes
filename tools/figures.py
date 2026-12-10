@@ -2169,8 +2169,175 @@ def d_pr_transform():
     return f.wrap()
 
 
+# ==================== 实作：浮点数不是实数 ====================
+def d_ap_float():
+    f = Fig()
+    f.text(300, 20, '浮点数在数轴上不是均匀分布的', 13, TXT, 'middle', '600')
+    y = 86
+    f.line(50, y, 550, y, STRONG, 1.6)
+    f.head(550, y, 0, STRONG, 7)
+    marks = [(0.0, '0'), (0.125, '1'), (0.25, '2'), (0.375, '4'), (0.5, '8'),
+             (0.625, '16'), (0.75, '32'), (0.875, '64')]
+    for t, lab in marks:
+        x = 50 + t * 480
+        f.line(x, y - 7, x, y + 7, STRONG, 1.3)
+        f.text(x, y + 24, lab, 11, MUT, 'middle')
+    for t0, t1, cnt in ((0.125, 0.25, 8), (0.25, 0.375, 8), (0.375, 0.5, 8),
+                        (0.5, 0.625, 8), (0.625, 0.75, 8), (0.75, 0.875, 8)):
+        for k in range(1, cnt):
+            x = 50 + (t0 + (t1 - t0) * k / float(cnt)) * 480
+            f.line(x, y - 4, x, y + 4, ACC, 1.0)
+    f.text(140, y - 22, '这一段 8 个可表示的数', 11, ACC, 'middle', '600')
+    f.text(470, y - 22, '这一段也是 8 个', 11, ACC, 'middle', '600')
+    f.text(300, 128, '每个二进制指数区间里数量相同，所以越往右越稀疏', 12, TXT, 'middle', '600')
+    f.box(70, 150, 460, 108, '', GRID, 'none')
+    f.text(300, 174, '直接后果', 12.5, TXT, 'middle', '600')
+    f.text(300, 198, '0.1 + 0.2 ≠ 0.3，因为 0.1 和 0.2 都不能精确表示', 11.5, MUT, 'middle')
+    f.text(300, 220, '大数加小数会把小数整个吃掉：1e16 + 1 == 1e16', 11.5, MUT, 'middle')
+    f.text(300, 242, '浮点加法不满足结合律，求和次序会改变结果', 11.5, MUT, 'middle')
+    f.text(300, 284, '所以判等要用容差，求和要从小到大加（或用 Kahan 补偿）',
+           11.5, TXT, 'middle', '600')
+    return f.wrap()
+
+
+# ==================== 实作：复习的遗忘曲线 ====================
+def d_ap_review():
+    f = Fig()
+    import math as _m
+    f.text(300, 20, '每次复习，遗忘曲线都变得更平', 13, TXT, 'middle', '600')
+    p = Plot(f, 66, 42, 466, 196, (0, 32), (0, 1.1))
+    p.axes('天', '记得住的比例')
+    reviews = [0, 1, 3, 7, 14]
+    decays = [1.4, 3.2, 7.0, 14.0, 28.0]
+    prev = 0
+    for i, (t0, k) in enumerate(zip(reviews, decays)):
+        t1 = reviews[i + 1] if i + 1 < len(reviews) else 31.5
+        pts = []
+        t = t0
+        while t <= t1:
+            pts.append(p.P(t, _m.exp(-(t - t0) / k)))
+            t += 0.25
+        f.path(pts, ACC if i else MUT, 2.2 if i else 1.8)
+        if i:
+            p.seg(t0, _m.exp(-(t0 - reviews[i - 1]) / decays[i - 1]), t0, 1.0, AMB, 1.4, '4 3')
+            p.dot(t0, 1.0, 3.0, AMB)
+            f.text(p.X(t0), p.Y(1.06), 'D+%d' % t0, 10.5, AMB, 'middle', '600')
+    p.hline(0.5, GRID, '4 4', 1.0)
+    f.text(p.X(31), p.Y(0.54), '一半', 10.5, MUT, 'end')
+    f.text(p.X(2.2), p.Y(0.2), '第一次', 11, MUT, 'middle')
+    f.text(p.X(2.2), p.Y(0.1), '一天半就忘一半', 10.5, MUT, 'middle')
+    f.text(p.X(24), p.Y(0.72), '最后一次：四周才掉一半', 11, ACC, 'middle', '600')
+    f.text(300, 266, '1 / 3 / 7 / 14 / 30 天这组间隔，正是沿着曲线"快掉完时再推一把"',
+           11.5, MUT, 'middle')
+    f.text(300, 290, '关键不是复习次数多，而是每次都卡在快忘的那个点上', 11.5, TXT, 'middle', '600')
+    return f.wrap()
+
+
+# ==================== 实作：建模五步闭环 ====================
+def d_ap_model():
+    f = Fig()
+    f.text(300, 20, '建模是个闭环，不是一条直线', 13, TXT, 'middle', '600')
+    cx, cy, R = 300, 162, 104
+    import math as _m
+    steps = [('① 提出问题', '把现实问题说成数学问题'),
+             ('② 做假设', '明确忽略了什么'),
+             ('③ 建立模型', '写出方程或算法'),
+             ('④ 求解', '解析解或数值解'),
+             ('⑤ 检验', '和数据对，不对就回到 ②')]
+    pos = []
+    for i in range(5):
+        a = -_m.pi / 2 + i * 2 * _m.pi / 5
+        pos.append((cx + R * _m.cos(a) * 1.9, cy + R * _m.sin(a) * 0.92))
+    for i in range(5):
+        x1, y1 = pos[i]
+        x2, y2 = pos[(i + 1) % 5]
+        col = AMB if i == 4 else MUT
+        dx, dy = x2 - x1, y2 - y1
+        L = _m.hypot(dx, dy)
+        f.arrow(x1 + dx / L * 56, y1 + dy / L * 26, x2 - dx / L * 56, y2 - dy / L * 26, col, 1.5, 8)
+    for i, (x, y) in enumerate(pos):
+        a, b = steps[i]
+        col = (ACC, TEA, ACC, TEA, AMB)[i]
+        f.box(x - 72, y - 22, 144, 44, '', col, 'none')
+        f.text(x, y - 3, a, 11.5, col, 'middle', '600')
+        f.text(x, y + 14, b, 9.5, MUT, 'middle')
+    f.text(300, 282, '⑤ 到 ② 那条回边才是建模的核心——第一版模型几乎一定不对',
+           11.5, TXT, 'middle', '600')
+    f.text(300, 304, '报告里最该写的不是"模型多精巧"，而是"假设是什么、什么时候失效"',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 实作：一个证明的骨架 ====================
+def d_ap_writing():
+    f = Fig()
+    f.text(300, 20, '一份能得分的证明长什么样', 13, TXT, 'middle', '600')
+    rows = [('已知 / 设', '把条件逐条写出，给每个对象一个符号', ACC),
+            ('要证', '把结论也写成符号，别只写"显然"', TEA),
+            ('思路一句话', '告诉读者你要干什么，比如"对 n 归纳"', AMB),
+            ('主体推导', '每一步注明依据：由哪条定理、哪个假设', ACC),
+            ('结论', '回到"要证"的那句话，明确收尾', TEA)]
+    y = 44
+    for a, b, col in rows:
+        f.box(54, y, 118, 44, a, col, 'none', 12, TXT)
+        f.text(186, y + 28, b, 11.5, MUT, 'start')
+        if y < 240:
+            f.arrow(113, y + 44, 113, y + 54, MUT, 1.2, 6)
+        y += 54
+    f.text(300, 324, '阅卷扣分最多的不是算错，是"跳步"——第四行每步写出依据能挡掉大半',
+           11.5, TXT, 'middle', '600')
+    return f.wrap()
+
+
+# ==================== AI：论文里的数学该查哪一页 ====================
+def d_ai_route():
+    f = Fig()
+    f.text(300, 20, '论文里卡住的地方，通常只有四类', 13, TXT, 'middle', '600')
+    rows = [('看到 ‖·‖、cos、内积', '向量与相似度', '范数、投影、夹角', ACC),
+            ('看到 ∇、∂L/∂θ、链式', '梯度与反向传播', '偏导、链式法则', TEA),
+            ('看到 log p、KL、CE', '极大似然与交叉熵', '对数、期望、凸性', AMB),
+            ('看到 softmax、采样、温度', '概率分布与采样', '分布、归一化、方差', ACC)]
+    y = 46
+    for a, b, c, col in rows:
+        f.box(44, y, 188, 46, a, col, 'none', 11, TXT)
+        f.arrow(236, y + 23, 264, y + 23, MUT, 1.3, 7)
+        f.text(274, y + 19, b, 11.5, col, 'start', '600')
+        f.text(274, y + 37, '需要的基础：' + c, 10.5, MUT, 'start')
+        y += 58
+    f.text(300, 300, '读论文卡住时先判是哪一类，再回来补那一节，比从头重学快得多',
+           11.5, TXT, 'middle', '600')
+    return f.wrap()
+
+
+# ==================== AI：交叉熵与 KL ====================
+def d_ai_ce():
+    f = Fig()
+    import math as _m
+    f.text(300, 20, '交叉熵：预测越偏，惩罚涨得越快', 13, TXT, 'middle', '600')
+    p = Plot(f, 72, 42, 450, 198, (0.02, 1.0), (0, 4.2))
+    p.axes('模型给正确类的概率 p', '损失 −log p')
+    p.curve(lambda x: -_m.log(x) if x > 0.02 else None, 0.025, 1.0, ACC, 2.5)
+    for pv in (0.9, 0.5, 0.1, 0.05):
+        p.dot(pv, -_m.log(pv), 3.0, AMB)
+    f.text(p.X(0.9), p.Y(-_m.log(0.9)) - 10, 'p=0.9 → 0.11', 10.5, AMB, 'end', '600')
+    f.text(p.X(0.52), p.Y(-_m.log(0.5)) - 10, 'p=0.5 → 0.69', 10.5, AMB, 'start', '600')
+    f.text(p.X(0.13), p.Y(-_m.log(0.1)) - 10, 'p=0.1 → 2.30', 10.5, AMB, 'start', '600')
+    f.text(p.X(0.08), p.Y(-_m.log(0.05)) + 16, 'p=0.05 → 3.00', 10.5, AMB, 'start', '600')
+    f.text(300, 266, '从 0.9 掉到 0.5，损失涨 6 倍；掉到 0.1，涨 20 倍——梯度也跟着放大',
+           11.5, MUT, 'middle')
+    f.text(300, 290, '交叉熵 = 真分布的熵 + KL 散度；真分布固定时，最小化交叉熵就是最小化 KL',
+           11.5, TXT, 'middle', '600')
+    return f.wrap()
+
+
 # ==================== 登记表 ====================
 FIGURES = {
+    'ai/probability': [(('## 二、',), d_ai_ce)],
+    'ai/map': [(('## 二、',), d_ai_route)],
+    'applied/writing': [(('## 三、',), d_ap_writing)],
+    'applied/modeling': [(('## 一、',), d_ap_model)],
+    'applied/exam': [(('## 四、',), d_ap_review)],
+    'applied/compute': [(('## 一、',), d_ap_float)],
     'gailv/transform': [(('## 一、',), d_pr_transform)],
     'gailv/rv': [(('## 二、',), d_pr_cdf)],
     'gailv/monte-carlo': [(('## 一、',), d_pr_mc)],
