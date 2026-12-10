@@ -66,6 +66,27 @@ answer: 检测阳性后，实际患病的概率只有 $50\%$
 注意 | 独立可不互斥 | 若 $P(A),P(B)>0$，互斥事件一定不独立
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 571.78 318.27" width="571.78" height="318.27" style="max-width:571.78px"><g transform="translate(-32.76,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">把人群画成方块，贝叶斯就是在数面积</text></g>
+<g transform="translate(-32.76,7.05)"><rect x="60" y="46" width="300" height="210" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/></g>
+<g transform="translate(-32.76,7.05)"><rect x="60" y="46" width="18" height="210" fill="var(--accent)" opacity="0.18" stroke="none"/></g>
+<g transform="translate(-32.76,7.05)"><rect x="60" y="46" width="18" height="207.9" fill="var(--accent)" opacity="0.55" stroke="none"/></g>
+<g transform="translate(-32.76,7.05)"><rect x="78" y="46" width="282" height="10.5" fill="var(--amber)" opacity="0.55" stroke="none"/></g>
+<g transform="translate(-32.76,7.05)"><text x="69" y="274" font-size="11" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">患病 1%</text></g>
+<g transform="translate(-32.76,7.05)"><text x="219" y="274" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle" font-weight="600">健康 99%</text></g>
+<g transform="translate(-32.76,7.05)"><text x="374" y="54" font-size="11.5" fill="var(--amber)" stroke="none" text-anchor="start" font-weight="600">阳性</text></g>
+<g transform="translate(-32.76,7.05)"><text x="390" y="70" font-size="12.5" fill="var(--text)" stroke="none" text-anchor="start" font-weight="600">1000 人里：</text></g>
+<g transform="translate(-32.76,7.05)"><text x="390" y="98" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="start" font-weight="600">真阳性</text></g>
+<g transform="translate(-32.76,7.05)"><text x="474" y="98" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">10 × 99% ≈ 9.9 人</text></g>
+<g transform="translate(-32.76,7.05)"><text x="390" y="124" font-size="11.5" fill="var(--amber)" stroke="none" text-anchor="start" font-weight="600">假阳性</text></g>
+<g transform="translate(-32.76,7.05)"><text x="474" y="124" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">990 × 5% ≈ 49.5 人</text></g>
+<g transform="translate(-32.76,7.05)"><text x="390" y="150" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="start" font-weight="600">阳性合计</text></g>
+<g transform="translate(-32.76,7.05)"><text x="474" y="150" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">约 59.4 人</text></g>
+<g transform="translate(-32.76,7.05)"><text x="390" y="186" font-size="12" fill="var(--text)" stroke="none" text-anchor="start" font-weight="600">P(患病 | 阳性)</text></g>
+<g transform="translate(-32.76,7.05)"><text x="390" y="208" font-size="13" fill="var(--accent)" stroke="none" text-anchor="start" font-weight="600">= 9.9 / 59.4 ≈ 17%</text></g>
+<g transform="translate(-32.76,7.05)"><text x="300" y="292" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">基础患病率只有 1% 时，假阳性的人数压倒真阳性——这是直觉最容易错的地方</text></g></svg>
+```
+
 ```math
 label: 独立事件的性质
 A\perp B\ \Longleftrightarrow\ P(A\cap B)=P(A)P(B)\ \Longleftrightarrow\ P(A\mid B)=P(A)
@@ -97,6 +118,40 @@ answer: 检测阳性也只有约 2% 真的患病——基率压倒准确率
 
 - 分母是「全概率」，分子是「其中一条路径」，结构别记反。
 - 条件概率也是概率，满足同样的公理，可以继续条件化。
+
+**那个 17% 的结果值得再往下推一层：检测再准也救不了低患病率。**
+
+```example
+title: 把灵敏度提到 99.9%，结果会好多少
+step: 患病率仍 1%，1000 人中患病 10 人
+step: 真阳性：$10\times 0.999\approx 10$ 人
+step: 假阳性：$990\times 0.05\approx 49.5$ 人（特异度没变）
+step: $P(\text{患病}\mid\text{阳性})=10/59.5\approx 16.8\%$
+answer: 几乎没变。瓶颈不在灵敏度，在**假阳性率**
+```
+
+**把特异度从 95% 提到 99%（假阳性率 5% → 1%）：**
+
+```text
+真阳性 9.9 人，假阳性 990 × 1% = 9.9 人
+P(患病|阳性) = 9.9 / 19.8 = 50%
+```
+
+**同样是提高一个指标，效果差了三倍。** 这解释了筛查设计里的一条原则：**在低发病率人群里，降低假阳性比提高灵敏度重要得多。**
+
+**换个角度看，用「似然比」更快：**
+
+$$\frac{P(D\mid +)}{P(\bar D\mid +)}=\underbrace{\frac{P(D)}{P(\bar D)}}_{\text{先验几率}}\times\underbrace{\frac{P(+\mid D)}{P(+\mid \bar D)}}_{\text{似然比}}$$
+
+```text
+先验几率 = 1:99
+似然比 = 0.99 / 0.05 ≈ 19.8
+后验几率 = 19.8 : 99 ≈ 1 : 5  →  概率 1/6 ≈ 17%  ✓
+```
+
+**几率形式的贝叶斯只要一次乘法**，不用算全概率那个分母。多次独立证据时更明显：**似然比直接连乘，而每次都写全概率公式会很啰嗦。**
+
+**最后一条实际建议**：看到「检测准确率 99%」这种说法要追问是灵敏度还是特异度——**它们在低患病率下的作用完全不对称。**
 
 ## 五、自测清单
 

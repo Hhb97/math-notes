@@ -1773,8 +1773,417 @@ def d_ds_tree():
     return f.wrap()
 
 
+# ==================== 概率：从频率到概率 ====================
+def d_pr_freq():
+    f = Fig()
+    import random as _r
+    f.text(300, 20, '抛硬币 1000 次，频率怎么稳定到 0.5', 13, TXT, 'middle', '600')
+    p = Plot(f, 66, 40, 466, 206, (0, 1000), (0.1, 0.9))
+    y0, x0 = p.axes('抛掷次数', '正面频率')
+    p.hline(0.5, AMB, '6 4', 1.5)
+    f.text(p.X(980), p.Y(0.5) - 8, '理论值 0.5', 11, AMB, 'end', '600')
+    _r.seed(7)
+    for col, w in ((MUT, 1.2), (TEA, 1.2), (ACC, 1.9)):
+        head = 0
+        pts = []
+        for i in range(1, 1001):
+            head += 1 if _r.random() < 0.5 else 0
+            if i >= 5:
+                pts.append(p.P(i, head / float(i)))
+        f.path(pts, col, w)
+    p.band(0, 0.45, 1000, 0.55, ACC, 0.07)
+    f.text(p.X(620), p.Y(0.8), '前几十次抖得厉害', 11, MUT, 'middle')
+    f.text(p.X(700), p.Y(0.6), '几百次之后收进窄带', 11, ACC, 'middle', '600')
+    f.text(300, 272, '三条独立的试验，最后都进了同一条带——这就是大数定律在说的事',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 概率：条件期望是分段取平均 ====================
+def d_pr_condexp():
+    f = Fig()
+    f.text(300, 20, 'E(Y|X) 是一个随 X 变化的量，不是一个数', 13, TXT, 'middle', '600')
+    p = Plot(f, 66, 42, 466, 200, (0, 6), (0, 6))
+    p.axes('X', 'Y')
+    import random as _r
+    _r.seed(3)
+    for i in range(110):
+        x = _r.uniform(0.2, 5.8)
+        y = 0.75 * x + 1.0 + _r.gauss(0, 0.75)
+        if 0.1 < y < 5.9:
+            p.dot(x, y, 2.0, MUT)
+    for k in range(5):
+        xa, xb = 0.3 + k * 1.1, 0.3 + (k + 1) * 1.1
+        m = 0.75 * (xa + xb) / 2 + 1.0
+        p.seg(xa, m, xb, m, AMB, 2.4)
+        p.vline(xb, GRID, '3 3', 0.9)
+    p.curve(lambda x: 0.75 * x + 1.0, 0.3, 5.8, ACC, 1.6, dash='6 4')
+    f.text(p.X(4.6), p.Y(5.3), '每一竖条内取平均', 11.5, AMB, 'middle', '600')
+    f.text(p.X(4.3), p.Y(1.0), '连起来就是 E(Y|X)', 11.5, ACC, 'middle', '600')
+    f.text(300, 268, '全期望公式：把各条的平均按各条的概率再平均一次，就回到 E(Y)',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 概率：贝叶斯的面积图 ====================
+def d_pr_bayes():
+    f = Fig()
+    f.text(300, 20, '把人群画成方块，贝叶斯就是在数面积', 13, TXT, 'middle', '600')
+    X, Y, W, H = 60, 46, 300, 210
+    f.add((X, Y, X + W, Y + H),
+          '<rect x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="1.5"/>'
+          % (n(X), n(Y), n(W), n(H), STRONG))
+    bw = W * 0.01 * 6
+    f.add((X, Y, X + bw, Y + H),
+          '<rect x="%s" y="%s" width="%s" height="%s" fill="%s" opacity="0.18" stroke="none"/>'
+          % (n(X), n(Y), n(bw), n(H), ACC))
+    f.add((X, Y, X + bw, Y + H * 0.99),
+          '<rect x="%s" y="%s" width="%s" height="%s" fill="%s" opacity="0.55" stroke="none"/>'
+          % (n(X), n(Y), n(bw), n(H * 0.99), ACC))
+    f.add((X + bw, Y, X + W, Y + H * 0.05),
+          '<rect x="%s" y="%s" width="%s" height="%s" fill="%s" opacity="0.55" stroke="none"/>'
+          % (n(X + bw), n(Y), n(W - bw), n(H * 0.05), AMB))
+    f.text(X + bw / 2, Y + H + 18, '患病 1%', 11, ACC, 'middle', '600')
+    f.text(X + (W + bw) / 2, Y + H + 18, '健康 99%', 11, MUT, 'middle', '600')
+    f.text(X + W + 14, Y + 8, '阳性', 11.5, AMB, 'start', '600')
+    f.text(390, 70, '1000 人里：', 12.5, TXT, 'start', '600')
+    rows = [('真阳性', '10 × 99% ≈ 9.9 人', ACC),
+            ('假阳性', '990 × 5% ≈ 49.5 人', AMB),
+            ('阳性合计', '约 59.4 人', TXT)]
+    yy = 98
+    for a, b, col in rows:
+        f.text(390, yy, a, 11.5, col, 'start', '600')
+        f.text(474, yy, b, 11.5, MUT, 'start')
+        yy += 26
+    f.text(390, 186, 'P(患病 | 阳性)', 12, TXT, 'start', '600')
+    f.text(390, 208, '= 9.9 / 59.4 ≈ 17%', 13, ACC, 'start', '600')
+    f.text(300, 292, '基础患病率只有 1% 时，假阳性的人数压倒真阳性——这是直觉最容易错的地方',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 概率：四个常见离散分布 ====================
+def d_pr_discrete():
+    f = Fig()
+    import math as _m
+    f.text(300, 20, '四个分布，看形状就能对上场景', 13, TXT, 'middle', '600')
+    def bars(x0, vals, col, title, sub):
+        p = Plot(f, x0, 44, 126, 120, (-0.6, len(vals) - 0.4), (0, max(vals) * 1.18))
+        p.axes()
+        w = 126.0 / (len(vals) + 1) * 0.62
+        for i, v in enumerate(vals):
+            xx = p.X(i) - w / 2
+            yy = p.Y(v)
+            f.add((xx, yy, xx + w, p.Y(0)),
+                  '<rect x="%s" y="%s" width="%s" height="%s" rx="2" fill="%s" opacity="0.6" stroke="none"/>'
+                  % (n(xx), n(yy), n(w), n(p.Y(0) - yy), col))
+        f.text(x0 + 63, 186, title, 12, col, 'middle', '600')
+        f.text(x0 + 63, 204, sub, 10.5, MUT, 'middle')
+    bars(42, [0.4, 0.6], ACC, '两点分布', '一次试验，成功或失败')
+    bars(186, [_m.comb(6, k) * 0.5 ** 6 for k in range(7)], TEA, '二项分布', '固定 n 次，数成功几次')
+    bars(330, [0.5 ** (k + 1) for k in range(6)], AMB, '几何分布', '一直试，数第几次成功')
+    bars(474, [_m.exp(-2) * 2 ** k / _m.factorial(k) for k in range(7)], ACC, '泊松分布', '单位时间内事件数')
+    f.text(300, 236, '二项的 n 很大、p 很小时趋近泊松：λ = np', 12, TXT, 'middle', '600')
+    f.text(300, 258, 'n=1000, p=0.002 时，二项与泊松(2) 的各项概率差不到千分之一',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 概率：事件关系的三种图 ====================
+def d_pr_event():
+    f = Fig()
+    f.text(300, 20, '互斥、独立、包含：三件不同的事', 13, TXT, 'middle', '600')
+    y = 136
+    # 互斥
+    f.add((40, 70, 210, 206),
+          '<rect x="40" y="70" width="170" height="130" rx="10" fill="none" stroke="%s" stroke-width="1.3"/>' % GRID)
+    f.add((62, 96, 122, 176),
+          '<circle cx="92" cy="136" r="34" fill="%s" opacity="0.18" stroke="%s" stroke-width="1.5"/>' % (ACC, ACC))
+    f.add((128, 96, 188, 176),
+          '<circle cx="158" cy="136" r="34" fill="%s" opacity="0.18" stroke="%s" stroke-width="1.5"/>' % (TEA, TEA))
+    f.text(92, 141, 'A', 12.5, ACC, 'middle', '600')
+    f.text(158, 141, 'B', 12.5, TEA, 'middle', '600')
+    f.text(125, 220, '互斥：不相交', 12, TXT, 'middle', '600')
+    f.text(125, 240, 'P(AB) = 0', 11.5, MUT, 'middle')
+    f.text(125, 258, '一个发生另一个就不会', 11, MUT, 'middle')
+    # 独立
+    f.add((218, 70, 388, 206),
+          '<rect x="218" y="70" width="170" height="130" rx="10" fill="none" stroke="%s" stroke-width="1.3"/>' % GRID)
+    f.add((236, 96, 316, 176),
+          '<circle cx="276" cy="136" r="38" fill="%s" opacity="0.18" stroke="%s" stroke-width="1.5"/>' % (ACC, ACC))
+    f.add((288, 96, 368, 176),
+          '<circle cx="328" cy="136" r="38" fill="%s" opacity="0.18" stroke="%s" stroke-width="1.5"/>' % (TEA, TEA))
+    f.text(258, 141, 'A', 12.5, ACC, 'middle', '600')
+    f.text(348, 141, 'B', 12.5, TEA, 'middle', '600')
+    f.text(303, 141, '∩', 11, AMB, 'middle', '600')
+    f.text(303, 220, '独立：有交', 12, TXT, 'middle', '600')
+    f.text(303, 240, 'P(AB) = P(A)P(B)', 11.5, MUT, 'middle')
+    f.text(303, 258, '知道一个不改变另一个', 11, MUT, 'middle')
+    # 包含
+    f.add((396, 70, 566, 206),
+          '<rect x="396" y="70" width="170" height="130" rx="10" fill="none" stroke="%s" stroke-width="1.3"/>' % GRID)
+    f.add((436, 88, 532, 184),
+          '<circle cx="484" cy="136" r="46" fill="%s" opacity="0.14" stroke="%s" stroke-width="1.5"/>' % (TEA, TEA))
+    f.add((448, 112, 496, 160),
+          '<circle cx="472" cy="136" r="23" fill="%s" opacity="0.22" stroke="%s" stroke-width="1.5"/>' % (ACC, ACC))
+    f.text(472, 141, 'A', 12, ACC, 'middle', '600')
+    f.text(522, 112, 'B', 12.5, TEA, 'middle', '600')
+    f.text(481, 220, '包含：A ⊂ B', 12, TXT, 'middle', '600')
+    f.text(481, 240, 'P(AB) = P(A)', 11.5, MUT, 'middle')
+    f.text(481, 258, 'A 发生则 B 必发生', 11, MUT, 'middle')
+    f.text(300, 290, '互斥和独立是两回事：互斥（且都非零）恰恰意味着强烈相关',
+           11.5, TXT, 'middle', '600')
+    return f.wrap()
+
+
+# ==================== 概率：期望是重心 ====================
+def d_pr_expect():
+    f = Fig()
+    f.text(300, 20, '期望是分布的重心，方差是离重心的平均偏离', 13, TXT, 'middle', '600')
+    vals = [(1, 0.1), (2, 0.2), (3, 0.4), (4, 0.2), (8, 0.1)]
+    p = Plot(f, 70, 44, 460, 150, (0, 9), (0, 0.5))
+    p.axes('取值', '概率')
+    mu = sum(v * q for v, q in vals)
+    for v, q in vals:
+        xx = p.X(v) - 12
+        yy = p.Y(q)
+        f.add((xx, yy, xx + 24, p.Y(0)),
+              '<rect x="%s" y="%s" width="24" height="%s" rx="3" fill="%s" opacity="0.55" stroke="none"/>'
+              % (n(xx), n(yy), n(p.Y(0) - yy), ACC))
+        f.text(p.X(v), yy - 7, str(q), 10.5, MUT, 'middle')
+    f.line(p.X(0), p.Y(0) + 14, p.X(9), p.Y(0) + 14, STRONG, 2.0)
+    f.path([(p.X(mu), p.Y(0) + 16), (p.X(mu) - 11, p.Y(0) + 36), (p.X(mu) + 11, p.Y(0) + 36)],
+           AMB, 1.6, fill=AMB, close=True, opacity=0.5)
+    f.text(p.X(mu), p.Y(0) + 54, 'E(X) = 3.5', 12.5, AMB, 'middle', '600')
+    f.text(300, 262, '0.1×1 + 0.2×2 + 0.4×3 + 0.2×4 + 0.1×8 = 3.5', 11.5, MUT, 'middle')
+    f.text(300, 286, '注意那个 8：概率只有 0.1，却把重心从 2.8 拉到了 3.5',
+           11.5, TXT, 'middle', '600')
+    f.text(300, 308, '尾部的小概率大数值，对期望的影响被普遍低估', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 概率：参数估计与置信区间 ====================
+def d_pr_ci():
+    f = Fig()
+    f.text(300, 20, '置信区间说的是「方法」的可靠性，不是「这一次」的概率', 13, TXT, 'middle', '600')
+    import random as _r
+    _r.seed(11)
+    p = Plot(f, 92, 44, 420, 208, (0.2, 0.8), (0, 21))
+    f.line(p.X(0.5), p.Y(0), p.X(0.5), p.Y(21), AMB, 1.8, '6 4')
+    f.text(p.X(0.5), p.Y(21) - 8, '真值 0.5', 11.5, AMB, 'middle', '600')
+    miss = 0
+    for i in range(20):
+        c = 0.5 + _r.gauss(0, 0.055)
+        half = 0.085
+        lo, hi = c - half, c + half
+        ok = lo <= 0.5 <= hi
+        if not ok:
+            miss += 1
+        col = ACC if ok else AMB
+        yy = p.Y(i + 0.6)
+        f.line(p.X(lo), yy, p.X(hi), yy, col, 2.0)
+        f.line(p.X(lo), yy - 4, p.X(lo), yy + 4, col, 1.4)
+        f.line(p.X(hi), yy - 4, p.X(hi), yy + 4, col, 1.4)
+        f.dot(p.X(c), yy, 2.4, col)
+    f.text(p.X(0.21), p.Y(10), '20 次抽样', 11, MUT, 'end')
+    f.text(300, 276, '20 条区间里有 %d 条没盖住真值——95%% 说的就是这个长期比例' % miss,
+           11.5, MUT, 'middle')
+    f.text(300, 300, '对已经算出来的某一条区间，真值要么在里面要么不在，没有「95% 的概率」',
+           11.5, TXT, 'middle', '600')
+    return f.wrap()
+
+
+# ==================== 概率：联合、边缘与条件 ====================
+def d_pr_joint():
+    f = Fig()
+    f.text(300, 20, '一张联合分布表，三种读法', 13, TXT, 'middle', '600')
+    tbl = [[0.10, 0.20, 0.10], [0.15, 0.30, 0.15]]
+    X0, Y0, CW, CH = 120, 56, 86, 42
+    f.text(X0 - 16, Y0 - 10, 'Y＼X', 11.5, MUT, 'end', '600')
+    for j in range(3):
+        f.text(X0 + j * CW + CW / 2, Y0 - 10, 'x%d' % (j + 1), 11.5, TXT, 'middle', '600')
+    for i in range(2):
+        f.text(X0 - 16, Y0 + i * CH + CH / 2 + 4, 'y%d' % (i + 1), 11.5, TXT, 'end', '600')
+        for j in range(3):
+            v = tbl[i][j]
+            xx, yy = X0 + j * CW, Y0 + i * CH
+            f.add((xx, yy, xx + CW, yy + CH),
+                  '<rect x="%s" y="%s" width="%s" height="%s" fill="%s" opacity="%s" stroke="%s" stroke-width="1"/>'
+                  % (n(xx), n(yy), n(CW), n(CH), ACC, n(v * 1.8), GRID))
+            f.text(xx + CW / 2, yy + CH / 2 + 4, '%.2f' % v, 12, TXT, 'middle')
+    # 边缘
+    for j in range(3):
+        s = tbl[0][j] + tbl[1][j]
+        f.text(X0 + j * CW + CW / 2, Y0 + 2 * CH + 22, '%.2f' % s, 12, TEA, 'middle', '600')
+    f.text(X0 - 16, Y0 + 2 * CH + 22, '列和', 11.5, TEA, 'end', '600')
+    for i in range(2):
+        s = sum(tbl[i])
+        f.text(X0 + 3 * CW + 26, Y0 + i * CH + CH / 2 + 4, '%.2f' % s, 12, AMB, 'middle', '600')
+    f.text(X0 + 3 * CW + 26, Y0 - 10, '行和', 11.5, AMB, 'middle', '600')
+    yy = 190
+    f.text(96, yy, '联合：读一个格子', 11.5, TXT, 'start', '600')
+    f.text(96, yy + 20, 'P(X=x2, Y=y2) = 0.30', 11.5, MUT, 'start')
+    f.text(96, yy + 48, '边缘：把一行或一列加起来', 11.5, TEA, 'start', '600')
+    f.text(96, yy + 68, 'P(X=x2) = 0.20 + 0.30 = 0.50', 11.5, MUT, 'start')
+    f.text(96, yy + 96, '条件：格子除以那一行（列）的和', 11.5, AMB, 'start', '600')
+    f.text(96, yy + 116, 'P(Y=y2 | X=x2) = 0.30 / 0.50 = 0.60', 11.5, MUT, 'start')
+    f.text(300, 332, '独立当且仅当每个格子都等于对应的行和乘列和——这里 0.30 ≠ 0.5×0.6 ✗ 不独立',
+           11.5, TXT, 'middle', '600')
+    return f.wrap()
+
+
+# ==================== 概率：考题判断入口 ====================
+def d_pr_route():
+    f = Fig()
+    f.text(300, 20, '概率题的分流：先认清在问哪一层', 13, TXT, 'middle', '600')
+    rows = [('问"至少一个"', '算反面：1 − P(一个都没有)', ACC),
+            ('给了"已知……"', '条件概率，注意分母换成了条件', TEA),
+            ('问"哪个原因更可能"', '贝叶斯，先把先验写出来', AMB),
+            ('问平均值 / 波动', '期望与方差，优先用线性性质', ACC),
+            ('n 很大问近似', '中心极限定理，化成标准正态', TEA)]
+    y = 46
+    for a, b, col in rows:
+        f.box(48, y, 176, 42, a, col, 'none', 11.5, TXT)
+        f.arrow(228, y + 21, 258, y + 21, MUT, 1.3, 7)
+        f.text(268, y + 26, b, 11.5, MUT, 'start')
+        y += 52
+    f.text(300, 326, '第四行的「线性性质」最省事：E(X+Y)=E(X)+E(Y) 不要求独立',
+           11.5, TXT, 'middle', '600')
+    return f.wrap()
+
+
+# ==================== 概率：矩母函数把卷积变乘法 ====================
+def d_pr_mgf():
+    f = Fig()
+    f.text(300, 20, '求和分布：直接卷积很难，变到 MGF 就是相乘', 13, TXT, 'middle', '600')
+    f.box(44, 56, 180, 48, 'X 的分布', ACC, 'none', 12, TXT)
+    f.box(44, 178, 180, 48, 'X+Y 的分布', ACC, 'none', 12, TXT)
+    f.box(376, 56, 180, 48, 'M_X(t)·M_Y(t)', TEA, 'none', 12, TXT)
+    f.box(376, 178, 180, 48, 'M_{X+Y}(t)', TEA, 'none', 12, TXT)
+    f.arrow(224, 80, 372, 80, MUT, 1.6, 9)
+    f.text(298, 68, '取 MGF', 11.5, MUT, 'middle')
+    f.arrow(466, 104, 466, 174, TEA, 1.8, 9)
+    f.text(478, 142, '直接相乘', 11.5, TEA, 'start', '600')
+    f.arrow(372, 202, 228, 202, MUT, 1.6, 9)
+    f.text(300, 190, '反查回去', 11.5, MUT, 'middle')
+    f.line(134, 104, 134, 174, AMB, 1.8, '6 4')
+    f.head(134, 174, 90, AMB, 8)
+    f.text(122, 142, '卷积', 11.5, AMB, 'end', '600')
+    f.text(122, 160, '很难算', 11, AMB, 'end')
+    f.text(300, 256, '绕一圈反而更快——和傅里叶变换把卷积变乘法是同一个思路',
+           11.5, TXT, 'middle', '600')
+    f.text(300, 280, '例：两个独立泊松 λ₁、λ₂ 相加，MGF 一乘就看出还是泊松(λ₁+λ₂)',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 概率：蒙特卡洛的收敛速度 ====================
+def d_pr_mc():
+    f = Fig()
+    import math as _m
+    f.text(300, 20, '误差按 1/√n 下降：精度每加一位，样本要一百倍', 13, TXT, 'middle', '600')
+    p = Plot(f, 74, 42, 452, 194, (0, 5), (0, 0.11))
+    f.line(p.X(0), p.Y(0), p.X(5), p.Y(0), STRONG, 1.5)
+    f.line(p.X(0), p.Y(0), p.X(0), p.Y(0.11), STRONG, 1.5)
+    f.head(p.X(5), p.Y(0), 0, STRONG, 7)
+    f.head(p.X(0), p.Y(0.11), -90, STRONG, 7)
+    p.curve(lambda x: 1.0 / _m.sqrt(10 ** x) if x > 0.05 else None, 0.3, 4.9, ACC, 2.4)
+    for k, lab in ((2, '10²'), (3, '10³'), (4, '10⁴')):
+        v = 1.0 / _m.sqrt(10 ** k)
+        p.dot(k, v, 3.2, AMB)
+        p.vline(k, GRID, '3 3', 0.9, 0, v)
+        f.text(p.X(k), p.Y(0) + 18, lab, 11, MUT, 'middle')
+        f.text(p.X(k) + 8, p.Y(v) - 8, '%.4f' % v, 10.5, AMB, 'start')
+    f.text(p.X(2.5), p.Y(0) + 38, '样本数 n', 11.5, MUT, 'middle')
+    f.text(p.X(0.2), p.Y(0.105), '误差', 11.5, MUT, 'start')
+    f.text(300, 266, '维数完全不出现在这个式子里——这是蒙特卡洛在高维上胜出的唯一原因',
+           11.5, TXT, 'middle', '600')
+    f.text(300, 290, '网格法在 d 维要 n^d 个点，蒙特卡洛还是 1/√n', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 概率：分布函数与密度 ====================
+def d_pr_cdf():
+    f = Fig()
+    import math as _m
+    f.text(300, 20, '密度下的面积，就是分布函数的高度', 13, TXT, 'middle', '600')
+    pdf = lambda x: _m.exp(-x * x / 2) / _m.sqrt(2 * _m.pi)
+    p1 = Plot(f, 66, 42, 460, 108, (-3.2, 3.2), (0, 0.46))
+    p1.axes('', 'f(x)')
+    pts = [p1.P(-3.2, 0)]
+    xx = -3.2
+    while xx <= 1.0:
+        pts.append(p1.P(xx, pdf(xx)))
+        xx += 0.05
+    pts.append(p1.P(1.0, 0))
+    f.path(pts, ACC, 1.0, fill=ACC, close=True, opacity=0.22)
+    p1.curve(pdf, -3.2, 3.2, ACC, 2.2)
+    p1.vline(1.0, AMB, '4 4', 1.4)
+    f.text(p1.X(-0.6), p1.Y(0.12), '面积 ≈ 0.841', 11.5, ACC, 'middle', '600')
+    cdf = lambda x: 0.5 * (1 + _m.erf(x / _m.sqrt(2)))
+    p2 = Plot(f, 66, 182, 460, 108, (-3.2, 3.2), (0, 1.08))
+    p2.axes('x', 'F(x)')
+    p2.curve(cdf, -3.2, 3.2, TEA, 2.3)
+    p2.vline(1.0, AMB, '4 4', 1.4)
+    p2.hline(cdf(1.0), AMB, '4 4', 1.2)
+    p2.dot(1.0, cdf(1.0), 3.4, AMB)
+    f.text(p2.X(1.25), p2.Y(cdf(1.0)) - 8, 'F(1) = 0.841', 11.5, AMB, 'start', '600')
+    f.text(p2.X(2.6), p2.Y(0.25), 'F 单调不减', 11, MUT, 'middle')
+    f.text(p2.X(2.6), p2.Y(1.02), '上限是 1', 11, MUT, 'middle')
+    f.text(300, 316, 'F 是 f 的积分，f 是 F 的导数——密度本身可以大于 1，分布函数不行',
+           11.5, TXT, 'middle', '600')
+    return f.wrap()
+
+
+# ==================== 概率：变量变换为什么要乘雅可比 ====================
+def d_pr_transform():
+    f = Fig()
+    f.text(300, 20, '换元时密度要乘一个压缩系数', 13, TXT, 'middle', '600')
+    p1 = Plot(f, 62, 44, 200, 150, (0, 1.15), (0, 2.4))
+    p1.axes('x', 'f(x)')
+    p1.curve(lambda x: 1.0, 0.02, 1.0, ACC, 2.3)
+    pts = [p1.P(0.3, 0), p1.P(0.3, 1.0), p1.P(0.5, 1.0), p1.P(0.5, 0)]
+    f.path(pts, ACC, 1.0, fill=ACC, close=True, opacity=0.25)
+    f.text(p1.X(0.4), p1.Y(1.0) - 10, '宽 0.2', 11, ACC, 'middle', '600')
+    f.text(p1.X(0.55), p1.Y(2.0), 'X ~ U(0,1)', 11.5, ACC, 'middle', '600')
+    f.text(162, 216, '原来：一段宽 0.2 的区间', 11.5, MUT, 'middle')
+    f.text(162, 234, '概率 = 0.2 × 1 = 0.2', 11.5, TXT, 'middle', '600')
+    f.arrow(276, 118, 326, 118, MUT, 1.8, 9)
+    f.text(301, 106, 'Y = X²', 12, TEA, 'middle', '600')
+    p2 = Plot(f, 342, 44, 200, 150, (0, 1.15), (0, 2.4))
+    p2.axes('y', 'g(y)')
+    p2.curve(lambda y: 0.5 / (y ** 0.5) if y > 0.02 else None, 0.05, 1.0, TEA, 2.3)
+    import math as _m
+    pts2 = [p2.P(0.09, 0)]
+    yy = 0.09
+    while yy <= 0.25:
+        pts2.append(p2.P(yy, 0.5 / _m.sqrt(yy)))
+        yy += 0.005
+    pts2.append(p2.P(0.25, 0))
+    f.path(pts2, TEA, 1.0, fill=TEA, close=True, opacity=0.25)
+    f.text(p2.X(0.17), p2.Y(1.85), '宽 0.16', 11, TEA, 'middle', '600')
+    f.text(442, 216, '变成：宽 0.16 的区间', 11.5, MUT, 'middle')
+    f.text(442, 234, '概率仍是 0.2，所以密度变高了', 11.5, TXT, 'middle', '600')
+    f.text(300, 272, '区间被压窄，同样的概率挤进更小的宽度 → 密度必须升高', 11.5, MUT, 'middle')
+    f.text(300, 296, 'g(y) = f(x)·|dx/dy|：那个绝对值导数就是压缩倍数', 12, TXT, 'middle', '600')
+    return f.wrap()
+
+
 # ==================== 登记表 ====================
 FIGURES = {
+    'gailv/transform': [(('## 一、',), d_pr_transform)],
+    'gailv/rv': [(('## 二、',), d_pr_cdf)],
+    'gailv/monte-carlo': [(('## 一、',), d_pr_mc)],
+    'gailv/mgf': [(('## 一、',), d_pr_mgf)],
+    'gailv/map': [(('## 三、',), d_pr_route)],
+    'gailv/joint': [(('## 一、',), d_pr_joint)],
+    'gailv/inference': [(('## 二、',), d_pr_ci)],
+    'gailv/expect': [(('## 一、',), d_pr_expect)],
+    'gailv/event': [(('## 二、',), d_pr_event)],
+    'gailv/discrete-dist': [(('## 一、',), d_pr_discrete)],
+    'gailv/conditional': [(('## 三、',), d_pr_bayes)],
+    'gailv/conditional-expect': [(('## 一、',), d_pr_condexp)],
+    'gailv/bridge': [(('## 一、',), d_pr_freq)],
     'lisan/tree': [(('## 二、',), d_ds_tree)],
     'lisan/set': [(('## 三、',), d_ds_incl)],
     'lisan/relation': [(('## 四、',), d_ds_equiv)],

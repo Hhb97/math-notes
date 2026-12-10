@@ -45,6 +45,36 @@ answer: 二者互为对立事件
 性质 | 加法公式 | $P(A\cup B)=P(A)+P(B)-P(A\cap B)$
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 558 316.27" width="558" height="316.27" style="max-width:558px"><g transform="translate(-24,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">互斥、独立、包含：三件不同的事</text></g>
+<g transform="translate(-24,7.05)"><rect x="40" y="70" width="170" height="130" rx="10" fill="none" stroke="var(--border)" stroke-width="1.3"/></g>
+<g transform="translate(-24,7.05)"><circle cx="92" cy="136" r="34" fill="var(--accent)" opacity="0.18" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-24,7.05)"><circle cx="158" cy="136" r="34" fill="var(--teal)" opacity="0.18" stroke="var(--teal)" stroke-width="1.5"/></g>
+<g transform="translate(-24,7.05)"><text x="92" y="141" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">A</text></g>
+<g transform="translate(-24,7.05)"><text x="158" y="141" font-size="12.5" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">B</text></g>
+<g transform="translate(-24,7.05)"><text x="125" y="220" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">互斥：不相交</text></g>
+<g transform="translate(-24,7.05)"><text x="125" y="240" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">P(AB) = 0</text></g>
+<g transform="translate(-24,7.05)"><text x="125" y="258" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">一个发生另一个就不会</text></g>
+<g transform="translate(-24,7.05)"><rect x="218" y="70" width="170" height="130" rx="10" fill="none" stroke="var(--border)" stroke-width="1.3"/></g>
+<g transform="translate(-24,7.05)"><circle cx="276" cy="136" r="38" fill="var(--accent)" opacity="0.18" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-24,7.05)"><circle cx="328" cy="136" r="38" fill="var(--teal)" opacity="0.18" stroke="var(--teal)" stroke-width="1.5"/></g>
+<g transform="translate(-24,7.05)"><text x="258" y="141" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">A</text></g>
+<g transform="translate(-24,7.05)"><text x="348" y="141" font-size="12.5" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">B</text></g>
+<g transform="translate(-24,7.05)"><text x="303" y="141" font-size="11" fill="var(--amber)" stroke="none" text-anchor="middle" font-weight="600">∩</text></g>
+<g transform="translate(-24,7.05)"><text x="303" y="220" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">独立：有交</text></g>
+<g transform="translate(-24,7.05)"><text x="303" y="240" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">P(AB) = P(A)P(B)</text></g>
+<g transform="translate(-24,7.05)"><text x="303" y="258" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">知道一个不改变另一个</text></g>
+<g transform="translate(-24,7.05)"><rect x="396" y="70" width="170" height="130" rx="10" fill="none" stroke="var(--border)" stroke-width="1.3"/></g>
+<g transform="translate(-24,7.05)"><circle cx="484" cy="136" r="46" fill="var(--teal)" opacity="0.14" stroke="var(--teal)" stroke-width="1.5"/></g>
+<g transform="translate(-24,7.05)"><circle cx="472" cy="136" r="23" fill="var(--accent)" opacity="0.22" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-24,7.05)"><text x="472" y="141" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">A</text></g>
+<g transform="translate(-24,7.05)"><text x="522" y="112" font-size="12.5" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">B</text></g>
+<g transform="translate(-24,7.05)"><text x="481" y="220" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">包含：A ⊂ B</text></g>
+<g transform="translate(-24,7.05)"><text x="481" y="240" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">P(AB) = P(A)</text></g>
+<g transform="translate(-24,7.05)"><text x="481" y="258" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">A 发生则 B 必发生</text></g>
+<g transform="translate(-24,7.05)"><text x="300" y="290" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">互斥和独立是两回事：互斥（且都非零）恰恰意味着强烈相关</text></g></svg>
+```
+
 ```math
 label: 加法公式与对立公式
 P(A\cup B)=P(A)+P(B)-P(A\cap B),\qquad P(\overline A)=1-P(A)
@@ -110,6 +140,45 @@ answer: 独立与互斥是两个正交的概念
 
 - 事件运算与集合运算完全对应，德摩根律照搬。
 - 判断独立：用定义验证 $P(AB)=P(A)P(B)$，不要凭直觉。
+
+**互斥和独立几乎是对立的，而不是相近的。**
+
+```example
+title: 互斥的非零事件一定不独立
+step: 设 $P(A)>0$，$P(B)>0$，且 $A$、$B$ 互斥
+step: 互斥意味着 $P(AB)=0$
+step: 独立要求 $P(AB)=P(A)P(B)>0$
+answer: 两者矛盾，所以互斥的非零事件必定**不独立**——知道 A 发生了，B 的概率直接归零，这是最强的相关
+```
+
+**反过来，独立的事件（概率非零时）一定不互斥。**
+
+| | 互斥 | 独立 |
+| --- | --- | --- |
+| 说的是什么 | 两者**不能同时**发生 | 一个发生**不影响**另一个 |
+| 公式 | $P(A\cup B)=P(A)+P(B)$ | $P(AB)=P(A)P(B)$ |
+| 典型例子 | 同一次掷骰得 1 / 得 2 | 两次掷骰，第一次得 1 / 第二次得 2 |
+| 能同时成立吗 | 只有当其中一个概率为 0 | 同左 |
+
+**第三行点明了关键差别**：互斥通常出现在**同一次**试验的不同结果之间，独立通常出现在**不同次**试验之间。
+
+**三个事件的独立比想象中严格：**
+
+```text
+两两独立：P(AB)=P(A)P(B)，P(AC)=P(A)P(C)，P(BC)=P(B)P(C)
+相互独立：以上三条 + P(ABC)=P(A)P(B)P(C)
+```
+
+```example
+title: 两两独立但不相互独立的经典例子
+step: 抛两枚均匀硬币。$A$ = 第一枚正面，$B$ = 第二枚正面，$C$ = 两枚结果相同
+step: $P(A)=P(B)=P(C)=1/2$
+step: $P(AB)=P(AC)=P(BC)=1/4$ ✓ 两两独立
+step: 但 $P(ABC)=P(\text{两枚都正面})=1/4\ne 1/8$
+answer: 不相互独立。事实上 A 和 B 一旦确定，C 就被完全决定了
+```
+
+**所以「两两独立」不能推出「相互独立」**，证明独立性时那第四个等式必须单独验。
 
 ## 五、自测清单
 

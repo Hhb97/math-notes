@@ -20,6 +20,32 @@ tags: [期望, 方差, 数字特征]
 注意 | 期望不一定能取到 | 期望是平均值，不一定是随机变量可能取的值
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 494.6 334.27" width="494.6" height="334.27" style="max-width:494.6px"><g transform="translate(-51.4,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">期望是分布的重心，方差是离重心的平均偏离</text></g>
+<g transform="translate(-51.4,7.05)"><line x1="70" y1="194" x2="530" y2="194" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-51.4,7.05)"><line x1="70" y1="194" x2="70" y2="44" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-51.4,7.05)"><path d="M 530 194 L 523.5 196.6 L 523.5 191.4 Z" fill="var(--border-strong)" stroke="none"/></g>
+<g transform="translate(-51.4,7.05)"><path d="M 70 44 L 72.6 50.5 L 67.4 50.5 Z" fill="var(--border-strong)" stroke="none"/></g>
+<g transform="translate(-51.4,7.05)"><text x="528" y="214" font-size="12" fill="var(--muted)" stroke="none" text-anchor="end">取值</text></g>
+<g transform="translate(-51.4,7.05)"><text x="79" y="40" font-size="12" fill="var(--muted)" stroke="none" text-anchor="start">概率</text></g>
+<g transform="translate(-51.4,7.05)"><rect x="109.11" y="164" width="24" height="30" rx="3" fill="var(--accent)" opacity="0.55" stroke="none"/></g>
+<g transform="translate(-51.4,7.05)"><text x="121.11" y="157" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="middle">0.1</text></g>
+<g transform="translate(-51.4,7.05)"><rect x="160.22" y="134" width="24" height="60" rx="3" fill="var(--accent)" opacity="0.55" stroke="none"/></g>
+<g transform="translate(-51.4,7.05)"><text x="172.22" y="127" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="middle">0.2</text></g>
+<g transform="translate(-51.4,7.05)"><rect x="211.33" y="74" width="24" height="120" rx="3" fill="var(--accent)" opacity="0.55" stroke="none"/></g>
+<g transform="translate(-51.4,7.05)"><text x="223.33" y="67" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="middle">0.4</text></g>
+<g transform="translate(-51.4,7.05)"><rect x="262.44" y="134" width="24" height="60" rx="3" fill="var(--accent)" opacity="0.55" stroke="none"/></g>
+<g transform="translate(-51.4,7.05)"><text x="274.44" y="127" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="middle">0.2</text></g>
+<g transform="translate(-51.4,7.05)"><rect x="466.89" y="164" width="24" height="30" rx="3" fill="var(--accent)" opacity="0.55" stroke="none"/></g>
+<g transform="translate(-51.4,7.05)"><text x="478.89" y="157" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="middle">0.1</text></g>
+<g transform="translate(-51.4,7.05)"><line x1="70" y1="208" x2="530" y2="208" stroke="var(--border-strong)" stroke-width="2" stroke-linecap="round"/></g>
+<g transform="translate(-51.4,7.05)"><path d="M 238.67 210 L 227.67 230 L 249.67 230 Z" fill="var(--amber)" stroke="var(--amber)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.5"/></g>
+<g transform="translate(-51.4,7.05)"><text x="238.67" y="248" font-size="12.5" fill="var(--amber)" stroke="none" text-anchor="middle" font-weight="600">E(X) = 3.5</text></g>
+<g transform="translate(-51.4,7.05)"><text x="300" y="262" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">0.1×1 + 0.2×2 + 0.4×3 + 0.2×4 + 0.1×8 = 3.5</text></g>
+<g transform="translate(-51.4,7.05)"><text x="300" y="286" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">注意那个 8：概率只有 0.1，却把重心从 2.8 拉到了 3.5</text></g>
+<g transform="translate(-51.4,7.05)"><text x="300" y="308" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">尾部的小概率大数值，对期望的影响被普遍低估</text></g></svg>
+```
+
 ```math
 label: 期望的线性性质
 E(aX+b)=aE(X)+b,\qquad E(X+Y)=E(X)+E(Y)
@@ -113,6 +139,38 @@ answer: 无论 $n$ 多大，平均装对 1 封
 
 - 期望是「加权平均」，不是「最可能值」。
 - 相关系数 $\rho=\dfrac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}\in[-1,1]$，只衡量线性相关。
+
+**线性性质不要求独立，这一条能省掉大量计算。**
+
+$$E(X_1+X_2+\cdots+X_n)=E(X_1)+\cdots+E(X_n)\quad\text{（永远成立）}$$
+
+```example
+title: 用线性性质算一个很难直接算的期望
+step: $n$ 个人各带一件礼物随机交换，问平均有几个人拿到自己的
+step: 直接算：要先求"恰好 $k$ 个人拿到自己"的分布，很麻烦
+step: 设 $X_i=1$ 表示第 $i$ 个人拿到自己，否则 0。$X=\sum X_i$
+step: $E(X_i)=P(\text{第 }i\text{ 个人拿到自己})=\dfrac{1}{n}$
+answer: $E(X)=n\cdot\dfrac{1}{n}=1$。无论多少人，平均都恰好 1 个——而且 $X_i$ 之间并不独立
+```
+
+**这个技巧叫指示变量法**，用法是：**把"计数"拆成一串 0-1 变量的和，再逐个求期望。** 它对"数有多少个满足条件的"这类问题几乎万能。
+
+```example
+title: 再用一次：抛骰子直到每种点数都出现过
+step: 设 $T_k$ 是"已出现 $k-1$ 种后，再出现一种新点数"所需次数
+step: 此时新点数的概率是 $\dfrac{6-(k-1)}{6}$，所以 $T_k$ 服从几何分布，$E(T_k)=\dfrac{6}{7-k}$
+step: 总次数 $T=\sum_{k=1}^{6}T_k$
+step: $E(T)=6\left(1+\dfrac12+\dfrac13+\dfrac14+\dfrac15+\dfrac16\right)=14.7$
+answer: 平均要抛约 14.7 次。这就是优惠券收集问题，一般公式是 $n H_n$
+```
+
+**方差就没这么好说话了：**
+
+$$\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)$$
+
+**只有协方差为零（比如独立）时，方差才可加。** 这是期望和方差最大的性质差别——**算期望可以无脑拆，算方差必须先检查相关性。**
+
+**投资组合分散风险，依据就是这一条**：两只负相关的股票组合起来，协方差项为负，总方差小于各自方差之和。
 
 ## 五、自测清单
 

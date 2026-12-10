@@ -57,6 +57,36 @@ answer: 概率约为 $0.224$
 
 不管题目多花哨，解题流程是固定的：
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.99 352.27" width="447.99" height="352.27" style="max-width:447.99px"><g transform="translate(-32,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">概率题的分流：先认清在问哪一层</text></g>
+<g transform="translate(-32,7.05)"><rect x="48" y="46" width="176" height="42" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-32,7.05)"><text x="136" y="71.03" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">问"至少一个"</text></g>
+<g transform="translate(-32,7.05)"><line x1="228" y1="67" x2="252.75" y2="67" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-32,7.05)"><path d="M 258 67 L 251.5 69.6 L 251.5 64.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-32,7.05)"><text x="268" y="72" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">算反面：1 − P(一个都没有)</text></g>
+<g transform="translate(-32,7.05)"><rect x="48" y="98" width="176" height="42" rx="9" fill="none" stroke="var(--teal)" stroke-width="1.5"/></g>
+<g transform="translate(-32,7.05)"><text x="136" y="123.03" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">给了"已知……"</text></g>
+<g transform="translate(-32,7.05)"><line x1="228" y1="119" x2="252.75" y2="119" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-32,7.05)"><path d="M 258 119 L 251.5 121.6 L 251.5 116.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-32,7.05)"><text x="268" y="124" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">条件概率，注意分母换成了条件</text></g>
+<g transform="translate(-32,7.05)"><rect x="48" y="150" width="176" height="42" rx="9" fill="none" stroke="var(--amber)" stroke-width="1.5"/></g>
+<g transform="translate(-32,7.05)"><text x="136" y="175.03" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">问"哪个原因更可能"</text></g>
+<g transform="translate(-32,7.05)"><line x1="228" y1="171" x2="252.75" y2="171" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-32,7.05)"><path d="M 258 171 L 251.5 173.6 L 251.5 168.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-32,7.05)"><text x="268" y="176" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">贝叶斯，先把先验写出来</text></g>
+<g transform="translate(-32,7.05)"><rect x="48" y="202" width="176" height="42" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-32,7.05)"><text x="136" y="227.03" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">问平均值 / 波动</text></g>
+<g transform="translate(-32,7.05)"><line x1="228" y1="223" x2="252.75" y2="223" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-32,7.05)"><path d="M 258 223 L 251.5 225.6 L 251.5 220.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-32,7.05)"><text x="268" y="228" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">期望与方差，优先用线性性质</text></g>
+<g transform="translate(-32,7.05)"><rect x="48" y="254" width="176" height="42" rx="9" fill="none" stroke="var(--teal)" stroke-width="1.5"/></g>
+<g transform="translate(-32,7.05)"><text x="136" y="279.02" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">n 很大问近似</text></g>
+<g transform="translate(-32,7.05)"><line x1="228" y1="275" x2="252.75" y2="275" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-32,7.05)"><path d="M 258 275 L 251.5 277.6 L 251.5 272.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-32,7.05)"><text x="268" y="280" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">中心极限定理，化成标准正态</text></g>
+<g transform="translate(-32,7.05)"><text x="300" y="326" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">第四行的「线性性质」最省事：E(X+Y)=E(X)+E(Y) 不要求独立</text></g></svg>
+```
+
 ```defs
 第一步 | 认分布 | 明确 $X$ 是什么、服从什么分布（或联合分布）
 第二步 | 写目标 | 把「求……」翻译成 $P(\cdot)$ 或 $E(\cdot)$
@@ -76,6 +106,38 @@ label: 三个「先看再算」的信号
 
 - 期望题优先试线性性，往往不用求分布。
 - 概率题算出大于 1 或负数，一定是某一步的条件漏了。
+
+**把判断式套在一道综合题上。**
+
+```example
+title: 一道串起多个知识点的题
+step: 某系统由 3 个独立部件串联，每个可靠度 0.9，问系统可靠度；再问 100 套这样的系统里有几套能工作
+step: ① 「串联且独立」→ 乘法：$0.9^3=0.729$
+step: ② 「100 套里几套」→ 二项分布 $B(100,\ 0.729)$
+step: ③ 期望 $=100\times0.729=72.9$ 套，方差 $=100\times0.729\times0.271=19.76$，标准差 $\approx 4.4$
+step: ④ $n$ 大，用正态近似：95% 的情形落在 $72.9\pm 8.7$，即 64 到 82 套
+answer: 四步各用一个工具，而每一步该用哪个，题面里的关键词已经说了
+```
+
+**关键词到工具的对应表：**
+
+| 题面出现 | 该想到 |
+| --- | --- |
+| 「都」「同时」「串联」+ 独立 | 概率相乘 |
+| 「至少一个」「或」 | 算反面，或用容斥 |
+| 「已知……求……」 | 条件概率，注意分母 |
+| 「是哪个原因造成的」 | 贝叶斯，先写先验 |
+| 「平均」「期望」 | 优先用线性性质，别急着求分布 |
+| 「$n$ 很大」「近似」 | 中心极限，标准化查表 |
+
+**最容易丢分的两个细节：**
+
+```text
+① 独立性没验就用乘法 —— 串联部件独立是题目给的，不是自然成立的
+② 方差直接相加 —— 只有不相关时才行，比期望严格
+```
+
+**最后一条检查：量纲和范围。** 概率必须落在 $[0,1]$，方差必须非负，期望必须在取值范围内。**算出一个 $-0.3$ 的概率或者 1.2 的概率，不用检查过程就知道错了**——这种秒级自检值得每道题都做。
 
 ## 四、自测清单
 

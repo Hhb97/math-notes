@@ -15,6 +15,31 @@ tags: [蒙特卡洛, 随机模拟, 方差, 置信区间, 进阶]
 
 求 $\pi$ 的经典做法：在单位正方形里随机撒点，落在四分之一圆内的比例乘 4 就是 $\pi$。
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 486.6 349.39" width="486.6" height="349.39" style="max-width:486.6px"><g transform="translate(-55.4,40.17)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">误差按 1/√n 下降：精度每加一位，样本要一百倍</text></g>
+<g transform="translate(-55.4,40.17)"><line x1="74" y1="236" x2="526" y2="236" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-55.4,40.17)"><line x1="74" y1="236" x2="74" y2="42" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-55.4,40.17)"><path d="M 526 236 L 519.5 238.6 L 519.5 233.4 Z" fill="var(--border-strong)" stroke="none"/></g>
+<g transform="translate(-55.4,40.17)"><path d="M 74 42 L 76.6 48.5 L 71.4 48.5 Z" fill="var(--border-strong)" stroke="none"/></g>
+<g transform="translate(-55.4,40.17)"><path d="M 224.27 -24.17 L 225.87 -18.92 L 227.47 -13.78 L 229.07 -8.75 L 230.67 -3.81 L 232.27 1.02 L 233.87 5.76 L 235.47 10.4 L 237.07 14.95 L 238.67 19.41 L 240.27 23.78 L 241.87 28.06 L 243.47 32.25 L 245.06 36.36 L 246.66 40.38 L 248.26 44.33 L 249.86 48.19 L 251.46 51.98 L 253.06 55.69 L 254.66 59.32 L 256.26 62.89 L 257.86 66.38 L 259.46 69.8 L 261.06 73.15 L 262.66 76.43 L 264.26 79.65 L 265.86 82.8 L 267.46 85.89 L 269.06 88.92 L 270.65 91.88 L 272.25 94.79 L 273.85 97.64 L 275.45 100.43 L 277.05 103.16 L 278.65 105.84 L 280.25 108.46 L 281.85 111.03 L 283.45 113.55 L 285.05 116.02 L 286.65 118.44 L 288.25 120.81 L 289.85 123.13 L 291.45 125.41 L 293.05 127.64 L 294.65 129.82 L 296.24 131.97 L 297.84 134.06 L 299.44 136.12 L 301.04 138.13 L 302.64 140.11 L 304.24 142.04 L 305.84 143.93 L 307.44 145.79 L 309.04 147.61 L 310.64 149.39 L 312.24 151.14 L 313.84 152.85 L 315.44 154.52 L 317.04 156.17 L 318.64 157.78 L 320.24 159.35 L 321.84 160.9 L 323.43 162.41 L 325.03 163.9 L 326.63 165.35 L 328.23 166.78 L 329.83 168.17 L 331.43 169.54 L 333.03 170.88 L 334.63 172.19 L 336.23 173.48 L 337.83 174.74 L 339.43 175.98 L 341.03 177.19 L 342.63 178.37 L 344.23 179.53 L 345.83 180.67 L 347.43 181.79 L 349.02 182.88 L 350.62 183.95 L 352.22 185 L 353.82 186.03 L 355.42 187.04 L 357.02 188.02 L 358.62 188.99 L 360.22 189.94 L 361.82 190.87 L 363.42 191.78 L 365.02 192.67 L 366.62 193.54 L 368.22 194.4 L 369.82 195.24 L 371.42 196.06 L 373.02 196.87 L 374.61 197.65 L 376.21 198.43 L 377.81 199.19 L 379.41 199.93 L 381.01 200.65 L 382.61 201.37 L 384.21 202.07 L 385.81 202.75 L 387.41 203.42 L 389.01 204.08 L 390.61 204.72 L 392.21 205.35 L 393.81 205.97 L 395.41 206.57 L 397.01 207.17 L 398.61 207.75 L 400.2 208.32 L 401.8 208.88 L 403.4 209.42 L 405 209.96 L 406.6 210.49 L 408.2 211 L 409.8 211.5 L 411.4 212 L 413 212.48 L 414.6 212.96 L 416.2 213.42 L 417.8 213.88 L 419.4 214.32 L 421 214.76 L 422.6 215.19 L 424.2 215.61 L 425.8 216.02 L 427.39 216.42 L 428.99 216.82 L 430.59 217.2 L 432.19 217.58 L 433.79 217.95 L 435.39 218.32 L 436.99 218.67 L 438.59 219.02 L 440.19 219.36 L 441.79 219.7 L 443.39 220.03 L 444.99 220.35 L 446.59 220.67 L 448.19 220.98 L 449.79 221.28 L 451.39 221.58 L 452.98 221.87 L 454.58 222.15 L 456.18 222.43 L 457.78 222.7 L 459.38 222.97 L 460.98 223.23 L 462.58 223.49 L 464.18 223.74 L 465.78 223.99 L 467.38 224.23 L 468.98 224.47 L 470.58 224.7 L 472.18 224.93 L 473.78 225.15 L 475.38 225.37 L 476.98 225.59 L 478.57 225.8 L 480.17 226 L 481.77 226.2 L 483.37 226.4 L 484.97 226.6 L 486.57 226.79 L 488.17 226.97 L 489.77 227.15 L 491.37 227.33 L 492.97 227.51 L 494.57 227.68 L 496.17 227.85 L 497.77 228.01 L 499.37 228.17 L 500.97 228.33 L 502.57 228.48 L 504.16 228.63 L 505.76 228.78 L 507.36 228.93 L 508.96 229.07 L 510.56 229.21 L 512.16 229.35 L 513.76 229.48 L 515.36 229.61 L 516.96 229.74" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(-55.4,40.17)"><circle cx="254.8" cy="59.64" r="3.2" fill="var(--amber)" stroke="none"/></g>
+<g transform="translate(-55.4,40.17)"><line x1="254.8" y1="236" x2="254.8" y2="59.64" stroke="var(--border)" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="3 3"/></g>
+<g transform="translate(-55.4,40.17)"><text x="254.8" y="254" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">10²</text></g>
+<g transform="translate(-55.4,40.17)"><text x="262.8" y="51.64" font-size="10.5" fill="var(--amber)" stroke="none" text-anchor="start">0.1000</text></g>
+<g transform="translate(-55.4,40.17)"><circle cx="345.2" cy="180.23" r="3.2" fill="var(--amber)" stroke="none"/></g>
+<g transform="translate(-55.4,40.17)"><line x1="345.2" y1="236" x2="345.2" y2="180.23" stroke="var(--border)" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="3 3"/></g>
+<g transform="translate(-55.4,40.17)"><text x="345.2" y="254" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">10³</text></g>
+<g transform="translate(-55.4,40.17)"><text x="353.2" y="172.23" font-size="10.5" fill="var(--amber)" stroke="none" text-anchor="start">0.0316</text></g>
+<g transform="translate(-55.4,40.17)"><circle cx="435.6" cy="218.36" r="3.2" fill="var(--amber)" stroke="none"/></g>
+<g transform="translate(-55.4,40.17)"><line x1="435.6" y1="236" x2="435.6" y2="218.36" stroke="var(--border)" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="3 3"/></g>
+<g transform="translate(-55.4,40.17)"><text x="435.6" y="254" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">10⁴</text></g>
+<g transform="translate(-55.4,40.17)"><text x="443.6" y="210.36" font-size="10.5" fill="var(--amber)" stroke="none" text-anchor="start">0.0100</text></g>
+<g transform="translate(-55.4,40.17)"><text x="300" y="274" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">样本数 n</text></g>
+<g transform="translate(-55.4,40.17)"><text x="92.08" y="50.82" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">误差</text></g>
+<g transform="translate(-55.4,40.17)"><text x="300" y="266" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">维数完全不出现在这个式子里——这是蒙特卡洛在高维上胜出的唯一原因</text></g>
+<g transform="translate(-55.4,40.17)"><text x="300" y="290" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">网格法在 d 维要 n^d 个点，蒙特卡洛还是 1/√n</text></g></svg>
+```
+
 ```defs
 估计量 | $\hat\theta=\dfrac1n\sum_{i=1}^n g(X_i)$ | 用样本均值估计 $E[g(X)]$
 无偏性 | $E(\hat\theta)=\theta$ | 平均意义上不偏
@@ -83,6 +108,44 @@ answer: 同样样本量下误差显著下降
 
 > [!TIP] 实务中的判断
 > 维数 $d>5$ 且函数不光滑、或者只关心「概率量级」时，蒙特卡洛几乎总是首选。
+
+**蒙特卡洛的适用边界，由那条 $1/\sqrt n$ 决定。**
+
+| 场景 | 该用吗 | 原因 |
+| --- | --- | --- |
+| 一维定积分 | **不该** | 辛普森法误差 $O(h^4)$，快得多 |
+| 十维积分 | **该** | 网格法要 $n^{10}$ 个点，不可能 |
+| 要 6 位有效数字 | 不该 | 需要约 $10^{12}$ 个样本 |
+| 复杂区域、高维期望 | 该 | 几乎没有别的办法 |
+
+```example
+title: 一维上网格法完胜
+step: 算 $\int_0^1 e^{-x^2}\mathrm{d}x$，要求误差 $10^{-6}$
+step: 【辛普森】误差 $O(h^4)$，取 $h=0.01$（100 个点）就到 $10^{-9}$
+step: 【蒙特卡洛】误差 $\approx\sigma/\sqrt n$，要 $10^{-6}$ 需约 $10^{12}$ 个样本
+answer: 差了十个数量级。一维上用蒙特卡洛是纯粹的浪费
+```
+
+**但维数一升，形势完全反转：**
+
+```text
+辛普森法在 d 维：误差 O(h⁴)，但点数 n = (1/h)^d
+要同样的 h，10 维需要 100^10 = 10^20 个点
+蒙特卡洛：仍然是 1/√n，和 d 无关
+```
+
+**交叉点大致在 4 到 6 维之间**，具体取决于被积函数的光滑度。
+
+**降低方差有几个标准手段，都比"加样本"划算：**
+
+| 技巧 | 做法 | 典型收益 |
+| --- | --- | --- |
+| **重要性抽样** | 在被积函数大的地方多采样 | 方差降一个量级以上 |
+| 对偶变量 | 同时用 $u$ 和 $1-u$ | 负相关抵消一部分波动 |
+| 控制变量 | 减去一个已知期望的相关量 | 取决于相关性强弱 |
+| 分层抽样 | 把区域切块，每块保证采样 | 消掉组间方差 |
+
+**第一行最有效，也最容易用错。** 重要性抽样要求提议分布的尾部**不能比目标分布薄**，否则权重会爆炸，方差反而变成无穷大——**而症状是结果看起来很稳定，实际上完全错了**，因为那几个巨大权重的样本根本没被抽到。
 
 ```quiz
 choice | 蒙特卡洛估计的误差随样本量 $n$ 的变化是 | 按 $1/\\sqrt n$ 缩小 ;; 按 $1/n$ 缩小 ;; 按 $1/n^2$ 缩小 ;; 与 $n$ 无关 | A | 由中心极限定理，估计量的标准差为 $\\sigma/\\sqrt n$。
