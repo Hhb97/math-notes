@@ -90,6 +90,40 @@ answer: 行列式等于 $-13$
 
 三种等价的理解，做题时按需切换：
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497.74 308.27" width="497.74" height="308.27" style="max-width:497.74px"><g transform="translate(-44,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">二阶行列式 = 单位方格被变换后的面积</text></g>
+<g transform="translate(-44,7.05)"><line x1="60" y1="196.97" x2="250" y2="196.97" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-44,7.05)"><line x1="90.65" y1="226" x2="90.65" y2="46" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-44,7.05)"><path d="M 250 196.97 L 243.5 199.56 L 243.5 194.37 Z" fill="var(--border-strong)" stroke="none"/></g>
+<g transform="translate(-44,7.05)"><path d="M 90.65 46 L 93.24 52.5 L 88.05 52.5 Z" fill="var(--border-strong)" stroke="none"/></g>
+<g transform="translate(-44,7.05)"><text x="248" y="216.97" font-size="12" fill="var(--muted)" stroke="none" text-anchor="end">x</text></g>
+<g transform="translate(-44,7.05)"><text x="99.65" y="42" font-size="12" fill="var(--muted)" stroke="none" text-anchor="start">y</text></g>
+<g transform="translate(-44,7.05)"><path d="M 90.65 196.97 L 151.94 196.97 L 151.94 138.9 L 90.65 138.9 Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" opacity="0.14"/></g>
+<g transform="translate(-44,7.05)"><path d="M 90.65 196.97 L 151.94 196.97 L 151.94 138.9 L 90.65 138.9 Z" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(-44,7.05)"><line x1="90.65" y1="196.97" x2="145.94" y2="196.97" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/></g>
+<g transform="translate(-44,7.05)"><path d="M 151.94 196.97 L 144.51 199.94 L 144.51 194 Z" fill="var(--accent)" stroke="none"/></g>
+<g transform="translate(-44,7.05)"><line x1="90.65" y1="196.97" x2="90.65" y2="144.9" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/></g>
+<g transform="translate(-44,7.05)"><path d="M 90.65 138.9 L 93.61 146.33 L 87.68 146.33 Z" fill="var(--accent)" stroke="none"/></g>
+<g transform="translate(-44,7.05)"><text x="155" y="250" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">单位正方形，面积 1</text></g>
+<g transform="translate(-44,7.05)"><line x1="262" y1="136" x2="311.25" y2="136" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round"/></g>
+<g transform="translate(-44,7.05)"><path d="M 318 136 L 309.64 139.34 L 309.64 132.66 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-44,7.05)"><text x="290" y="124" font-size="13" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">A</text></g>
+<g transform="translate(-44,7.05)"><line x1="330" y1="196.97" x2="520" y2="196.97" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-44,7.05)"><line x1="360.65" y1="226" x2="360.65" y2="46" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-44,7.05)"><path d="M 520 196.97 L 513.5 199.56 L 513.5 194.37 Z" fill="var(--border-strong)" stroke="none"/></g>
+<g transform="translate(-44,7.05)"><path d="M 360.65 46 L 363.24 52.5 L 358.05 52.5 Z" fill="var(--border-strong)" stroke="none"/></g>
+<g transform="translate(-44,7.05)"><text x="518" y="216.97" font-size="12" fill="var(--muted)" stroke="none" text-anchor="end">x</text></g>
+<g transform="translate(-44,7.05)"><text x="369.65" y="42" font-size="12" fill="var(--muted)" stroke="none" text-anchor="start">y</text></g>
+<g transform="translate(-44,7.05)"><path d="M 360.65 196.97 L 483.23 167.94 L 513.87 80.84 L 391.29 109.87 Z" fill="var(--amber)" stroke="var(--amber)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" opacity="0.14"/></g>
+<g transform="translate(-44,7.05)"><path d="M 360.65 196.97 L 483.23 167.94 L 513.87 80.84 L 391.29 109.87 Z" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(-44,7.05)"><line x1="360.65" y1="196.97" x2="477.39" y2="169.32" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round"/></g>
+<g transform="translate(-44,7.05)"><path d="M 483.23 167.94 L 476.68 172.54 L 475.31 166.76 Z" fill="var(--amber)" stroke="none"/></g>
+<g transform="translate(-44,7.05)"><line x1="360.65" y1="196.97" x2="389.3" y2="115.53" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round"/></g>
+<g transform="translate(-44,7.05)"><path d="M 391.29 109.87 L 391.62 117.86 L 386.03 115.89 Z" fill="var(--amber)" stroke="none"/></g>
+<g transform="translate(-44,7.05)"><text x="425" y="250" font-size="11.5" fill="var(--amber)" stroke="none" text-anchor="middle" font-weight="600">平行四边形，面积 = |det A| = 2.25</text></g>
+<g transform="translate(-44,7.05)"><text x="300" y="282" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">det = 0 意味着被压扁成一条线：面积没了，信息也没了，所以不可逆</text></g></svg>
+```
+
 | 视角 | 含义 |
 | --- | --- |
 | 几何 | $\lvert A\rvert$ 是线性变换对面积/体积的放大倍数，符号表示是否翻转定向 |
@@ -116,6 +150,36 @@ answer: 行列式为 4
 
 - 判断可逆：算行列式是否为 0，比求逆矩阵快得多。
 - 含参数的行列式，先提公因子再展开，能省大量计算。
+
+**把「面积倍数」这个解释用来快速判断几件事。**
+
+```example
+title: 不算行列式也能知道它是零
+step: $A=\begin{pmatrix}1&2&3\\2&4&6\\5&1&9\end{pmatrix}$，第二行是第一行的 2 倍
+step: 两行成比例 → 三个行向量共面 → 体积为零
+answer: $\det A=0$，不用展开。行（列）相关是 det=0 最常见的来源
+```
+
+**几个性质用几何一眼就明白：**
+
+| 性质 | 几何含义 |
+| --- | --- |
+| 交换两行，行列式变号 | 定向翻转（左手系变右手系） |
+| 某行乘 $k$，行列式乘 $k$ | 一条边拉长 $k$ 倍，体积也是 |
+| 某行加上另一行的倍数，不变 | 平行四边形"推斜"，底和高都没变 |
+| $\det(AB)=\det A\cdot\det B$ | 连做两个变换，倍数相乘 |
+
+**第三行解释了为什么消元不改变行列式**——这是计算时最常用的一条。
+
+```example
+title: 用消元算一个三阶行列式
+step: $\begin{vmatrix}2&1&3\\4&3&8\\6&5&16\end{vmatrix}$，$r_2-2r_1$、$r_3-3r_1$
+step: 变成 $\begin{vmatrix}2&1&3\\0&1&2\\0&2&7\end{vmatrix}$，再 $r_3-2r_2$
+step: 得上三角 $\begin{vmatrix}2&1&3\\0&1&2\\0&0&3\end{vmatrix}$
+answer: 对角线相乘 $=2\times1\times3=6$。$n$ 阶消元只要 $O(n^3)$，而按定义展开要 $n!$ 项
+```
+
+**这个复杂度差距在 $n$ 大时很夸张**：$n=20$ 时 $n!\approx2.4\times10^{18}$，而 $n^3=8000$。**所以实际计算行列式从来不用代数余子式展开**，那只是理论工具。
 
 ## 五、自测清单
 

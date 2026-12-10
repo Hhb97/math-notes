@@ -41,6 +41,32 @@ answer: 只有同型矩阵才能相加减
 注意 | 不交换 | 一般 $AB\ne BA$，甚至 $AB$ 有意义时 $BA$ 可能无意义
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 526 293.05" width="526" height="293.05" style="max-width:526px"><g transform="translate(-28,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">矩阵乘法为什么那样定义：它是变换的复合</text></g>
+<g transform="translate(-28,7.05)"><rect x="44" y="58" width="118" height="44" rx="9" fill="none" stroke="var(--muted)" stroke-width="1.5"/></g>
+<g transform="translate(-28,7.05)"><text x="103" y="84.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">x</text></g>
+<g transform="translate(-28,7.05)"><line x1="166" y1="80" x2="205.25" y2="80" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round"/></g>
+<g transform="translate(-28,7.05)"><path d="M 212 80 L 203.64 83.34 L 203.64 76.66 Z" fill="var(--teal)" stroke="none"/></g>
+<g transform="translate(-28,7.05)"><text x="189" y="66" font-size="12.5" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">B</text></g>
+<g transform="translate(-28,7.05)"><rect x="216" y="58" width="118" height="44" rx="9" fill="none" stroke="var(--teal)" stroke-width="1.5"/></g>
+<g transform="translate(-28,7.05)"><text x="275" y="84.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">Bx</text></g>
+<g transform="translate(-28,7.05)"><line x1="338" y1="80" x2="377.25" y2="80" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/></g>
+<g transform="translate(-28,7.05)"><path d="M 384 80 L 375.64 83.34 L 375.64 76.66 Z" fill="var(--accent)" stroke="none"/></g>
+<g transform="translate(-28,7.05)"><text x="361" y="66" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">A</text></g>
+<g transform="translate(-28,7.05)"><rect x="388" y="58" width="150" height="44" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-28,7.05)"><text x="463" y="84.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">A(Bx)</text></g>
+<g transform="translate(-28,7.05)"><line x1="103" y1="110" x2="103" y2="134" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/></g>
+<g transform="translate(-28,7.05)"><line x1="463" y1="110" x2="463" y2="134" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/></g>
+<g transform="translate(-28,7.05)"><line x1="103" y1="138" x2="448.25" y2="138" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round"/></g>
+<g transform="translate(-28,7.05)"><path d="M 455 138 L 446.64 141.34 L 446.64 134.66 Z" fill="var(--amber)" stroke="none"/></g>
+<g transform="translate(-28,7.05)"><text x="279" y="126" font-size="12.5" fill="var(--amber)" stroke="none" text-anchor="middle" font-weight="600">一步到位：(AB)x</text></g>
+<g transform="translate(-28,7.05)"><text x="300" y="176" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">要让两条路结果相同，AB 的定义就只能是「行乘列」那一种</text></g>
+<g transform="translate(-28,7.05)"><rect x="70" y="200" width="460" height="70" rx="9" fill="none" stroke="var(--border)" stroke-width="1.5"/></g>
+<g transform="translate(-28,7.05)"><text x="300" y="222" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">顺序不能换：先 B 后 A 写作 AB，右边的先作用</text></g>
+<g transform="translate(-28,7.05)"><text x="300" y="244" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">AB ≠ BA 不是"矩阵很怪"，是"先转再缩"和"先缩再转"本来就不同</text></g>
+<g transform="translate(-28,7.05)"><text x="300" y="262" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">而 (AB)C = A(BC) 成立，因为复合本来就满足结合律</text></g></svg>
+```
+
 ```math
 label: 矩阵乘法的元素公式
 c_{ij}=\sum_{k=1}^{s}a_{ik}b_{kj}
@@ -111,6 +137,34 @@ answer: 秩一矩阵的任意次幂都还是它的倍数
 
 - 判断两个矩阵能否相乘：左矩阵的列数 = 右矩阵的行数。
 - 求 $A^n$：先看能否拆成秩一矩阵、对角矩阵或「对角 + 幂零」。
+
+**「行乘列」和「列组合」是同一件事的两种读法，各自好用的场合不同。**
+
+```example
+title: 同一个乘法，两种算法
+step: $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$，$B=\begin{pmatrix}5&6\\7&8\end{pmatrix}$
+step: 【行乘列】$(AB)_{11}=1\cdot5+2\cdot7=19$，逐个元素算，共 8 次乘法
+step: 【列组合】$AB$ 的第 1 列 $=5\begin{pmatrix}1\\3\end{pmatrix}+7\begin{pmatrix}2\\4\end{pmatrix}=\begin{pmatrix}19\\43\end{pmatrix}$
+step: 第 2 列 $=6\begin{pmatrix}1\\3\end{pmatrix}+8\begin{pmatrix}2\\4\end{pmatrix}=\begin{pmatrix}22\\50\end{pmatrix}$
+answer: $AB=\begin{pmatrix}19&22\\43&50\end{pmatrix}$。两种算法结果当然一样，但后者直接说明「$AB$ 的列都在 $A$ 的列空间里」
+```
+
+**后面这句话是个有用的结论**：$C(AB)\subseteq C(A)$，于是 $r(AB)\le r(A)$。同理按行看得到 $r(AB)\le r(B)$，合起来：
+
+$$r(AB)\le\min\lbrace r(A),\ r(B)\rbrace$$
+
+**这条不等式不用记，从「列组合」的读法直接就能推出来。**
+
+**几个容易记反的性质：**
+
+| 式子 | 对不对 | 说明 |
+| --- | --- | --- |
+| $AB=BA$ | **一般不对** | 复合有先后 |
+| $(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$ | 对 | 注意顺序反过来 |
+| $(AB)^{-1}=B^{-1}A^{-1}$ | 对 | 同样反序：先脱外套后脱毛衣 |
+| $AB=0\Rightarrow A=0$ 或 $B=0$ | **不对** | $\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}0&0\\0&1\end{pmatrix}=0$ |
+
+**最后一行叫零因子，是矩阵与实数最本质的差别之一。** 它的直接后果是**矩阵不能随便约分**：$AB=AC$ 推不出 $B=C$，除非 $A$ 可逆。这条在化简矩阵等式时每次都要确认。
 
 ## 五、自测清单
 

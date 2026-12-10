@@ -77,6 +77,30 @@ B=P^{-1}AP\quad\Rightarrow\quad \operatorname{tr}(B)=\operatorname{tr}(A),\ |B|=
 
 线性变换是几何对象，矩阵只是它在某组基下的「照片」。换一组基，矩阵变成 $B=P^{-1}AP$，但秩、特征值、行列式、迹都不变。
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 318.27" width="552" height="318.27" style="max-width:552px"><g transform="translate(-24,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">同一个变换，换组基就换个矩阵</text></g>
+<g transform="translate(-24,7.05)"><rect x="226" y="46" width="148" height="40" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-24,7.05)"><text x="300" y="70.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">抽象的线性变换 T</text></g>
+<g transform="translate(-24,7.05)"><line x1="170" y1="96" x2="123.11" y2="124.86" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-24,7.05)"><path d="M 118 128 L 122.77 121.58 L 125.88 126.63 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-24,7.05)"><line x1="430" y1="96" x2="476.89" y2="124.86" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-24,7.05)"><path d="M 482 128 L 474.12 126.63 L 477.23 121.58 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-24,7.05)"><text x="140" y="116" font-size="11" fill="var(--muted)" stroke="none" text-anchor="end">取基 B₁</text></g>
+<g transform="translate(-24,7.05)"><text x="462" y="116" font-size="11" fill="var(--muted)" stroke="none" text-anchor="start">取基 B₂</text></g>
+<g transform="translate(-24,7.05)"><rect x="40" y="132" width="170" height="46" rx="9" fill="none" stroke="var(--teal)" stroke-width="1.5"/></g>
+<g transform="translate(-24,7.05)"><text x="125" y="159.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">A = [T]_{B₁}</text></g>
+<g transform="translate(-24,7.05)"><rect x="390" y="132" width="170" height="46" rx="9" fill="none" stroke="var(--amber)" stroke-width="1.5"/></g>
+<g transform="translate(-24,7.05)"><text x="475" y="159.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">A′ = [T]_{B₂}</text></g>
+<g transform="translate(-24,7.05)"><line x1="214" y1="155" x2="379.25" y2="155" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(-24,7.05)"><path d="M 386 155 L 377.64 158.34 L 377.64 151.66 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-24,7.05)"><text x="300" y="142" font-size="12.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">A′ = P⁻¹AP</text></g>
+<g transform="translate(-24,7.05)"><text x="300" y="198" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">P 是基变换矩阵：把 B₂ 的坐标翻译成 B₁ 的坐标</text></g>
+<g transform="translate(-24,7.05)"><rect x="120" y="222" width="360" height="44" rx="9" fill="none" stroke="var(--border)" stroke-width="1.5"/></g>
+<g transform="translate(-24,7.05)"><text x="300" y="240" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">不随基变化的量：行列式、迹、秩、特征值</text></g>
+<g transform="translate(-24,7.05)"><text x="300" y="258" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">它们描述的是 T 本身，不是某个矩阵表示</text></g>
+<g transform="translate(-24,7.05)"><text x="300" y="292" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">所以「相似矩阵」不是巧合，是同一个变换的不同视角</text></g></svg>
+```
+
 ```math
 label: 两个核心子空间
 \ker T=\{\mathbf{x}:T\mathbf{x}=\mathbf{0}\};\qquad
@@ -99,6 +123,33 @@ answer: $[T]=\begin{pmatrix}1&1\\2&0\end{pmatrix}$
 
 - 复合变换对应矩阵乘法，顺序不能反。
 - 判断线性：$T(\mathbf{0})=\mathbf{0}$ 是必要条件，先用它快速排除。
+
+**换基的具体算一遍。** 设 $T$ 在标准基下的矩阵是 $A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$，新基取 $\mathbf{p}_1=(1,0)^{\mathsf T}$，$\mathbf{p}_2=(1,1)^{\mathsf T}$：
+
+```example
+title: 换一组基，矩阵变了但变换没变
+step: $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$（新基向量按列排），$P^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}$
+step: $A'=P^{-1}AP=\begin{pmatrix}1&-1\\0&1\end{pmatrix}\begin{pmatrix}2&1\\0&3\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}$
+step: 算得 $A'=\begin{pmatrix}2&0\\0&3\end{pmatrix}$
+answer: 在新基下 $T$ 居然是对角的——换基的目的就是找一组让矩阵最简单的基
+```
+
+**对角化本质上就是在问：有没有一组基，让这个变换变成「各轴独立缩放」。** 有的话，新基就是特征向量，对角元就是特征值。
+
+**哪些量不随基变化？**
+
+| 量 | 不变吗 | 为什么 |
+| --- | --- | --- |
+| 行列式 | **不变** | $\det(P^{-1}AP)=\det A$ |
+| 迹 | **不变** | $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ |
+| 秩 | **不变** | 乘可逆阵不改变秩 |
+| 特征值 | **不变** | 特征多项式相同 |
+| 具体的矩阵元素 | 变 | 它只是某组基下的"坐标" |
+| 特征向量的坐标 | 变 | 方向没变，但坐标表示换了 |
+
+**这张表解释了一个常见困惑**：「为什么迹和行列式这么重要」。因为它们是**变换本身的性质**，而不是你挑的那组基的产物。一个量只要能被基的选择改变，它就不是几何事实。
+
+**$P$ 的方向容易记反。** 记忆方法：$P$ 的**列是新基在旧基下的坐标**，所以 $P$ 把「新坐标」翻译成「旧坐标」。$A'$ 作用在新坐标上，流程是：新坐标 $\xrightarrow{P}$ 旧坐标 $\xrightarrow{A}$ 旧坐标 $\xrightarrow{P^{-1}}$ 新坐标——**连起来正好是 $P^{-1}AP$，顺序一推就出来了。**
 
 ## 五、自测清单
 

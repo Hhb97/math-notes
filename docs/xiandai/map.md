@@ -62,6 +62,31 @@ answer: 有非零解，解空间维数为 $3-2=1$
 
 线代大题几乎都能按同一条流水线推进：
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 466.26 316.27" width="466.26" height="316.27" style="max-width:466.26px"><g transform="translate(-40,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">线代题的判断顺序</text></g>
+<g transform="translate(-40,7.05)"><rect x="56" y="44" width="190" height="44" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-40,7.05)"><text x="151" y="70.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">看到方程组</text></g>
+<g transform="translate(-40,7.05)"><line x1="250" y1="66" x2="276.75" y2="66" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-40,7.05)"><path d="M 282 66 L 275.5 68.6 L 275.5 63.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-40,7.05)"><text x="292" y="71" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">先算秩：r(A) 和 r(A|b) 比一比</text></g>
+<g transform="translate(-40,7.05)"><rect x="56" y="100" width="190" height="44" rx="9" fill="none" stroke="var(--teal)" stroke-width="1.5"/></g>
+<g transform="translate(-40,7.05)"><text x="151" y="126.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">看到方阵求逆</text></g>
+<g transform="translate(-40,7.05)"><line x1="250" y1="122" x2="276.75" y2="122" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-40,7.05)"><path d="M 282 122 L 275.5 124.6 L 275.5 119.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-40,7.05)"><text x="292" y="127" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">先算 det：为零直接不可逆，省掉消元</text></g>
+<g transform="translate(-40,7.05)"><rect x="56" y="156" width="190" height="44" rx="9" fill="none" stroke="var(--amber)" stroke-width="1.5"/></g>
+<g transform="translate(-40,7.05)"><text x="151" y="182.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">看到"是否可对角化"</text></g>
+<g transform="translate(-40,7.05)"><line x1="250" y1="178" x2="276.75" y2="178" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-40,7.05)"><path d="M 282 178 L 275.5 180.6 L 275.5 175.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-40,7.05)"><text x="292" y="183" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">先算特征值重数，再比几何重数</text></g>
+<g transform="translate(-40,7.05)"><rect x="56" y="212" width="190" height="44" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-40,7.05)"><text x="151" y="238.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">看到二次型</text></g>
+<g transform="translate(-40,7.05)"><line x1="250" y1="234" x2="276.75" y2="234" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-40,7.05)"><path d="M 282 234 L 275.5 236.6 L 275.5 231.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-40,7.05)"><text x="292" y="239" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">先配方或算顺序主子式，定正定性</text></g>
+<g transform="translate(-40,7.05)"><text x="300" y="290" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">共同点：先算一个"便宜的量"，用它砍掉大半可能，再动手算</text></g></svg>
+```
+
 ```defs
 第一步 | 写成矩阵 | 把条件（方程组、变换、二次型）统一成矩阵语言
 第二步 | 化简 | 行变换求秩、求逆、解方程组都用它
@@ -82,6 +107,38 @@ A^2=A\Rightarrow A\text{ 可对角化，特征值只能是 }0,1
 
 - 遇到「证明某矩阵可逆」：证 $|A|\ne0$ 或证 $A\mathbf{x}=0$ 只有零解。
 - 遇到「证明秩的不等式」：常用「构造齐次方程 + 维数公式」。
+
+**把流水线套在一道综合题上。**
+
+```example
+title: 已知 A 是 3 阶方阵，r(A)=2，求 Ax=0 的解空间维数和 A 的一个特征值
+step: ① 看到秩，先用秩-零化度：$\dim N(A)=n-r=3-2=1$
+step: ② 解空间非平凡 ⇒ 存在非零 $\mathbf{x}$ 使 $A\mathbf{x}=0=0\cdot\mathbf{x}$
+step: ③ 所以 $\lambda=0$ 是特征值，且几何重数为 1
+step: ④ 验算：$r(A)<n$ 与 $\det A=0$ 与 $0$ 是特征值，三者等价，互相印证
+answer: 解空间 1 维，$\lambda=0$ 是特征值。整道题没有算一个具体数字
+```
+
+**这道题展示了线代解题的核心手法：用"等价条件网"在概念之间跳，而不是埋头算。**
+
+**几个最常走的跳转：**
+
+```text
+r(A) < n        ⟺  det A = 0  ⟺  0 是特征值  ⟺  列相关  ⟺  Ax=0 有非零解
+A 实对称         ⟹  可正交对角化，特征值全实
+A 正定          ⟺  特征值全正  ⟺  顺序主子式全正  ⟺  存在可逆 C 使 A=CᵀC
+相似            ⟹  同特征值、同迹、同行列式、同秩（反之不成立）
+```
+
+**最后那个括号很重要**：同特征值不能推出相似。$\begin{pmatrix}2&0\\0&2\end{pmatrix}$ 和 $\begin{pmatrix}2&1\\0&2\end{pmatrix}$ 特征值相同，但前者可对角化后者不行，**它们不相似**。区分要看几何重数，也就是 Jordan 形。
+
+**考前自查的三个高频失分点：**
+
+```text
+① 特征向量忘了归一化（要求正交矩阵时必须单位化）
+② 二次型配方后漏掉变量替换是否可逆
+③ 秩的计算在行变换后忘了"非零行数"而去数列
+```
 
 ## 五、自测清单
 

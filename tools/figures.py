@@ -1069,8 +1069,370 @@ def d_gs_taylor():
     return f.wrap()
 
 
+# ==================== 线代：方程组的三种看法 ====================
+def d_la_views():
+    f = Fig()
+    f.text(300, 20, '同一个 Ax=b，三种读法各解决一类问题', 13, TXT, 'middle', '600')
+    # 行图像
+    p1 = Plot(f, 44, 44, 150, 150, (-0.6, 3.4), (-0.6, 3.4))
+    p1.axes('x', 'y')
+    p1.curve(lambda x: 3 - x, -0.4, 3.3, ACC, 2.0)
+    p1.curve(lambda x: (x + 1) / 2.0, -0.4, 3.3, TEA, 2.0)
+    p1.dot(5.0 / 3, 4.0 / 3, 3.6, AMB)
+    f.text(119, 212, '行图像：两条直线', 12, TXT, 'middle', '600')
+    f.text(119, 230, '解 = 交点', 11, MUT, 'middle')
+    f.text(119, 248, '适合判断「有没有解」', 11, MUT, 'middle')
+    # 列图像
+    p2 = Plot(f, 225, 44, 150, 150, (-0.6, 3.4), (-0.6, 3.4))
+    p2.axes('', '')
+    p2.arrow(0, 0, 1, 2, ACC, 2.0, 8)
+    p2.arrow(0, 0, 2.4, 0.6, TEA, 2.0, 8)
+    p2.arrow(0, 0, 2.8, 2.3, AMB, 2.2, 9)
+    p2.label(1, 2, 'a₁', 11, ACC, 'end', -4, 0)
+    p2.label(2.4, 0.6, 'a₂', 11, TEA, 'start', 4, 12)
+    p2.label(2.8, 2.3, 'b', 11, AMB, 'start', 4, -2)
+    f.text(300, 212, '列图像：列向量组合', 12, TXT, 'middle', '600')
+    f.text(300, 230, '解 = 组合系数', 11, MUT, 'middle')
+    f.text(300, 248, '适合理解秩与列空间', 11, MUT, 'middle')
+    # 变换图像
+    f.box(400, 60, 74, 36, 'x', ACC, 'none', 12, TXT)
+    f.arrow(478, 78, 516, 78, MUT, 1.6, 8)
+    f.box(520, 60, 74, 36, 'b', AMB, 'none', 12, TXT)
+    f.text(497, 110, 'A', 13, TEA, 'middle', '600')
+    f.text(497, 132, '把 x 搬到 b', 11, MUT, 'middle')
+    f.text(497, 162, '问「谁被搬到哪」', 11, MUT, 'middle')
+    f.text(497, 182, '就得到特征值', 11, MUT, 'middle')
+    f.text(481, 212, '变换图像：A 是动作', 12, TXT, 'middle', '600')
+    f.text(481, 230, '解 = 原像', 11, MUT, 'middle')
+    f.text(481, 248, '适合特征值与奇异值', 11, MUT, 'middle')
+    f.text(300, 278, '题目卡住时换一种读法，往往比硬算更快', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 线代：行列式是面积放大倍数 ====================
+def d_la_det():
+    f = Fig()
+    f.text(300, 20, '二阶行列式 = 单位方格被变换后的面积', 13, TXT, 'middle', '600')
+    p1 = Plot(f, 60, 46, 190, 180, (-0.5, 2.6), (-0.5, 2.6))
+    p1.axes('x', 'y')
+    q = [p1.P(0, 0), p1.P(1, 0), p1.P(1, 1), p1.P(0, 1)]
+    f.path(q, ACC, 1.8, fill=ACC, close=True, opacity=0.14)
+    f.path(q, ACC, 1.8, close=True)
+    p1.arrow(0, 0, 1, 0, ACC, 1.8, 8)
+    p1.arrow(0, 0, 0, 1, ACC, 1.8, 8)
+    f.text(155, 250, '单位正方形，面积 1', 11.5, ACC, 'middle', '600')
+    f.arrow(262, 136, 318, 136, MUT, 1.8, 9)
+    f.text(290, 124, 'A', 13, TEA, 'middle', '600')
+    p2 = Plot(f, 330, 46, 190, 180, (-0.5, 2.6), (-0.5, 2.6))
+    p2.axes('x', 'y')
+    a = (2.0, 0.5)
+    b = (0.5, 1.5)
+    q2 = [p2.P(0, 0), p2.P(*a), p2.P(a[0] + b[0], a[1] + b[1]), p2.P(*b)]
+    f.path(q2, AMB, 1.8, fill=AMB, close=True, opacity=0.14)
+    f.path(q2, AMB, 1.8, close=True)
+    p2.arrow(0, 0, a[0], a[1], AMB, 1.8, 8)
+    p2.arrow(0, 0, b[0], b[1], AMB, 1.8, 8)
+    f.text(425, 250, '平行四边形，面积 = |det A| = 2.25', 11.5, AMB, 'middle', '600')
+    f.text(300, 282, 'det = 0 意味着被压扁成一条线：面积没了，信息也没了，所以不可逆',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 线代：投影与正交分解 ====================
+def d_la_proj():
+    f = Fig()
+    f.text(300, 20, '投影：把 b 拆成「沿 a 的部分」加「垂直的部分」', 13, TXT, 'middle', '600')
+    p = Plot(f, 70, 44, 440, 210, (-0.3, 4.6), (-0.3, 2.6))
+    p.axes('', '')
+    p.arrow(0, 0, 4.2, 0.6, TEA, 2.2, 9)
+    p.label(4.2, 0.6, 'a', 12, TEA, 'start', 6, 4)
+    p.arrow(0, 0, 2.2, 2.2, ACC, 2.4, 9)
+    p.label(2.2, 2.2, 'b', 12, ACC, 'start', 6, -4)
+    t = (2.2 * 4.2 + 2.2 * 0.6) / (4.2 ** 2 + 0.6 ** 2)
+    px, py = 4.2 * t, 0.6 * t
+    p.arrow(0, 0, px, py, AMB, 2.6, 9)
+    p.label(px, py, 'proj', 12, AMB, 'middle', -6, 20)
+    p.seg(2.2, 2.2, px, py, MUT, 1.6, '5 4')
+    p.label((2.2 + px) / 2, (2.2 + py) / 2, 'e = b − proj', 11.5, MUT, 'start', 8, -4)
+    d = 0.16
+    ux, uy = 4.2 / 4.243, 0.6 / 4.243
+    vx, vy = -uy, ux
+    f.path([p.P(px + d * ux, py + d * uy),
+            p.P(px + d * ux + d * vx, py + d * uy + d * vy),
+            p.P(px + d * vx, py + d * vy)], MUT, 1.2)
+    f.text(300, 282, 'proj = (aᵀb / aᵀa)·a；误差 e 与 a 垂直——最小二乘就建立在这一点上',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 线代：求逆的增广消元 ====================
+def d_la_inverse():
+    f = Fig()
+    f.text(300, 20, '把 (A | E) 行变换成 (E | A⁻¹)', 13, TXT, 'middle', '600')
+    def blk(x, y, w, h, col, lab, sub):
+        f.box(x, y, w, h, '', col, 'none')
+        f.text(x + w / 2, y + h / 2 - 2, lab, 13, col, 'middle', '600')
+        f.text(x + w / 2, y + h / 2 + 16, sub, 10.5, MUT, 'middle')
+    blk(60, 56, 100, 70, 'A', '左边是待求矩阵', TXT)
+    blk(60, 56, 100, 70, 'A', '左边是待求矩阵', ACC)
+    blk(160, 56, 100, 70, 'E', '右边放单位阵', MUT)
+    f.text(110, 146, '起点', 11.5, MUT, 'middle')
+    f.arrow(272, 91, 330, 91, MUT, 1.8, 9)
+    f.text(301, 76, '同一串行变换', 11.5, TEA, 'middle', '600')
+    f.text(301, 112, '两边同步做', 11, MUT, 'middle')
+    blk(342, 56, 100, 70, 'E', '左边化成单位阵', MUT)
+    blk(442, 56, 100, 70, 'A⁻¹', '右边自动变成逆', AMB)
+    f.text(492, 146, '终点', 11.5, MUT, 'middle')
+    f.text(300, 186, '为什么成立：一串行变换等于左乘某个 P，于是 PA=E 推出 P=A⁻¹',
+           11.5, TXT, 'middle', '600')
+    f.text(300, 210, '右半边记录的正是这个 P——它一直在"旁听"左边做了什么', 11.5, MUT, 'middle')
+    f.text(300, 240, '左边化不成 E（出现全零行）就说明 A 不可逆，此时右半边没有意义',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 线代：Jordan 块的结构 ====================
+def d_la_jordan():
+    f = Fig()
+    f.text(300, 20, '不可对角化时，退而求其次：块对角', 13, TXT, 'middle', '600')
+    f.text(150, 52, '能对角化', 12.5, ACC, 'middle', '600')
+    for i in range(3):
+        for j in range(3):
+            on = (i == j)
+            col = ACC if on else GRID
+            f.add((80 + j * 46, 68 + i * 40, 80 + j * 46 + 42, 68 + i * 40 + 36),
+                  '<rect x="%s" y="%s" width="42" height="36" rx="5" fill="%s" opacity="%s" stroke="%s" stroke-width="1.2"/>'
+                  % (n(80 + j * 46), n(68 + i * 40), ACC if on else 'none', '0.16' if on else '0', col))
+            if on:
+                f.text(80 + j * 46 + 21, 68 + i * 40 + 23, 'λ%d' % (i + 1), 12, ACC, 'middle', '600')
+    f.text(150, 200, '每个特征值配齐了特征向量', 11, MUT, 'middle')
+    f.text(450, 52, '不能对角化', 12.5, AMB, 'middle', '600')
+    cells = {(0, 0): 'λ', (0, 1): '1', (1, 1): 'λ', (2, 2): 'λ'}
+    for i in range(3):
+        for j in range(3):
+            v = cells.get((i, j))
+            col = AMB if v else GRID
+            f.add((380 + j * 46, 68 + i * 40, 380 + j * 46 + 42, 68 + i * 40 + 36),
+                  '<rect x="%s" y="%s" width="42" height="36" rx="5" fill="%s" opacity="%s" stroke="%s" stroke-width="1.2"/>'
+                  % (n(380 + j * 46), n(68 + i * 40), AMB if v else 'none', '0.16' if v else '0', col))
+            if v:
+                f.text(380 + j * 46 + 21, 68 + i * 40 + 23, v, 12, AMB, 'middle', '600')
+    f.text(450, 200, '对角线上方多出的 1 就是"缺的那个向量"', 11, MUT, 'middle')
+    f.text(300, 240, '几何重数 < 代数重数时，特征向量不够用，只能补上广义特征向量',
+           11.5, TXT, 'middle', '600')
+    f.text(300, 264, 'Jordan 块的大小，正好记录了差了多少个', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 线代：最小二乘的几何 ====================
+def d_la_lsq():
+    f = Fig()
+    f.text(300, 20, '无解时，退而求「误差最小」——把 b 投影到列空间', 13, TXT, 'middle', '600')
+    f.add((50, 150, 550, 262),
+          '<path d="M 70 244 L 290 184 L 550 210 L 320 270 Z" fill="%s" opacity="0.10" stroke="%s" stroke-width="1.4"/>'
+          % (TEA, TEA))
+    f.text(96, 262, '列空间 C(A)：Ax 能到达的全部位置', 11.5, TEA, 'start', '600')
+    f.dot(310, 66, 4.2, ACC)
+    f.text(310, 54, 'b（观测数据，不在平面上）', 11.5, ACC, 'middle', '600')
+    f.dot(298, 216, 3.8, AMB)
+    f.text(262, 236, 'Ax̂ 投影点', 11.5, AMB, 'end', '600')
+    f.line(310, 72, 298, 212, MUT, 1.7, '5 4')
+    f.text(322, 146, '残差 e = b − Ax̂', 11.5, MUT, 'start', '600')
+    f.text(322, 166, '垂直于整个列空间', 11, MUT, 'start')
+    d = 11
+    f.path([(298 - d, 212 - 2), (298 - d + 3, 212 - d - 1), (298 + 2, 212 - d - 4)], MUT, 1.2)
+    f.text(300, 300, 'Aᵀe = 0 就是正规方程 AᵀAx̂ = Aᵀb 的全部来源', 11.5, TXT, 'middle', '600')
+    return f.wrap()
+
+
+# ==================== 线代：同一变换在不同基下 ====================
+def d_la_basis():
+    f = Fig()
+    f.text(300, 20, '同一个变换，换组基就换个矩阵', 13, TXT, 'middle', '600')
+    f.box(226, 46, 148, 40, '抽象的线性变换 T', ACC, 'none', 12, TXT)
+    f.arrow(170, 96, 118, 128, MUT, 1.5, 8)
+    f.arrow(430, 96, 482, 128, MUT, 1.5, 8)
+    f.text(140, 116, '取基 B₁', 11, MUT, 'end')
+    f.text(462, 116, '取基 B₂', 11, MUT, 'start')
+    f.box(40, 132, 170, 46, 'A = [T]_{B₁}', TEA, 'none', 12, TXT)
+    f.box(390, 132, 170, 46, 'A′ = [T]_{B₂}', AMB, 'none', 12, TXT)
+    f.arrow(214, 155, 386, 155, MUT, 1.6, 9)
+    f.text(300, 142, 'A′ = P⁻¹AP', 12.5, TXT, 'middle', '600')
+    f.text(300, 198, 'P 是基变换矩阵：把 B₂ 的坐标翻译成 B₁ 的坐标', 11.5, MUT, 'middle')
+    f.box(120, 222, 360, 44, '', GRID, 'none')
+    f.text(300, 240, '不随基变化的量：行列式、迹、秩、特征值', 12, TXT, 'middle', '600')
+    f.text(300, 258, '它们描述的是 T 本身，不是某个矩阵表示', 11, MUT, 'middle')
+    f.text(300, 292, '所以「相似矩阵」不是巧合，是同一个变换的不同视角', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 线代：考题通关流水线 ====================
+def d_la_pipeline():
+    f = Fig()
+    f.text(300, 20, '线代题的判断顺序', 13, TXT, 'middle', '600')
+    rows = [('看到方程组', '先算秩：r(A) 和 r(A|b) 比一比', ACC),
+            ('看到方阵求逆', '先算 det：为零直接不可逆，省掉消元', TEA),
+            ('看到"是否可对角化"', '先算特征值重数，再比几何重数', AMB),
+            ('看到二次型', '先配方或算顺序主子式，定正定性', ACC)]
+    y = 44
+    for a, b, col in rows:
+        f.box(56, y, 190, 44, a, col, 'none', 12, TXT)
+        f.arrow(250, y + 22, 282, y + 22, MUT, 1.3, 7)
+        f.text(292, y + 27, b, 11.5, MUT, 'start')
+        y += 56
+    f.text(300, 290, '共同点：先算一个"便宜的量"，用它砍掉大半可能，再动手算',
+           11.5, TXT, 'middle', '600')
+    return f.wrap()
+
+
+# ==================== 线代：矩阵乘法是复合 ====================
+def d_la_matmul():
+    f = Fig()
+    f.text(300, 20, '矩阵乘法为什么那样定义：它是变换的复合', 13, TXT, 'middle', '600')
+    f.box(44, 58, 118, 44, 'x', MUT, 'none', 12, TXT)
+    f.arrow(166, 80, 212, 80, TEA, 1.8, 9)
+    f.text(189, 66, 'B', 12.5, TEA, 'middle', '600')
+    f.box(216, 58, 118, 44, 'Bx', TEA, 'none', 12, TXT)
+    f.arrow(338, 80, 384, 80, ACC, 1.8, 9)
+    f.text(361, 66, 'A', 12.5, ACC, 'middle', '600')
+    f.box(388, 58, 150, 44, 'A(Bx)', ACC, 'none', 12, TXT)
+    f.line(103, 110, 103, 134, MUT, 1.2, '4 4')
+    f.line(463, 110, 463, 134, MUT, 1.2, '4 4')
+    f.arrow(103, 138, 455, 138, AMB, 1.8, 9)
+    f.text(279, 126, '一步到位：(AB)x', 12.5, AMB, 'middle', '600')
+    f.text(300, 176, '要让两条路结果相同，AB 的定义就只能是「行乘列」那一种', 12, TXT, 'middle', '600')
+    f.box(70, 200, 460, 70, '', GRID, 'none')
+    f.text(300, 222, '顺序不能换：先 B 后 A 写作 AB，右边的先作用', 11.5, MUT, 'middle')
+    f.text(300, 244, 'AB ≠ BA 不是"矩阵很怪"，是"先转再缩"和"先缩再转"本来就不同',
+           11.5, MUT, 'middle')
+    f.text(300, 262, '而 (AB)C = A(BC) 成立，因为复合本来就满足结合律', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 线代：二次型的三种形状 ====================
+def d_la_quad():
+    f = Fig()
+    import math as _m
+    f.text(300, 20, '正定、负定、不定：看等高线就够了', 13, TXT, 'middle', '600')
+    cfg = [(44, '正定', '椭圆，中心是最低点', ACC, 1.0, 2.2),
+           (225, '负定', '椭圆，中心是最高点', TEA, -1.0, -2.2),
+           (406, '不定', '双曲线，中心是鞍点', AMB, 1.0, -2.2)]
+    for x0, name, sub, col, a, b in cfg:
+        p = Plot(f, x0, 44, 150, 150, (-2.2, 2.2), (-2.2, 2.2))
+        p.axes()
+        for lev in (0.6, 1.5, 2.8):
+            pts = []
+            for i in range(241):
+                t = -2.1 + i * 4.2 / 240
+                if a * b > 0:
+                    r = lev
+                    pts.append(p.P(_m.sqrt(r / abs(a)) * _m.cos(t * 3),
+                                   _m.sqrt(r / abs(b)) * _m.sin(t * 3)))
+                else:
+                    v = (lev + a * t * t) / (-b)
+                    if v < 0 or v > 4.4:
+                        if len(pts) > 1:
+                            f.path(pts, col, 1.3)
+                        pts = []
+                        continue
+                    pts.append(p.P(t, _m.sqrt(v)))
+            if len(pts) > 1:
+                f.path(pts, col, 1.3)
+            if a * b < 0:
+                f.path([(x, 2 * p.Y(0) - y) for x, y in pts], col, 1.3)
+        p.dot(0, 0, 3.4, col)
+        f.text(x0 + 75, 214, name, 12.5, col, 'middle', '600')
+        f.text(x0 + 75, 232, sub, 10.5, MUT, 'middle')
+    f.text(300, 262, '判据：全部特征值同号即定号，有正有负就是不定', 11.5, TXT, 'middle', '600')
+    f.text(300, 284, '顺序主子式全为正 ⟺ 正定；交错变号 ⟺ 负定', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 线代：维数与子空间 ====================
+def d_la_dim():
+    f = Fig()
+    f.text(300, 20, '四个基本子空间，维数被秩锁死', 13, TXT, 'middle', '600')
+    f.text(152, 50, 'Rⁿ（定义域一侧）', 12, TXT, 'middle', '600')
+    f.text(452, 50, 'Rᵐ（陪域一侧）', 12, TXT, 'middle', '600')
+    f.box(58, 66, 188, 52, '行空间', ACC, 'none', 12, TXT)
+    f.text(152, 104, '维数 = r', 11, MUT, 'middle')
+    f.box(58, 132, 188, 52, '零空间 N(A)', MUT, 'none', 12, TXT)
+    f.text(152, 170, '维数 = n − r', 11, MUT, 'middle')
+    f.box(358, 66, 188, 52, '列空间 C(A)', TEA, 'none', 12, TXT)
+    f.text(452, 104, '维数 = r', 11, MUT, 'middle')
+    f.box(358, 132, 188, 52, '左零空间', MUT, 'none', 12, TXT)
+    f.text(452, 170, '维数 = m − r', 11, MUT, 'middle')
+    f.arrow(250, 92, 354, 92, AMB, 1.8, 9)
+    f.text(302, 80, 'A 一一对应', 11, AMB, 'middle', '600')
+    f.arrow(250, 158, 300, 120, MUT, 1.4, 8)
+    f.text(306, 150, '全被压成 0', 11, MUT, 'start')
+    f.text(300, 216, '秩-零化度定理：dim 行空间 + dim 零空间 = n', 12, TXT, 'middle', '600')
+    f.text(300, 240, '行秩 = 列秩 = r，所以左右两个 r 是同一个数', 11.5, MUT, 'middle')
+    f.text(300, 266, '一个 3×5 矩阵若秩为 2，零空间一定是 3 维——这是算出来的，不用猜',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 线代：解集 = 特解 + 齐次通解 ====================
+def d_la_solset():
+    f = Fig()
+    f.text(300, 20, '解集是一条平移过的直线，不过原点', 13, TXT, 'middle', '600')
+    p = Plot(f, 80, 44, 440, 206, (-2.4, 3.6), (-1.6, 2.8))
+    p.axes('x₁', 'x₂')
+    p.curve(lambda x: 0.55 * x, -2.3, 3.5, MUT, 1.8, dash='6 4')
+    p.curve(lambda x: 0.55 * x + 1.1, -2.3, 3.5, ACC, 2.3)
+    f.text(p.X(3.3), p.Y(0.55 * 3.3) + 16, 'Ax=0 的解：过原点', 11, MUT, 'end', '600')
+    f.text(p.X(-0.1), p.Y(0.55 * (-0.1) + 1.1) - 10, 'Ax=b 的解：平移了', 11, ACC, 'start', '600')
+    p.dot(0, 1.1, 3.6, AMB)
+    p.label(0, 1.1, '特解 x₀', 11, AMB, 'end', -6, 4)
+    p.dot(0, 0, 3.2, MUT)
+    p.arrow(0, 1.1, 1.8, 2.09, TEA, 1.8, 8)
+    f.text(p.X(1.9), p.Y(2.09) - 6, '沿齐次解方向滑动', 11, TEA, 'start')
+    f.text(300, 278, 'x = x₀ + k·ξ：换一个特解只是换个起点，整条直线不变',
+           11.5, TXT, 'middle', '600')
+    return f.wrap()
+
+
+# ==================== 线代：线性相关就是共线共面 ====================
+def d_la_dep():
+    f = Fig()
+    f.text(300, 20, '线性相关 = 有人是多余的', 13, TXT, 'middle', '600')
+    p1 = Plot(f, 58, 46, 200, 180, (-0.5, 3.2), (-0.5, 3.2))
+    p1.axes('', '')
+    p1.arrow(0, 0, 2.4, 0.9, ACC, 2.2, 9)
+    p1.arrow(0, 0, 0.8, 2.6, TEA, 2.2, 9)
+    p1.label(2.4, 0.9, 'a₁', 11.5, ACC, 'start', 5, 4)
+    p1.label(0.8, 2.6, 'a₂', 11.5, TEA, 'start', 5, -2)
+    f.text(158, 248, '无关：张成整个平面', 12, TXT, 'middle', '600')
+    f.text(158, 266, '去掉任何一个都少一维', 11, MUT, 'middle')
+    p2 = Plot(f, 342, 46, 200, 180, (-0.5, 3.2), (-0.5, 3.2))
+    p2.axes('', '')
+    p2.arrow(0, 0, 1.2, 0.45, ACC, 2.2, 9)
+    p2.arrow(0, 0, 2.7, 1.0125, TEA, 1.8, 9)
+    p2.label(1.2, 0.45, 'a₁', 11.5, ACC, 'middle', -4, 16)
+    p2.label(2.7, 1.0125, 'a₂ = 2.25 a₁', 11.5, TEA, 'start', 4, -6)
+    f.text(442, 248, '相关：只张成一条直线', 12, AMB, 'middle', '600')
+    f.text(442, 266, '去掉 a₂ 什么也没少', 11, MUT, 'middle')
+    f.text(300, 298, '判定就是解 k₁a₁+k₂a₂=0：只有全零解才无关，有非零解就相关',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
 # ==================== 登记表 ====================
 FIGURES = {
+    'xiandai/vector': [(('## 二、',), d_la_dep)],
+    'xiandai/system': [(('## 三、',), d_la_solset)],
+    'xiandai/space': [(('## 二、',), d_la_dim)],
+    'xiandai/quadratic': [(('## 三、',), d_la_quad)],
+    'xiandai/matrix': [(('## 二、',), d_la_matmul)],
+    'xiandai/map': [(('## 四、',), d_la_pipeline)],
+    'xiandai/linear-transform': [(('## 四、',), d_la_basis)],
+    'xiandai/least-squares': [(('## 二、',), d_la_lsq)],
+    'xiandai/jordan': [(('## 二、',), d_la_jordan)],
+    'xiandai/inverse': [(('## 二、',), d_la_inverse)],
+    'xiandai/inner-product': [(('## 一、',), d_la_proj)],
+    'xiandai/determinant': [(('## 四、',), d_la_det)],
+    'xiandai/bridge': [(('## 四、',), d_la_views)],
     'gaoshu/taylor': [(('## 一、',), d_gs_taylor)],
     'gaoshu/space-geom': [(('## 三、',), d_gs_dist)],
     'gaoshu/ode': [(('## 二、',), d_gs_slopefield)],

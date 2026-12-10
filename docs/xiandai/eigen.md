@@ -122,6 +122,37 @@ answer: 特征向量不够，不能对角化，只能化成 Jordan 形
 - 求特征值：先算 $|\lambda I-A|=0$，再对每个 $\lambda$ 解 $(\lambda I-A)\mathbf{x}=\mathbf{0}$。
 - 验证答案：$\sum\lambda_i=\operatorname{tr}A$，$\prod\lambda_i=|A|$，两个检查能抓住大部分计算错误。
 
+**手算一个 2×2，把整条链路走完。** 取 $A=\begin{pmatrix}3&1\\0&2\end{pmatrix}$：
+
+```example
+title: 从特征方程到对角化
+step: 特征方程 $\det(A-\lambda E)=(3-\lambda)(2-\lambda)=0$，得 $\lambda_1=3,\ \lambda_2=2$
+step: $\lambda=3$：解 $(A-3E)\mathbf{x}=0$，即 $\begin{pmatrix}0&1\\0&-1\end{pmatrix}\mathbf{x}=0$，得 $\mathbf{v}_1=(1,0)^{\mathsf T}$
+step: $\lambda=2$：$\begin{pmatrix}1&1\\0&0\end{pmatrix}\mathbf{x}=0$，得 $\mathbf{v}_2=(1,-1)^{\mathsf T}$
+step: 两个特征向量无关 → 可对角化，$P=\begin{pmatrix}1&1\\0&-1\end{pmatrix}$，$\Lambda=\operatorname{diag}(3,2)$
+answer: $A=P\Lambda P^{-1}$。验算：$\operatorname{tr}A=5=3+2$，$\det A=6=3\times2$ ✓
+```
+
+**最后那行验算几乎零成本，强烈建议每次都做**：特征值之和等于迹，之积等于行列式。算错一个特征值，这两条里至少有一条会对不上。
+
+**对角化真正的用处是算矩阵幂：**
+
+```text
+A¹⁰ = P Λ¹⁰ P⁻¹，而 Λ¹⁰ 只是把对角线各自十次方
+直接乘十次：  10 次 2×2 矩阵乘法
+对角化之后：  两次矩阵乘法 + 两个数的十次方
+n 大时差距是 O(n⁴) 对 O(n³)
+```
+
+**什么时候一定可对角化？** 两个充分条件最常用：
+
+```text
+① n 个互不相同的特征值 ⇒ 一定可对角化
+② 实对称矩阵 ⇒ 一定可正交对角化（P 还能取成正交阵）
+```
+
+**但「可对角化」不是必需 $n$ 个不同特征值**：单位阵的特征值全是 1，照样已经是对角的。判据的本质是**几何重数等于代数重数**，特征值互不相同只是保证这一点的一个方便条件。
+
 ## 五、自测清单
 
 - [ ] 能区分代数重数与几何重数，并各举一个两者不等的例子
