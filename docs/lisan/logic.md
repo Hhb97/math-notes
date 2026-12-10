@@ -77,7 +77,6 @@ p\to q\Leftrightarrow\neg p\lor q,\qquad \neg(p\to q)\Leftrightarrow p\land\neg 
 > [!CAUTION] 否定蕴含时别写错
 > $\neg(p\to q)$ 等价于 $p\land\neg q$，不是 $\neg p\to\neg q$。这是考试高频错误。
 
-
 ## 四、等值演算的三步套路
 
 判断两个命题公式是否等值，不用列真值表，按固定三步变形即可：
@@ -109,7 +108,6 @@ answer: 其实等值——吸收律常常能把「看起来复杂」的式子直
 
 - 判断重言式：化简到只剩 $\mathbf{T}$；或找反例赋值。
 - 逻辑等价与「值相等」是一回事，可以放心地做代数变形。
-
 
 ## 五、自测清单
 

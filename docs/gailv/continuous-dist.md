@@ -63,13 +63,6 @@ answer: 概率为 $0.3$
 <g transform="translate(-30,-10)"><text x="300" y="296" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">σ 越大越矮胖：曲线下面积恒为 1，所以只能往两边摊</text></g></svg>
 ```
 
-
-
-
-
-
-
-
 ```math
 label: 指数分布的密度与分布函数
 f(x)=\lambda e^{-\lambda x}\ (x\ge0),\qquad F(x)=1-e^{-\lambda x}\ (x\ge0)
@@ -107,7 +100,6 @@ answer: $P(X<130)\approx0.9772$
 > [!TIP] 三个常用经验值
 > 标准正态下：$\Phi(1)\approx0.8413$，$\Phi(2)\approx0.9772$，$\Phi(3)\approx0.9987$。约 $68\%$、$95\%$、$99.7\%$ 的数据落在均值附近 $1$、$2$、$3$ 个标准差内。
 
-
 ## 四、标准化与无记忆性
 
 连续分布的三巨头各有专属技巧：
@@ -139,7 +131,6 @@ answer: 第 90 百分位约为 119
 
 - 连续型求概率用积分，不用求和。
 - 正态的线性变换仍是正态：$aX+b\sim N(a\mu+b,a^2\sigma^2)$。
-
 
 ## 五、自测清单
 

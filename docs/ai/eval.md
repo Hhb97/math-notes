@@ -44,9 +44,6 @@ tags: [泛化, 过拟合, 正则化, 偏差方差, 混淆矩阵, F1]
 <g transform="translate(-10,-14)"><text x="300" y="334" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">复杂度上去训练误差一直降，验证误差先降后升——谷底就是该停的地方</text></g></svg>
 ```
 
-
-
-
 ```math
 label: 偏差-方差分解
 \mathbb{E}\big[(y-\hat f(x))^{2}\big]=\underbrace{\sigma^{2}}_{\text{噪声}}+\underbrace{\big(\mathbb{E}\hat f-f\big)^{2}}_{\text{偏差}^{2}}+\underbrace{\operatorname{Var}\hat f}_{\text{方差}}

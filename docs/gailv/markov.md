@@ -55,13 +55,6 @@ tags: [随机过程, 马尔可夫链, 进阶]
 <g transform="translate(-24,-9)"><text x="40" y="272" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">每一行三个转移概率之和为 1；矩阵 P 的每行元素加起来等于 1</text></g></svg>
 ```
 
-
-
-
-
-
-
-
 ```math
 label: 一步转移矩阵
 P=(p_{ij}),\qquad p_{ij}\ge0,\quad \sum_j p_{ij}=1
@@ -114,7 +107,6 @@ u_i=P(\text{最终被某吸收态吸收}\mid X_0=i)
 > [!CAUTION] 稳态不一定存在
 > 周期为 2 的链可能在两个分布间来回震荡，不收敛到单一稳态。做题前先检查不可约与周期性。
 
-
 ## 四、平稳分布怎么求
 
 马尔可夫链的长期行为由平稳分布刻画：$\boldsymbol{\pi}=\boldsymbol{\pi}P$，且 $\sum\pi_i=1$。
@@ -139,7 +131,6 @@ answer: $\pi=(2/3,\ 1/3)$
 
 - 平稳分布存在不唯一（多个闭类时）；不可约且非周期时极限分布就是平稳分布。
 - 转移矩阵每行和为 1，检查这个能抓住大多数建模错误。
-
 
 ## 五、自测清单
 

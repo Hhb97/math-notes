@@ -557,7 +557,8 @@ def main():
         if '自测清单' in text:
             continue
         n = numeral(text)
-        block = sec.replace('{N}', pick(n))
+        block = sec.replace('{N}', pick(n)).lstrip('
+')
         block += '\n\n## %s、自测清单\n\n' % pick(n + 1)
         block += '\n'.join('- [ ] ' + c for c in checks) + '\n\n'
         idx = text.rfind('```quiz')

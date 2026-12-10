@@ -103,9 +103,6 @@ label: 其中 softmax 按行做
 <g transform="translate(-22,-8.65)"><text x="222" y="226" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">左边是查询、上面是键；颜色越深权重越大，每行和为 1</text></g></svg>
 ```
 
-
-
-
 那张 $n\times n$ 的权重矩阵就是「谁在看谁」的全部信息。它每一行是一个查询对所有键的分配比例，行和恒为 1——这是 softmax 保证的。
 
 ```example

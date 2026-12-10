@@ -71,9 +71,6 @@ p_i(T)=\frac{\exp(z_i/T)}{\sum_j\exp(z_j/T)}
 <g transform="translate(-8,-9.8)"><text x="300" y="268" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">温度越低越尖、越高越平；概率最大的那一项始终没变</text></g></svg>
 ```
 
-
-
-
 两个极端可以直接看出来：
 - $T\to0$：最大项相对其他项被放大到无穷，$p$ 趋于 one-hot，等价于 $\arg\max$；
 - $T\to\infty$：所有 $z_i/T\to0$，$p$ 趋于均匀分布，输出接近瞎猜。

@@ -66,10 +66,32 @@ answer: 最小值 $0$，最大值 $e$
 > [!CAUTION] 题型地图不是公式表
 > 它的作用是帮你**开始动笔**。真正的把握来自把每种方法亲手做上三五道题，而不是把这张表背下来。
 
-
 ## 四、一道综合题的完整流水线
 
 考试里的大题往往把极限、导数、积分串起来。稳定的解题流水线是：
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478.96 334.27" width="478.96" height="334.27" style="max-width:478.96px"><g transform="translate(-54,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">拿到题先问四句话，再动笔</text></g>
+<g transform="translate(-54,7.05)"><rect x="70" y="42" width="212" height="46" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-54,7.05)"><text x="176" y="69.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">① 这是什么对象</text></g>
+<g transform="translate(-54,7.05)"><text x="298" y="62" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">极限 / 导数 / 积分 / 级数</text></g>
+<g transform="translate(-54,7.05)"><line x1="176" y1="88" x2="176" y2="98.75" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-54,7.05)"><path d="M 176 104 L 173.4 97.5 L 178.6 97.5 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-54,7.05)"><rect x="70" y="104" width="212" height="46" rx="9" fill="none" stroke="var(--teal)" stroke-width="1.5"/></g>
+<g transform="translate(-54,7.05)"><text x="176" y="131.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">② 直接代入行吗</text></g>
+<g transform="translate(-54,7.05)"><text x="298" y="124" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">行就结束，不行记下未定式类型</text></g>
+<g transform="translate(-54,7.05)"><line x1="176" y1="150" x2="176" y2="160.75" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-54,7.05)"><path d="M 176 166 L 173.4 159.5 L 178.6 159.5 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-54,7.05)"><rect x="70" y="166" width="212" height="46" rx="9" fill="none" stroke="var(--amber)" stroke-width="1.5"/></g>
+<g transform="translate(-54,7.05)"><text x="176" y="193.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">③ 该用哪条工具</text></g>
+<g transform="translate(-54,7.05)"><text x="298" y="186" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">因式分解 · 等价无穷小 · 洛必达 · 泰勒</text></g>
+<g transform="translate(-54,7.05)"><line x1="176" y1="212" x2="176" y2="222.75" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-54,7.05)"><path d="M 176 228 L 173.4 221.5 L 178.6 221.5 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-54,7.05)"><rect x="70" y="228" width="212" height="46" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-54,7.05)"><text x="176" y="255.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">④ 结果合理吗</text></g>
+<g transform="translate(-54,7.05)"><text x="298" y="248" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">量纲、符号、特殊值各验一次</text></g>
+<g transform="translate(-54,7.05)"><text x="300" y="308" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">④ 最容易被跳过，却是唯一能自己发现算错的一步</text></g></svg>
+```
 
 ```defs
 第一步 | 审条件 | 定义域、连续性、可导性、是否分段——条件决定能用哪些定理
@@ -91,6 +113,31 @@ label: 三个「用之前必须检查」的前提
 - 大题按步骤给分：写出「因为……所以可用……」比直接跳结果更安全。
 - 最后一步的合理性检查能救回大量计算错误。
 
+**把流水线套在一道真题上，看每一步砍掉了什么。**
+
+```example
+title: 求 lim (x→0) [ (1+x)^(1/x) − e ] / x
+step: ① 对象：$0/0$ 型极限，分子里有幂指函数
+step: ② 直接代入：分子 $e-e=0$，分母 $0$ → 确认是 $0/0$
+step: ③ 选工具：幂指函数先取对数化形，$(1+x)^{1/x}=e^{\frac{\ln(1+x)}{x}}$
+step: 　 指数部分 $\dfrac{\ln(1+x)}{x}=1-\dfrac{x}{2}+\dfrac{x^2}{3}-\cdots$
+step: 　 于是 $(1+x)^{1/x}=e\cdot e^{-x/2+o(x)}=e\left(1-\dfrac{x}{2}+o(x)\right)$
+step: 　 分子 $=-\dfrac{ex}{2}+o(x)$，除以 $x$ 得 $-\dfrac{e}{2}$
+step: ④ 验算：$x=0.01$ 时数值算得 $-1.3509$，而 $-e/2=-1.3591$，量级吻合
+answer: $-\dfrac{e}{2}$。第 ③ 步的关键动作是「见幂指先取对数」
+```
+
+**第 ④ 步值得单独说。** 很多人觉得代个数验算是浪费时间，但它能抓住两类最常见的错误：**符号错**（答案正负反了）和**系数错**（差个 2 或 $\frac12$）。这两类占了计算失分的大头，而且都能被一次代值发现。
+
+**验算的三种便宜做法：**
+
+```text
+代特殊值    取 x=0.01 或 0.1，和答案比量级与符号
+看量纲/齐次  各项的「阶」是否一致
+看极端情形   参数取 0 或 ∞ 时答案是否退化成已知结果
+```
+
+**第三种在带参数的题里最有效**：算出 $\int_0^a f$ 的结果后，令 $a\to0$ 应该得到 $0$；若不然，一定错了。
 
 ## 五、自测清单
 

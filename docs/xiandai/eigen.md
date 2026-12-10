@@ -43,13 +43,6 @@ tags: [特征值, 特征向量, 对角化]
 <g transform="translate(-42,6.2)"><text x="300" y="292" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">A 把 v 拉长为 2 倍但方向不变（特征向量），把 w 转了个方向</text></g></svg>
 ```
 
-
-
-
-
-
-
-
 ```math
 label: 特征方程的标准写法
 |\lambda E-A|=0\quad\Longleftrightarrow\quad A\xi=\lambda\xi,\ \xi\ne0
@@ -104,7 +97,6 @@ A=P\Lambda P^{-1},\quad \Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)
 > [!CAUTION] 特征向量不能为零
 > 任何向量都满足 $A0=\lambda0$，如果允许零向量，每个数都会变成「特征值」。定义里明确要求 $\xi\ne0$。
 
-
 ## 四、代数重数与几何重数
 
 特征值 $\lambda_0$ 的**代数重数**是它在特征多项式里的重数，**几何重数**是特征子空间 $\dim\ker(A-\lambda_0 I)$ 的维数。永远有
@@ -129,7 +121,6 @@ answer: 特征向量不够，不能对角化，只能化成 Jordan 形
 
 - 求特征值：先算 $|\lambda I-A|=0$，再对每个 $\lambda$ 解 $(\lambda I-A)\mathbf{x}=\mathbf{0}$。
 - 验证答案：$\sum\lambda_i=\operatorname{tr}A$，$\prod\lambda_i=|A|$，两个检查能抓住大部分计算错误。
-
 
 ## 五、自测清单
 

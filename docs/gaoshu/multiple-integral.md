@@ -75,13 +75,6 @@ answer: 积分值为 $\dfrac{1}{24}$
 <g transform="translate(-44,8.2)"><text x="196" y="290.51" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">把平面切成「环 × 扇形」小块，面积元换成 r dr dθ</text></g></svg>
 ```
 
-
-
-
-
-
-
-
 ```math
 label: 极坐标下的二重积分
 \iint_D f(x,y)\,d\sigma=\int_{\alpha}^{\beta}d\theta\int_{r_1(\theta)}^{r_2(\theta)}f(r\cos\theta,r\sin\theta)\,r\,dr
@@ -120,7 +113,6 @@ answer: 单位球体积为 $\dfrac{4\pi}{3}$
 > [!CAUTION] 极坐标的角度范围别默认写成 $0$ 到 $2\pi$
 > 只有完整圆才是 $0$ 到 $2\pi$。半圆、扇形、圆环都要按实际区域写角度限。
 
-
 ## 四、换坐标的信号与积分次序
 
 看到被积函数或区域带有某种对称，就该换坐标：
@@ -150,6 +142,26 @@ answer: 换序把「不可积」变成「可积」
 - 画区域永远比背公式有用：区域画错，界限必错。
 - 极坐标下先对 $r$ 积、再对 $\theta$ 积，通常更省事。
 
+**换序和换系的判断依据不一样，别混。**
+
+| 动作 | 什么时候做 | 代价 |
+| --- | --- | --- |
+| 交换积分次序 | 内层积不出来，或区域描述太啰嗦 | 要重画区域、重写限 |
+| 换成极坐标 | 区域是圆/扇形，或被积函数含 $x^2+y^2$ | 别忘了面积元多一个 $r$ |
+
+```example
+title: 一个必须换序才能算的积分
+step: 求 $\displaystyle\int_0^1\!\!\int_x^1 e^{y^2}\,\mathrm{d}y\,\mathrm{d}x$
+step: 内层 $\int e^{y^2}\mathrm{d}y$ 没有初等原函数，直接算不出来
+step: 画区域：$0\le x\le 1$，$x\le y\le 1$，即三角形 $\{0\le x\le y\le 1\}$
+step: 换序后外层对 $y$ 从 0 到 1，内层对 $x$ 从 0 到 $y$
+step: $\displaystyle\int_0^1 e^{y^2}\!\!\int_0^y\mathrm{d}x\,\mathrm{d}y=\int_0^1 y e^{y^2}\mathrm{d}y=\dfrac{e-1}{2}$
+answer: 换序之后内层多出的 $y$ 正好凑成 $\mathrm{d}(y^2)$，于是能积了
+```
+
+**换序的唯一可靠方法是画图。** 直接把 $\int_0^1\int_x^1$ 的限对调写成 $\int_0^1\int_y^1$ 是错的——**上下限里带变量时，对调绝不是把符号搬个家**。必须回到区域本身重新描述。
+
+**极坐标那个 $r$ 为什么会出现？** 因为面积元 $\mathrm{d}A$ 在极坐标下是一个「扇形小块」：径向边长 $\mathrm{d}r$，周向弧长 $r\,\mathrm{d}\theta$，所以 $\mathrm{d}A=r\,\mathrm{d}r\,\mathrm{d}\theta$。离原点越远，同样的角度张开得越宽——**$r$ 就是这个"越远越宽"的放大系数**，丢了它答案会系统性偏小。
 
 ## 五、自测清单
 

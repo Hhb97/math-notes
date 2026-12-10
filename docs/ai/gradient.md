@@ -114,9 +114,6 @@ answer: $\dfrac{\partial L}{\partial W_1}=W_2^{\top}(\hat y-y)\,x^{\top}$，形�
 <g transform="translate(-50,2.2)"><text x="300" y="336" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">同一张损失曲面：小步长一路下坡，大步长在陡的方向来回越界</text></g></svg>
 ```
 
-
-
-
 椭圆形的等高线代表「尺度不一致」：$y$ 方向曲率是 $x$ 方向的四倍。大步长在陡的方向上一步跨过谷底，于是来回震荡；小步长稳，但慢。
 
 ```example

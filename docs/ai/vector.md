@@ -77,9 +77,6 @@ label: 归一化之后，点积就是余弦
 <g transform="translate(-54,0.2)"><text x="300" y="352" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">夹角越小越相似；虚线是 a 在 b 上的投影，长度正是 a·b/|b|</text></g></svg>
 ```
 
-
-
-
 夹角越小，相似度越高。下面把投影也画出来了：$\mathbf{a}$ 在 $\mathbf{b}$ 上的投影长度是 $\dfrac{\mathbf{a}\cdot\mathbf{b}}{\lVert\mathbf{b}\rVert}$，方向余弦乘上模长就得到它。
 
 这条恒等式很实用：向量数据库只做「内积」一种运算，用户在入库前把向量归一化，就免费得到了余弦相似度。

@@ -73,7 +73,6 @@ B=P^{-1}AP\quad\Rightarrow\quad \operatorname{tr}(B)=\operatorname{tr}(A),\ |B|=
 > [!CAUTION] 相似与合同不同
 > 相似是 $P^{-1}AP$，保持特征值；合同是 $P^TAP$，用于二次型。两者不要混用。
 
-
 ## 四、同一变换，不同矩阵
 
 线性变换是几何对象，矩阵只是它在某组基下的「照片」。换一组基，矩阵变成 $B=P^{-1}AP$，但秩、特征值、行列式、迹都不变。
@@ -100,7 +99,6 @@ answer: $[T]=\begin{pmatrix}1&1\\2&0\end{pmatrix}$
 
 - 复合变换对应矩阵乘法，顺序不能反。
 - 判断线性：$T(\mathbf{0})=\mathbf{0}$ 是必要条件，先用它快速排除。
-
 
 ## 五、自测清单
 

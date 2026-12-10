@@ -106,7 +106,9 @@
   // 行内公式里的 < 会破坏 HTML 结构，渲染前统一替换成 \lt
   function guardMath(md) {
     return md.replace(/\$[^$\n]{1,200}\$/g, function (m) {
-      return m.replace(/</g, '\\lt ');
+      return m.replace(/</g, '\\lt ')
+        .replace(/\\\{/g, '\\lbrace ')
+        .replace(/\\\}/g, '\\rbrace ');
     });
   }
 

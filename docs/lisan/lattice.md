@@ -45,13 +45,6 @@ tags: [偏序, 格, 布尔代数]
 <g transform="translate(-10,-5)"><text x="26" y="300" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">哈斯图省掉自反与传递的边，只画「紧邻」的覆盖关系</text></g></svg>
 ```
 
-
-
-
-
-
-
-
 ```math
 label: 偏序的三条件
 a\preceq a;\quad a\preceq b\ \text{且}\ b\preceq a\Rightarrow a=b;\quad a\preceq b\ \text{且}\ b\preceq c\Rightarrow a\preceq c
@@ -111,7 +104,6 @@ answer: 幂集构成一个布尔代数
 > [!CAUTION] 偏序图不是哈斯图
 > 哈斯图要去掉自环和可由传递推出的边，只保留「覆盖」关系。画满所有边会让图难以辨认。
 
-
 ## 四、从偏序到布尔代数
 
 三层结构依次加强：
@@ -143,7 +135,6 @@ answer: $(\mathcal{P}(X),\cup,\cap,^c)$ 是布尔代数
 
 - 哈斯图只画覆盖关系，省掉自反与传递边。
 - 最大元/最小元不一定存在；存在时唯一。
-
 
 ## 五、自测清单
 

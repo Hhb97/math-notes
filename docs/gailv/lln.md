@@ -37,13 +37,6 @@ tags: [大数定律, 中心极限定理, 直觉]
 <g transform="translate(-43.4,4.2)"><text x="300" y="272" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">试验次数越多，频率越贴住真实概率；带宽按 1/√n 收缩</text></g></svg>
 ```
 
-
-
-
-
-
-
-
 ```math
 label: 大数定律的直观形式
 \frac{X_1+X_2+\cdots+X_n}{n}\ \xrightarrow{P}\ E(X)\quad(n\to\infty)
@@ -92,7 +85,6 @@ label: 二项分布正态近似的条件
 np\ge5\ \text{且}\ n(1-p)\ge5\ \text{时近似效果较好}
 ```
 
-
 ## 四、三种「收敛」与两个定理
 
 大数定律说「平均稳定」，中心极限定理说「波动是正态的」——两者回答不同问题。
@@ -120,7 +112,6 @@ answer: 可直接用正态算区间概率，注意连续性修正
 
 - 大数定律保证「频率 → 概率」，这是统计推断的基础。
 - CLT 的精度与 $n$ 有关，偏态重时需要更大的 $n$。
-
 
 ## 五、自测清单
 

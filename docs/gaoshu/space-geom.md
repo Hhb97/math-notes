@@ -79,6 +79,24 @@ label: 三个高频公式
 d=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}\ \text{（点到平面）}
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 310.27" width="512" height="310.27" style="max-width:512px"><g transform="translate(-44,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">点到平面的距离，是向量在法向量上的投影长</text></g>
+<g transform="translate(-44,7.05)"><path d="M 80 230 L 300 174 L 540 198 L 320 254 Z" fill="var(--accent)" opacity="0.10" stroke="var(--accent)" stroke-width="1.4"/></g>
+<g transform="translate(-44,7.05)"><text x="100" y="248" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="start" font-weight="600">平面 π：Ax+By+Cz+D=0</text></g>
+<g transform="translate(-44,7.05)"><circle cx="318" cy="74" r="4" fill="var(--amber)" stroke="none"/></g>
+<g transform="translate(-44,7.05)"><text x="318" y="62" font-size="11.5" fill="var(--amber)" stroke="none" text-anchor="middle" font-weight="600">P₀(x₀,y₀,z₀)</text></g>
+<g transform="translate(-44,7.05)"><circle cx="300" cy="204" r="3.6" fill="var(--teal)" stroke="none"/></g>
+<g transform="translate(-44,7.05)"><text x="272" y="222" font-size="11" fill="var(--teal)" stroke="none" text-anchor="end">Q 垂足</text></g>
+<g transform="translate(-44,7.05)"><line x1="318" y1="80" x2="300" y2="200" stroke="var(--amber)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 4"/></g>
+<g transform="translate(-44,7.05)"><text x="330" y="142" font-size="13" fill="var(--amber)" stroke="none" text-anchor="start" font-weight="600">d</text></g>
+<g transform="translate(-44,7.05)"><line x1="300" y1="204" x2="348.79" y2="113.94" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round"/></g>
+<g transform="translate(-44,7.05)"><path d="M 352 108 L 350.95 116.94 L 345.08 113.76 Z" fill="var(--teal)" stroke="none"/></g>
+<g transform="translate(-44,7.05)"><text x="362" y="118" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="start" font-weight="600">法向量 n=(A,B,C)</text></g>
+<g transform="translate(-44,7.05)"><text x="160" y="112" font-size="12" fill="var(--text)" stroke="none" text-anchor="start" font-weight="600">d = |A x₀ + B y₀ + C z₀ + D| / √(A²+B²+C²)</text></g>
+<g transform="translate(-44,7.05)"><text x="160" y="132" font-size="11" fill="var(--muted)" stroke="none" text-anchor="start">分子是「把 P₀ 代进平面方程」，分母是法向量长度</text></g>
+<g transform="translate(-44,7.05)"><text x="300" y="284" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">记不住公式就记这句话：代入值除以法向量的模</text></g></svg>
+```
+
 ```math
 label: 夹角用绝对值处理
 \cos\theta=\frac{|\mathbf{n}_1\cdot\mathbf{n}_2|}{|\mathbf{n}_1||\mathbf{n}_2|}\ \text{（两平面）};\qquad
@@ -109,6 +127,34 @@ answer: $d=\dfrac43$
 
 > [!TIP] 用「代入验证」收尾
 > 求出平面或直线方程后，把已知点代进去，一秒钟就能发现符号错误。这个习惯能挽回大量失分。
+
+**三个最高频的错误，各给一个能当场发现的检查动作。**
+
+| 错误 | 症状 | 检查动作 |
+| --- | --- | --- |
+| 叉积当成可交换 | 法向量方向反了 | $\mathbf{a}\times\mathbf{b}=-\mathbf{b}\times\mathbf{a}$，算完用右手定则核一次 |
+| 点积叉积混用 | 维度对不上 | 点积出**数**，叉积出**向量**——结果类型不对立刻停 |
+| 距离公式漏取模 | 距离出现负数 | 距离必非负，出负数一定是分子忘了绝对值 |
+
+```example
+title: 一道题里把三个检查都用上
+step: 求点 $P(1,2,3)$ 到平面 $2x-y+2z-6=0$ 的距离
+step: 法向量 $\mathbf{n}=(2,-1,2)$，$|\mathbf{n}|=\sqrt{4+1+4}=3$
+step: 代入：$2(1)-1(2)+2(3)-6=2-2+6-6=0$
+step: 距离 $=\dfrac{|0|}{3}=0$
+answer: 距离为 0，说明 $P$ **就在平面上**——代入得零不是算错，是在告诉你一个几何事实
+```
+
+**最后这步容易被当成错误。** 分子为 0 时很多人会回头反复检查计算，其实它只是说点落在平面上。**公式的分子就是「把点代进平面方程」，为零天然意味着满足方程。**
+
+**再给一个叉积方向的检查：** 求两平面交线的方向向量时用 $\mathbf{n}_1\times\mathbf{n}_2$。
+
+```text
+n₁=(1,0,0), n₂=(0,1,0)  →  n₁×n₂=(0,0,1)
+两个平面分别是 yOz 面和 xOz 面，交线是 z 轴  ✓
+```
+
+**用一个你知道答案的简单情形验证公式方向**，比重新推导一遍快得多，也更不容易出错。这个习惯在整个空间解析几何里都适用。
 
 ```quiz
 choice | 过点 $(1,2,3)$ 且以 $\mathbf{n}=(1,-1,2)$ 为法向量的平面方程是 | $x-y+2z-5=0$ ;; $x-y+2z+5=0$ ;; $x+y+2z-9=0$ ;; $x-y-2z+7=0$ | A | 点法式 $(x-1)-(y-2)+2(z-3)=0$，整理得 $x-y+2z-5=0$。

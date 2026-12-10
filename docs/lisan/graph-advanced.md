@@ -85,13 +85,6 @@ answer: $(A^2)_{13}=1$
 <g transform="translate(-3,-15)"><text x="34" y="258" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">最短路径 A→B→C→E→F，长度 4+1+7+3=15；绕经 D 至少要 18</text></g></svg>
 ```
 
-
-
-
-
-
-
-
 ```math
 label: 连通度的基本不等式
 \kappa(G)\le\lambda(G)\le\delta(G)
@@ -128,7 +121,6 @@ answer: 重复到所有顶点确定，得到单源最短路
 > [!CAUTION] 邻接矩阵幂数的是「通路」不是「简单路径」
 > $(A^k)_{ij}$ 允许重复顶点和边。若要数简单路径，不能直接用矩阵幂。
 
-
 ## 四、用矩阵算图的问题
 
 邻接矩阵 $A$ 把图变成代数对象，很多问题直接变成矩阵运算：
@@ -160,7 +152,6 @@ answer: 结束后 $d[i][j]$ 即最短距离
 
 - 路径计数用 $A^k$；连通性用可达矩阵（Warshall）。
 - 判断二分图：二着色，或看是否存在奇长度回路。
-
 
 ## 五、自测清单
 

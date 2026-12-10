@@ -71,7 +71,6 @@ f_{X+Y}(z)=\int_{-\infty}^{+\infty}f_X(x)f_Y(z-x)\,dx
 > [!CAUTION] 别忘记雅可比的倒数方向
 > 从 $(x,y)$ 变到 $(u,v)$ 时密度乘的是 $\left|\partial(x,y)/\partial(u,v)\right|$，不是它的倒数。写反会导致结果差平方倍。
 
-
 ## 四、变量变换的两种算法
 
 求 $Y=g(X)$ 的分布，有两条路：
@@ -102,7 +101,6 @@ answer: $f_Z(z)=\displaystyle\int f_{X,Y}(u,z-u)\,du$
 
 - 变换前先确定 $Y$ 的取值范围，这是最容易漏的一步。
 - 非单调变换（如 $Y=X^2$）用分布函数法更安全。
-
 
 ## 五、自测清单
 

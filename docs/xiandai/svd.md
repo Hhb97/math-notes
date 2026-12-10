@@ -46,13 +46,6 @@ tags: [SVD, 矩阵分解, 应用]
 <g transform="translate(-24,-0.23)"><text x="56" y="236" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">SVD：任意矩阵 = 旋转 · 拉伸 · 旋转；σ₁ 是最大放大倍数</text></g></svg>
 ```
 
-
-
-
-
-
-
-
 ```math
 label: SVD 的形式
 A_{m\times n}=U_{m\times m}\ \Sigma_{m\times n}\ V^T_{n\times n}
@@ -102,7 +95,6 @@ answer: 这就是图像压缩和推荐系统中降维的基本原理
 > [!CAUTION] SVD 不唯一
 > 对应相同奇异值的子空间内，正交基可以任意旋转；完整 SVD 的 $U,V$ 不唯一，但奇异值唯一。
 
-
 ## 四、奇异值的计算与用法
 
 任意矩阵（不必方阵、不必对称）都有 SVD：$A=U\Sigma V^\top$，$\sigma_i$ 是 $A^\top A$ 特征值的算术平方根。
@@ -128,7 +120,6 @@ answer: 条件数大 ⟹ 数值上不可靠，需要正则化
 
 - 奇异值一定是非负实数，且按从大到小排列。
 - 秩就是非零奇异值的个数，比行变换更稳健（数值计算中常用）。
-
 
 ## 五、自测清单
 

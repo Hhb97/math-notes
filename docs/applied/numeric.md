@@ -44,11 +44,6 @@ tags: [数值方法, 牛顿法, 数值积分, 收敛阶, 误差]
 <g transform="translate(-39.4,19.97)"><text x="300" y="290" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">在 x₀ 处作切线，切线与 x 轴的交点就是下一次迭代值</text></g></svg>
 ```
 
-
-
-
-
-
 ```math
 label: 牛顿法就是「切线求交」
 x_{k+1}=x_k-\frac{f(x_k)}{f'(x_k)}

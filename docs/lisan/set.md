@@ -77,7 +77,6 @@ label: 笛卡尔积的大小
 > [!CAUTION] 集合与多重集不同
 > 集合里元素不重复，$\{1,1,2\}=\{1,2\}$。计数问题里若允许重复，要用多重集或直接用乘法原理。
 
-
 ## 四、集合恒等式与计数公式
 
 集合运算与逻辑运算一一对应（$\cup\leftrightarrow\vee$，$\cap\leftrightarrow\wedge$，$^c\leftrightarrow\neg$），所以逻辑里的等值式可以整套搬过来。
@@ -111,7 +110,6 @@ answer: 共 33 个
 
 - 证明集合相等：双向包含，或对任意元素证「属于左边 ⟺ 属于右边」。
 - 笛卡尔积：$|A\times B|=|A|\cdot|B|$，且一般 $A\times B\ne B\times A$。
-
 
 ## 五、自测清单
 

@@ -72,9 +72,6 @@ L(w,b)=\frac1n\sum_{j=1}^{n}\big(\hat y_j-y_j\big)^2
 <g transform="translate(-4,2.92)"><text x="300" y="262" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">前向算损失，反向算梯度，优化器按梯度改参数——循环到损失不再下降</text></g></svg>
 ```
 
-
-
-
 > [!TIP] 一个够用的记法
 > 模型 = 函数，训练 = 优化，推理 = 代入。遇到任何新名词，先问它在这条链的哪一环。
 

@@ -816,10 +816,273 @@ def d_ai_overfit():
     return f.wrap()
 
 
+# ==================== 高数：函数从公式到映射 ====================
+def d_gs_mapping():
+    f = Fig()
+    f.text(300, 22, '同一个函数，两种看法', 13, TXT, 'middle', '600')
+    f.add((40, 40, 250, 250), '<ellipse cx="145" cy="150" rx="78" ry="104" fill="none" stroke="%s" stroke-width="1.5"/>' % STRONG)
+    f.add((350, 40, 560, 250), '<ellipse cx="455" cy="150" rx="78" ry="104" fill="none" stroke="%s" stroke-width="1.5"/>' % STRONG)
+    f.text(145, 38, '定义域 D', 12, MUT, 'middle', '600')
+    f.text(455, 38, '值域（含在陪域里）', 12, MUT, 'middle', '600')
+    pairs = [(88, 92), (122, 140), (168, 140), (205, 196)]
+    for i, (ys, yt) in enumerate(pairs):
+        f.dot(145, ys, 3.4, ACC)
+        f.dot(455, yt, 3.4, TEA)
+        f.arrow(152, ys, 448, yt, AMB if i == 2 else MUT, 1.2, 7)
+    f.text(300, 76, '每个输入恰好一个输出', 11.5, MUT, 'middle')
+    f.text(300, 162, '两个不同输入可以指向同一个输出', 11, AMB, 'middle')
+    f.text(300, 232, '不要求「有公式」，也不要求「能画出来」', 11.5, MUT, 'middle')
+    f.text(300, 276, '高中把函数当公式，大学把它当「集合之间的对应」——'
+                     '分段、递归、只存在而写不出的函数都合法', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 高数：三类间断点 ====================
+def d_gs_discont():
+    f = Fig()
+    f.text(300, 20, '三类间断点，看左右极限就能分', 13, TXT, 'middle', '600')
+    # 可去
+    p1 = Plot(f, 44, 40, 150, 150, (-1.6, 1.6), (-0.6, 2.4))
+    p1.axes()
+    p1.curve(lambda x: x + 1, -1.5, 1.5, ACC, 2.0)
+    f.add((p1.X(0) - 4, p1.Y(1) - 4, p1.X(0) + 4, p1.Y(1) + 4),
+          '<circle cx="%s" cy="%s" r="3.6" fill="var(--bg)" stroke="%s" stroke-width="1.8"/>'
+          % (n(p1.X(0)), n(p1.Y(1)), ACC))
+    f.text(119, 208, '可去间断点', 12, ACC, 'middle', '600')
+    f.text(119, 226, '左右极限相等', 11, MUT, 'middle')
+    f.text(119, 242, '补一个值就连续', 11, MUT, 'middle')
+    # 跳跃
+    p2 = Plot(f, 225, 40, 150, 150, (-1.6, 1.6), (-0.6, 2.4))
+    p2.axes()
+    p2.curve(lambda x: 0.4, -1.5, -0.02, TEA, 2.0)
+    p2.curve(lambda x: 1.8, 0.02, 1.5, TEA, 2.0)
+    f.dot(p2.X(0), p2.Y(0.4), 3.2, TEA)
+    f.add((p2.X(0) - 4, p2.Y(1.8) - 4, p2.X(0) + 4, p2.Y(1.8) + 4),
+          '<circle cx="%s" cy="%s" r="3.6" fill="var(--bg)" stroke="%s" stroke-width="1.8"/>'
+          % (n(p2.X(0)), n(p2.Y(1.8)), TEA))
+    f.text(300, 208, '跳跃间断点', 12, TEA, 'middle', '600')
+    f.text(300, 226, '左右极限都在', 11, MUT, 'middle')
+    f.text(300, 242, '但不相等，补不回来', 11, MUT, 'middle')
+    # 无穷
+    p3 = Plot(f, 406, 40, 150, 150, (-1.6, 1.6), (-0.6, 2.4))
+    p3.axes()
+    p3.curve(lambda x: 0.25 / (x * x) if abs(x) > 1e-6 else None, -1.5, -0.05, AMB, 2.0)
+    p3.curve(lambda x: 0.25 / (x * x) if abs(x) > 1e-6 else None, 0.05, 1.5, AMB, 2.0)
+    p3.vline(0, AMB, '4 4', 1.2)
+    f.text(481, 208, '无穷间断点', 12, AMB, 'middle', '600')
+    f.text(481, 226, '至少一侧趋于无穷', 11, MUT, 'middle')
+    f.text(481, 242, '属于第二类', 11, MUT, 'middle')
+    f.text(300, 274, '前两类叫第一类（左右极限都存在），其余统称第二类', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 高数：f 与 f' 对齐读单调与极值 ====================
+def d_gs_mono():
+    f = Fig()
+    import math as _m
+    fn = lambda x: x ** 3 / 3 - x
+    dfn = lambda x: x * x - 1
+    f.text(300, 20, "把 f 和 f' 上下对齐，单调与极值一眼可见", 13, TXT, 'middle', '600')
+    pa = Plot(f, 62, 36, 470, 120, (-2.3, 2.3), (-1.5, 1.5))
+    pa.axes('', 'f')
+    pa.curve(fn, -2.2, 2.2, ACC, 2.3)
+    for xv, nm in ((-1.0, '极大'), (1.0, '极小')):
+        pa.dot(xv, fn(xv), 3.4, AMB)
+        pa.label(xv, fn(xv), nm, 11, AMB, 'middle', 0, -10 if xv < 0 else 22)
+    pa.vline(-1, MUT, '4 4', 1.0)
+    pa.vline(1, MUT, '4 4', 1.0)
+    pb = Plot(f, 62, 186, 470, 110, (-2.3, 2.3), (-1.3, 3.4))
+    pb.axes('x', "f'")
+    pb.curve(dfn, -2.2, 2.2, TEA, 2.3)
+    pb.hline(0, STRONG, None, 1.2)
+    pb.vline(-1, MUT, '4 4', 1.0)
+    pb.vline(1, MUT, '4 4', 1.0)
+    pb.dot(-1, 0, 3.2, AMB)
+    pb.dot(1, 0, 3.2, AMB)
+    f.text(pb.X(-1.65), pb.Y(2.3), "f'>0 增", 11, TEA, 'middle', '600')
+    f.text(pb.X(0), pb.Y(-0.75), "f'<0 减", 11, TEA, 'middle', '600')
+    f.text(pb.X(1.65), pb.Y(2.3), "f'>0 增", 11, TEA, 'middle', '600')
+    f.text(300, 320, "f' 变号的点才是极值点；f'=0 但不变号（如 x³ 在 0 处）只是驻点", 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 高数：原函数族差一个常数 ====================
+def d_gs_antideriv():
+    f = Fig()
+    f.text(300, 20, '不定积分不是一条曲线，是一族', 13, TXT, 'middle', '600')
+    p = Plot(f, 62, 36, 470, 214, (-1.9, 1.9), (-2.2, 3.4))
+    p.axes('x', 'y')
+    base = lambda x: x * x
+    for c, col in ((1.2, MUT), (0.6, MUT), (0.0, ACC), (-0.6, MUT), (-1.2, MUT)):
+        p.curve(lambda x, c=c: base(x) + c, -1.8, 1.8, col, 2.2 if c == 0 else 1.3,
+                dash=None if c == 0 else '5 4')
+    x1 = 0.9
+    for c in (1.2, 0.0, -1.2):
+        y = base(x1) + c
+        p.seg(x1 - 0.55, y - 2 * x1 * 0.55, x1 + 0.55, y + 2 * x1 * 0.55, AMB, 1.5)
+        p.dot(x1, y, 2.8, AMB)
+    f.text(p.X(1.72), p.Y(base(1.72) + 1.2), 'C=1.2', 10.5, MUT, 'end')
+    f.text(p.X(1.72), p.Y(base(1.72)), 'C=0', 10.5, ACC, 'end', '600')
+    f.text(p.X(0.1), p.Y(2.95), '同一个 x 处，三条曲线的切线斜率完全相同', 11, AMB, 'start')
+    f.text(300, 274, "所以 ∫2x dx = x²+C：导数相同的函数之间只差常数，C 不是可省的装饰", 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 高数：等价无穷小在加减里翻车 ====================
+def d_gs_equiv():
+    f = Fig()
+    import math as _m
+    f.text(300, 20, '乘除里能换，加减里不能换', 13, TXT, 'middle', '600')
+    p = Plot(f, 66, 38, 466, 206, (0, 1.0), (-0.18, 0.02))
+    p.axes('x', '')
+    p.curve(lambda x: _m.sin(x) - x, 0, 1.0, ACC, 2.4)
+    p.curve(lambda x: -x ** 3 / 6, 0, 1.0, TEA, 2.0, dash='6 4')
+    p.curve(lambda x: 0.0, 0, 1.0, AMB, 2.0, dash='3 3')
+    f.text(p.X(0.78), p.Y(-0.055), 'sin x − x', 11.5, ACC, 'middle', '600')
+    f.text(p.X(0.93), p.Y(-0.135), '−x³/6', 11.5, TEA, 'middle', '600')
+    f.text(p.X(0.42), p.Y(-0.013), '若把 sin x 换成 x，结果恒为 0', 11, AMB, 'middle', '600')
+    p.dot(0.6, _m.sin(0.6) - 0.6, 3.0, ACC)
+    p.dot(0.6, -0.6 ** 3 / 6, 3.0, TEA)
+    f.text(300, 268, 'x=0.6 时真值 −0.0354，−x³/6 给 −0.0360，而「替换成 0」偏差 100%', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 高数：一道题的判断流水线 ====================
+def d_gs_pipeline():
+    f = Fig()
+    f.text(300, 20, '拿到题先问四句话，再动笔', 13, TXT, 'middle', '600')
+    steps = [('① 这是什么对象', '极限 / 导数 / 积分 / 级数'),
+             ('② 直接代入行吗', '行就结束，不行记下未定式类型'),
+             ('③ 该用哪条工具', '因式分解 · 等价无穷小 · 洛必达 · 泰勒'),
+             ('④ 结果合理吗', '量纲、符号、特殊值各验一次')]
+    y = 42
+    for i, (a, b) in enumerate(steps):
+        col = (ACC, TEA, AMB, ACC)[i]
+        f.box(70, y, 212, 46, a, col, 'none', 12, TXT)
+        f.text(298, y + 20, b, 11.5, MUT, 'start')
+        if i < 3:
+            f.arrow(176, y + 46, 176, y + 62, MUT, 1.3, 7)
+        y += 62
+    f.text(300, 308, '④ 最容易被跳过，却是唯一能自己发现算错的一步', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 高数：偏导数是沿坐标方向切一刀 ====================
+def d_gs_partial():
+    f = Fig()
+    f.text(300, 20, '偏导数 = 固定另一个变量，切出一条一元曲线', 13, TXT, 'middle', '600')
+    p = Plot(f, 60, 40, 230, 210, (-2.2, 2.2), (-2.2, 2.2))
+    p.axes('x', 'y')
+    for r, col in ((0.6, MUT), (1.1, MUT), (1.6, ACC), (2.05, MUT)):
+        pts = []
+        for i in range(97):
+            a = i / 96.0 * 6.2832
+            pts.append(p.P(r * 1.25 * __import__('math').cos(a), r * __import__('math').sin(a)))
+        f.path(pts, col, 1.7 if col == ACC else 1.1)
+    p.dot(0.9, 0.8, 3.4, AMB)
+    p.seg(-0.5, 0.8, 2.1, 0.8, AMB, 1.6, '5 4')
+    p.seg(0.9, -0.6, 0.9, 2.0, TEA, 1.6, '5 4')
+    f.text(p.X(2.08), p.Y(0.8) - 7, 'y 固定 → ∂f/∂x', 11, AMB, 'end', '600')
+    f.text(p.X(0.95), p.Y(2.08), 'x 固定 → ∂f/∂y', 11, TEA, 'start', '600')
+    f.text(175, 272, '等高线图：每条圈是一个高度', 11, MUT, 'middle')
+    f.box(325, 70, 230, 48, '两个偏导都存在', ACC, 'none', 12, TXT)
+    f.arrow(440, 118, 440, 140, MUT, 1.3, 7)
+    f.box(325, 142, 230, 48, '却可能不可微', AMB, 'none', 12, TXT)
+    f.text(440, 212, '偏导只看两个方向', 11.5, MUT, 'middle')
+    f.text(440, 232, '可微要求所有方向一起逼近', 11.5, MUT, 'middle')
+    f.text(440, 258, '这就是一元与多元最大的分叉', 11.5, AMB, 'middle', '600')
+    f.text(300, 300, '一元里「可导」和「可微」是一回事，多元里不是', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 高数：方向场与积分曲线 ====================
+def d_gs_slopefield():
+    f = Fig()
+    import math as _m
+    f.text(300, 20, "方向场：每点画一小段斜率 y'，曲线顺着它走", 13, TXT, 'middle', '600')
+    p = Plot(f, 62, 38, 470, 214, (-0.15, 3.1), (-0.15, 2.1))
+    p.axes('x', 'y')
+    for i in range(13):
+        for j in range(8):
+            x = 0.1 + i * 0.235
+            y = 0.1 + j * 0.25
+            s = y * (1 - y / 1.6)
+            dx = 0.085
+            dy = s * dx
+            m = _m.hypot(dx, dy)
+            dx, dy = dx / m * 0.1, dy / m * 0.1
+            p.seg(x - dx, y - dy, x + dx, y + dy, MUT, 1.0)
+    for y0v, col in ((0.18, ACC), (0.75, TEA), (1.95, AMB)):
+        pts = []
+        y = y0v
+        x = 0.0
+        while x <= 3.05:
+            pts.append(p.P(x, y))
+            y += y * (1 - y / 1.6) * 0.02
+            x += 0.02
+        f.path(pts, col, 2.1)
+    p.hline(1.6, STRONG, '5 4', 1.3)
+    f.text(p.X(3.0), p.Y(1.68), 'y=1.6 平衡解', 11, TXT, 'end', '600')
+    f.text(300, 276, '不解方程也能看出走向：这类方程的解都被吸向 y=1.6', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 高数：点到平面的距离就是投影 ====================
+def d_gs_dist():
+    f = Fig()
+    f.text(300, 20, '点到平面的距离，是向量在法向量上的投影长', 13, TXT, 'middle', '600')
+    f.add((60, 150, 540, 240),
+          '<path d="M 80 230 L 300 174 L 540 198 L 320 254 Z" fill="%s" opacity="0.10" stroke="%s" stroke-width="1.4"/>'
+          % (ACC, ACC))
+    f.text(100, 248, '平面 π：Ax+By+Cz+D=0', 11.5, ACC, 'start', '600')
+    f.dot(318, 74, 4.0, AMB)
+    f.text(318, 62, 'P₀(x₀,y₀,z₀)', 11.5, AMB, 'middle', '600')
+    f.dot(300, 204, 3.6, TEA)
+    f.text(272, 222, 'Q 垂足', 11, TEA, 'end')
+    f.line(318, 80, 300, 200, AMB, 1.6, '5 4')
+    f.text(330, 142, 'd', 13, AMB, 'start', '600')
+    f.arrow(300, 204, 352, 108, TEA, 1.8, 9)
+    f.text(362, 118, '法向量 n=(A,B,C)', 11.5, TEA, 'start', '600')
+    f.text(160, 112, 'd = |A x₀ + B y₀ + C z₀ + D| / √(A²+B²+C²)', 12, TXT, 'start', '600')
+    f.text(160, 132, '分子是「把 P₀ 代进平面方程」，分母是法向量长度', 11, MUT, 'start')
+    f.text(300, 284, '记不住公式就记这句话：代入值除以法向量的模', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 高数：泰勒多项式逐阶逼近 ====================
+def d_gs_taylor():
+    f = Fig()
+    import math as _m
+    f.text(300, 20, '阶数越高，贴合的区间越宽', 13, TXT, 'middle', '600')
+    p = Plot(f, 62, 38, 470, 214, (-4.2, 4.2), (-2.2, 2.2))
+    p.axes('x', 'y')
+    p.curve(_m.sin, -4.1, 4.1, ACC, 2.5)
+    p.curve(lambda x: x, -4.1, 4.1, MUT, 1.5, dash='5 4')
+    p.curve(lambda x: x - x ** 3 / 6, -4.1, 4.1, TEA, 1.7, dash='6 4')
+    p.curve(lambda x: x - x ** 3 / 6 + x ** 5 / 120, -4.1, 4.1, AMB, 1.7)
+    f.text(p.X(2.0), p.Y(1.42), 'sin x', 11.5, ACC, 'middle', '600')
+    f.text(p.X(1.55), p.Y(2.05), '1 阶：x', 11, MUT, 'middle', '600')
+    f.text(p.X(-2.5), p.Y(1.75), '3 阶', 11, TEA, 'middle', '600')
+    f.text(p.X(3.35), p.Y(0.55), '5 阶', 11, AMB, 'middle', '600')
+    p.dot(1, _m.sin(1), 2.8, ACC)
+    f.text(300, 276, 'x=1 处：1 阶差 0.159，3 阶差 0.0081，5 阶差 0.00020——每加两阶精度提高约两个数量级', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
 # ==================== 登记表 ====================
 FIGURES = {
+    'gaoshu/taylor': [(('## 一、',), d_gs_taylor)],
+    'gaoshu/space-geom': [(('## 三、',), d_gs_dist)],
+    'gaoshu/ode': [(('## 二、',), d_gs_slopefield)],
+    'gaoshu/multivar': [(('## 一、',), d_gs_partial)],
+    'gaoshu/map': [(('## 四、',), d_gs_pipeline)],
+    'gaoshu/limit': [(('## 四、',), d_gs_equiv)],
+    'gaoshu/integral': [(('## 一、',), d_gs_antideriv)],
+    'gaoshu/deriv-app': [(('## 二、',), d_gs_mono)],
+    'gaoshu/continuous': [(('## 二、',), d_gs_discont)],
+    'gaoshu/bridge': [(('## 二、',), d_gs_mapping)],
     'gaoshu/derivative': [(('## 一、', '## 二、'), d_secant)],
-    'gaoshu/limit': [(('## 二、', '## 三、'), d_epsilon)],
+    'gaoshu/epsilon': [(('## 二、', '## 三、'), d_epsilon)],
     'gaoshu/definite': [(('## 一、', '## 二、'), d_riemann)],
     'gaoshu/series': [(('## 三、', '## 四、'), d_series)],
     'gaoshu/gradient': [(('## 二、', '## 三、'), d_gradient)],
@@ -891,7 +1154,8 @@ def main():
                     k += 1
                 at = k
             lines[at:at] = [''] + block
-        path.write_text('\n'.join(lines), encoding='utf-8')
+        out = re.sub(r'\n{3,}', '\n\n', '\n'.join(lines))
+        path.write_text(out.rstrip() + '\n', encoding='utf-8')
         total += len(figs)
     print('figures written:', total)
 
