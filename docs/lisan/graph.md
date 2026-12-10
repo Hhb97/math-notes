@@ -21,6 +21,35 @@ tags: [图论, 连通性, 核心]
 注意 | 握手定理 | $\sum_{v\in V}d(v)=2|E|$
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342.96 322.27" width="342.96" height="322.27" style="max-width:342.96px"><g transform="translate(-128.52,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">所有点的度数加起来，正好是边数的两倍</text></g>
+<g transform="translate(-128.52,7.05)"><line x1="170" y1="80" x2="300" y2="62" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-128.52,7.05)"><line x1="300" y1="62" x2="430" y2="92" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-128.52,7.05)"><line x1="430" y1="92" x2="400" y2="200" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-128.52,7.05)"><line x1="400" y1="200" x2="210" y2="198" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-128.52,7.05)"><line x1="210" y1="198" x2="170" y2="80" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-128.52,7.05)"><line x1="170" y1="80" x2="430" y2="92" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-128.52,7.05)"><line x1="300" y1="62" x2="210" y2="198" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-128.52,7.05)"><circle cx="170" cy="80" r="16" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/></g>
+<g transform="translate(-128.52,7.05)"><text x="170" y="85" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">A</text></g>
+<g transform="translate(-128.52,7.05)"><text x="170" y="56" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="middle">deg 3</text></g>
+<g transform="translate(-128.52,7.05)"><circle cx="300" cy="62" r="16" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/></g>
+<g transform="translate(-128.52,7.05)"><text x="300" y="67" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">B</text></g>
+<g transform="translate(-128.52,7.05)"><text x="300" y="38" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="middle">deg 3</text></g>
+<g transform="translate(-128.52,7.05)"><circle cx="430" cy="92" r="16" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/></g>
+<g transform="translate(-128.52,7.05)"><text x="430" y="97" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">C</text></g>
+<g transform="translate(-128.52,7.05)"><text x="430" y="68" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="middle">deg 3</text></g>
+<g transform="translate(-128.52,7.05)"><circle cx="400" cy="200" r="16" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/></g>
+<g transform="translate(-128.52,7.05)"><text x="400" y="205" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">D</text></g>
+<g transform="translate(-128.52,7.05)"><text x="400" y="176" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="middle">deg 2</text></g>
+<g transform="translate(-128.52,7.05)"><circle cx="210" cy="198" r="16" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/></g>
+<g transform="translate(-128.52,7.05)"><text x="210" y="203" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">E</text></g>
+<g transform="translate(-128.52,7.05)"><text x="210" y="174" font-size="10.5" fill="var(--muted)" stroke="none" text-anchor="middle">deg 3</text></g>
+<g transform="translate(-128.52,7.05)"><text x="300" y="248" font-size="12.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">度数和 = 3+3+3+2+3 = 14 = 2 × 7 条边  ✓</text></g>
+<g transform="translate(-128.52,7.05)"><text x="300" y="274" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">推论：度数为奇的顶点必定成双出现，这里是 A B C E 四个</text></g>
+<g transform="translate(-128.52,7.05)"><text x="300" y="296" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">每条边给两端各加 1，所以总和一定是偶数</text></g></svg>
+```
+
 ```math
 label: 完全图与度数
 K_n\text{ 有 }n\text{ 个顶点，每两点相连},\quad d(v)=n-1,\quad |E|=\frac{n(n-1)}2
@@ -106,6 +135,38 @@ answer: 该序列不可图
 
 - 树是「连通且无回路」的图，等价于 $|E|=|V|-1$ 且连通。
 - 平面图满足欧拉公式 $|V|-|E|+|F|=2$。
+
+**从握手定理能直接推出好几个结论，都不用计算。**
+
+```example
+title: 三个"一眼结论"
+step: 【奇度点成双】度数和是偶数，偶度点贡献偶数，所以奇度点必须偶数个
+step: 【六人party】6 个人里必有 3 个互相认识或 3 个互相不认识（Ramsey 数 R(3,3)=6）
+step: 　 取一人，与其余 5 人之间 5 条关系，鸽巢原理保证至少 3 条同色
+step: 　 若那 3 人里有一对同色，连上这人就成三角形；若没有，那 3 人互为另一色
+answer: 第二条只用了鸽巢和分类讨论，一条边都不用画
+```
+
+**几个基本量的关系，画图前先算一遍能省很多事：**
+
+| 量 | 式子 | 用途 |
+| --- | --- | --- |
+| 度数和 | $\sum\deg = 2\lvert E\rvert$ | 验算边数 |
+| 树 | $\lvert E\rvert=\lvert V\rvert-1$ | 判断是不是树 |
+| 连通图 | $\lvert E\rvert\ge\lvert V\rvert-1$ | 边太少必不连通 |
+| 简单图上限 | $\lvert E\rvert\le\dfrac{n(n-1)}{2}$ | 边太多必有重边 |
+| 平面图 | $\lvert V\rvert-\lvert E\rvert+\lvert F\rvert=2$ | 欧拉公式 |
+
+```example
+title: 用欧拉公式证明 K₅ 不是平面图
+step: $K_5$ 有 $V=5$，$E=10$
+step: 简单平面图每个面至少由 3 条边围成，每条边被两个面共用，故 $2E\ge 3F$
+step: 代入欧拉公式：$F=2-V+E=2-5+10=7$
+step: 检查 $2\times10=20\ge 3\times7=21$ 不成立
+answer: 矛盾，所以 $K_5$ 画不成平面图——这是"证明做不到"的标准套路
+```
+
+**整条论证里没有尝试任何一种画法**，而是找了一个所有平面图都必须满足的不等式，再说明 $K_5$ 违反它。**这就是不变量法。**
 
 ## 五、自测清单
 

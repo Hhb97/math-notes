@@ -19,6 +19,36 @@ tags: [计数, 排列组合, 容斥]
 注意 | 关键区别 | 分类用加法，分步用乘法；先判断「做完还是做一步」
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 467 364.27" width="467" height="364.27" style="max-width:467px"><g transform="translate(-30,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">从 n 个里取 k 个：两个问题决定用哪条公式</text></g>
+<g transform="translate(-30,7.05)"><text x="178" y="58" font-size="12.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">顺序重要？</text></g>
+<g transform="translate(-30,7.05)"><text x="428" y="58" font-size="12.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">能重复取？</text></g>
+<g transform="translate(-30,7.05)"><rect x="46" y="78" width="146" height="44" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-30,7.05)"><text x="119" y="104.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">排列 Aⁿₖ</text></g>
+<g transform="translate(-30,7.05)"><text x="208" y="105" font-size="12" fill="var(--text)" stroke="none" text-anchor="start" font-weight="600">n!/(n−k)!</text></g>
+<g transform="translate(-30,7.05)"><text x="372" y="105" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">是</text></g>
+<g transform="translate(-30,7.05)"><text x="470" y="105" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">否</text></g>
+<g transform="translate(-30,7.05)"><rect x="46" y="132" width="146" height="44" rx="9" fill="none" stroke="var(--teal)" stroke-width="1.5"/></g>
+<g transform="translate(-30,7.05)"><text x="119" y="158.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">重复排列 nᵏ</text></g>
+<g transform="translate(-30,7.05)"><text x="208" y="159" font-size="12" fill="var(--text)" stroke="none" text-anchor="start" font-weight="600">nᵏ</text></g>
+<g transform="translate(-30,7.05)"><text x="372" y="159" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">是</text></g>
+<g transform="translate(-30,7.05)"><text x="470" y="159" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">是</text></g>
+<g transform="translate(-30,7.05)"><rect x="46" y="186" width="146" height="44" rx="9" fill="none" stroke="var(--amber)" stroke-width="1.5"/></g>
+<g transform="translate(-30,7.05)"><text x="119" y="212.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">组合 Cⁿₖ</text></g>
+<g transform="translate(-30,7.05)"><text x="208" y="213" font-size="12" fill="var(--text)" stroke="none" text-anchor="start" font-weight="600">n!/(k!(n−k)!)</text></g>
+<g transform="translate(-30,7.05)"><text x="372" y="213" font-size="12" fill="var(--amber)" stroke="none" text-anchor="middle" font-weight="600">否</text></g>
+<g transform="translate(-30,7.05)"><text x="470" y="213" font-size="12" fill="var(--amber)" stroke="none" text-anchor="middle" font-weight="600">否</text></g>
+<g transform="translate(-30,7.05)"><rect x="46" y="240" width="146" height="44" rx="9" fill="none" stroke="var(--muted)" stroke-width="1.5"/></g>
+<g transform="translate(-30,7.05)"><text x="119" y="266.2" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">重复组合</text></g>
+<g transform="translate(-30,7.05)"><text x="208" y="267" font-size="12" fill="var(--text)" stroke="none" text-anchor="start" font-weight="600">C(n+k−1, k)</text></g>
+<g transform="translate(-30,7.05)"><text x="372" y="267" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle" font-weight="600">否</text></g>
+<g transform="translate(-30,7.05)"><text x="470" y="267" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle" font-weight="600">是</text></g>
+<g transform="translate(-30,7.05)"><text x="372" y="70" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">顺序</text></g>
+<g transform="translate(-30,7.05)"><text x="470" y="70" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">重复</text></g>
+<g transform="translate(-30,7.05)"><text x="300" y="316" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">例：从 5 本书取 3 本摆在书架 → 顺序重要、不重复 → A⁵₃ = 60</text></g>
+<g transform="translate(-30,7.05)"><text x="300" y="338" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">例：从 5 种糖果买 3 颗 → 顺序不重要、可重复 → C(7,3) = 35</text></g></svg>
+```
+
 ```math
 label: 原理的记号
 \text{分类}:\ \sum_{i=1}^n m_i,\qquad \text{分步}:\ \prod_{i=1}^n m_i
@@ -110,6 +140,40 @@ answer: 共 36 种
 
 - 相同 vs 不同、有序 vs 无序，四个维度先分清。
 - 复杂题先固定一个元素再分类讨论，比硬算安全。
+
+**同一道题换个问法，公式就全变。** 从 5 种颜色里选 3 个涂三个格子：
+
+```example
+title: 四种模型，同一个「5 选 3」
+step: 【格子有序、颜色不重复】排列 $A_5^3=5\times4\times3=60$
+step: 【格子有序、颜色可重复】$5^3=125$
+step: 【格子无序、颜色不重复】组合 $C_5^3=10$
+step: 【格子无序、颜色可重复】重复组合 $C_{5+3-1}^{3}=C_7^3=35$
+answer: 60 / 125 / 10 / 35——读题时必须先确定「有序吗」「可重复吗」
+```
+
+**最后一行的公式最难记。** 用隔板法推一次就不会忘：
+
+```text
+从 5 种里可重复取 3 个，等价于：
+把 3 个相同的球放进 5 个有编号的盒子
+用 4 块隔板把 3 个球分成 5 段
+3 个球 + 4 块隔板 = 7 个位置，选 3 个放球
+→ C(7,3) = 35
+```
+
+**隔板法的通用形式**：$x_1+x_2+\cdots+x_k=n$ 的非负整数解个数是 $C_{n+k-1}^{\,k-1}$。
+
+```example
+title: 要求每个变量至少为 1 时
+step: $x_1+x_2+x_3=10$，要求 $x_i\ge 1$
+step: 先给每个变量预分 1，剩下 7 个自由分配
+step: 令 $y_i=x_i-1\ge 0$，转化为 $y_1+y_2+y_3=7$
+step: 解数 $=C_{7+3-1}^{2}=C_9^2=36$
+answer: 「至少 1 个」靠先垫底再转化，这是最常用的变形手法
+```
+
+**遇到「至多」怎么办？** 用容斥：先算无限制的，再减去违反约束的。**这是计数题里"正面难算就算反面"的典型用法。**
 
 ## 五、自测清单
 

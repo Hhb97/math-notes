@@ -19,6 +19,32 @@ tags: [递推, 特征方程, 进阶]
 注意 | 阶数 | 递推式中涉及前几项，就是几阶递推
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 314.27" width="552" height="314.27" style="max-width:552px"><g transform="translate(-64,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">T(n) = 2T(n/2) + n 的展开树</text></g>
+<g transform="translate(-64,7.05)"><rect x="90" y="54" width="410" height="36" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-64,7.05)"><text x="295" y="76.03" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">n</text></g>
+<g transform="translate(-64,7.05)"><text x="538" y="77" font-size="11.5" fill="var(--amber)" stroke="none" text-anchor="start" font-weight="600">合计 n</text></g>
+<g transform="translate(-64,7.05)"><rect x="90" y="108" width="200" height="36" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-64,7.05)"><text x="190" y="130.03" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">n/2</text></g>
+<g transform="translate(-64,7.05)"><rect x="300" y="108" width="200" height="36" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-64,7.05)"><text x="400" y="130.03" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">n/2</text></g>
+<g transform="translate(-64,7.05)"><text x="538" y="131" font-size="11.5" fill="var(--amber)" stroke="none" text-anchor="start" font-weight="600">合计 n</text></g>
+<g transform="translate(-64,7.05)"><rect x="90" y="162" width="95" height="36" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-64,7.05)"><text x="137.5" y="184.03" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">n/4</text></g>
+<g transform="translate(-64,7.05)"><rect x="195" y="162" width="95" height="36" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-64,7.05)"><text x="242.5" y="184.03" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">n/4</text></g>
+<g transform="translate(-64,7.05)"><rect x="300" y="162" width="95" height="36" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-64,7.05)"><text x="347.5" y="184.03" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">n/4</text></g>
+<g transform="translate(-64,7.05)"><rect x="405" y="162" width="95" height="36" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-64,7.05)"><text x="452.5" y="184.03" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">n/4</text></g>
+<g transform="translate(-64,7.05)"><text x="538" y="185" font-size="11.5" fill="var(--amber)" stroke="none" text-anchor="start" font-weight="600">合计 n</text></g>
+<g transform="translate(-64,7.05)"><text x="300" y="218" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">⋯⋯  共 log₂n 层  ⋯⋯</text></g>
+<g transform="translate(-64,7.05)"><text x="538" y="218" font-size="11.5" fill="var(--amber)" stroke="none" text-anchor="start" font-weight="600">每层都是 n</text></g>
+<g transform="translate(-64,7.05)"><line x1="80" y1="238" x2="600" y2="238" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/></g>
+<g transform="translate(-64,7.05)"><text x="300" y="262" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">T(n) = n × log₂n = Θ(n log n)</text></g>
+<g transform="translate(-64,7.05)"><text x="300" y="288" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">归并排序正是这个式子；换成 2T(n/2)+1 则每层减半，结果是 Θ(n)</text></g></svg>
+```
+
 ```math
 label: 斐波那契递推
 F_0=0,\ F_1=1,\quad F_n=F_{n-1}+F_{n-2}\ (n\ge2)
@@ -103,6 +129,39 @@ answer: $a_n=\dfrac{1}{\sqrt5}\left(\phi^n-\psi^n\right)$
 
 - 一阶递推 $a_n=pa_{n-1}+q$ 可化为等比：令 $b_n=a_n-\dfrac{q}{1-p}$。
 - 递推的初值个数要等于阶数，否则解不唯一。
+
+**特征方程法走一遍，连重根情形一起。**
+
+```example
+title: 斐波那契的通项
+step: $F_n=F_{n-1}+F_{n-2}$，特征方程 $x^2=x+1$
+step: 根 $x_{1,2}=\dfrac{1\pm\sqrt5}{2}$，记 $\varphi=1.618\ldots$，$\psi=-0.618\ldots$
+step: 通解 $F_n=A\varphi^n+B\psi^n$，代入 $F_0=0,F_1=1$ 得 $A=-B=\dfrac{1}{\sqrt5}$
+step: $F_n=\dfrac{\varphi^n-\psi^n}{\sqrt5}$
+answer: 因为 $\lvert\psi\rvert<1$，$n$ 稍大时 $F_n$ 就是 $\dfrac{\varphi^n}{\sqrt5}$ 四舍五入——$F_{10}=55$，$\varphi^{10}/\sqrt5=55.0036$ ✓
+```
+
+**重根时要补一个 $n$ 的因子：**
+
+```text
+特征根 r 是 k 重根 → 通解里出现 r^n, n·r^n, n²·r^n, …, n^(k-1)·r^n
+
+例：a_n = 4a_{n-1} − 4a_{n-2}，特征方程 (x−2)²=0
+    通解 a_n = (A + Bn)·2^n，而不是 A·2^n + B·2^n（那只有一个自由度）
+```
+
+**这和微分方程里重根要乘 $x$ 是同一回事**，也和前面 Jordan 块里出现 $te^{\lambda t}$ 是同一个现象——**三处的根源都是"特征空间维数不够，要补广义解"。**
+
+**主定理给渐近阶，不用解出通项：**
+
+| 递推 | 比较 | 结果 |
+| --- | --- | --- |
+| $T(n)=2T(n/2)+n$ | 两边同阶 | $\Theta(n\log n)$，归并排序 |
+| $T(n)=2T(n/2)+1$ | 分治占优 | $\Theta(n)$，树的遍历 |
+| $T(n)=T(n/2)+1$ | 合并占优 | $\Theta(\log n)$，二分查找 |
+| $T(n)=7T(n/2)+n^2$ | 分治占优 | $\Theta(n^{\log_2 7})\approx\Theta(n^{2.81})$，Strassen |
+
+**最后一行就是 Strassen 矩阵乘法为什么快于 $n^3$**：把 8 次乘法减到 7 次，指数从 3 降到 2.81。**看起来只省了一次，但它在递推里被放大成了指数上的差别。**
 
 ## 五、自测清单
 

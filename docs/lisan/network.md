@@ -43,6 +43,47 @@ answer: 不满足 Hall 条件，不存在覆盖所有学生的匹配
 方法 | 匈牙利算法 | 反复寻找增广路并翻转路径上的匹配状态
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 518 344.27" width="518" height="344.27" style="max-width:518px"><g transform="translate(-36,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">最大流 = 最小割：瓶颈在哪，上限就在哪</text></g>
+<g transform="translate(-36,7.05)"><line x1="70" y1="140" x2="204.6" y2="74.62" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/></g>
+<g transform="translate(-36,7.05)"><path d="M 210 72 L 204.61 77.92 L 202.02 72.58 Z" fill="var(--border-strong)" stroke="none"/></g>
+<g transform="translate(-36,7.05)"><text x="140" y="99" font-size="11" fill="var(--border-strong)" stroke="none" text-anchor="middle" font-weight="600">10</text></g>
+<g transform="translate(-36,7.05)"><line x1="70" y1="140" x2="204.6" y2="205.38" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/></g>
+<g transform="translate(-36,7.05)"><path d="M 210 208 L 202.02 207.42 L 204.61 202.08 Z" fill="var(--border-strong)" stroke="none"/></g>
+<g transform="translate(-36,7.05)"><text x="140" y="167" font-size="11" fill="var(--border-strong)" stroke="none" text-anchor="middle" font-weight="600">8</text></g>
+<g transform="translate(-36,7.05)"><line x1="210" y1="72" x2="374" y2="72" stroke="var(--amber)" stroke-width="2" stroke-linecap="round"/></g>
+<g transform="translate(-36,7.05)"><path d="M 380 72 L 372.57 74.97 L 372.57 69.03 Z" fill="var(--amber)" stroke="none"/></g>
+<g transform="translate(-36,7.05)"><text x="295" y="65" font-size="11" fill="var(--amber)" stroke="none" text-anchor="middle" font-weight="600">6</text></g>
+<g transform="translate(-36,7.05)"><line x1="210" y1="72" x2="375.31" y2="204.25" stroke="var(--amber)" stroke-width="2" stroke-linecap="round"/></g>
+<g transform="translate(-36,7.05)"><path d="M 380 208 L 372.34 205.68 L 376.05 201.04 Z" fill="var(--amber)" stroke="none"/></g>
+<g transform="translate(-36,7.05)"><text x="295" y="133" font-size="11" fill="var(--amber)" stroke="none" text-anchor="middle" font-weight="600">4</text></g>
+<g transform="translate(-36,7.05)"><line x1="210" y1="208" x2="374" y2="208" stroke="var(--amber)" stroke-width="2" stroke-linecap="round"/></g>
+<g transform="translate(-36,7.05)"><path d="M 380 208 L 372.57 210.97 L 372.57 205.03 Z" fill="var(--amber)" stroke="none"/></g>
+<g transform="translate(-36,7.05)"><text x="295" y="201" font-size="11" fill="var(--amber)" stroke="none" text-anchor="middle" font-weight="600">9</text></g>
+<g transform="translate(-36,7.05)"><line x1="380" y1="72" x2="514.6" y2="137.38" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/></g>
+<g transform="translate(-36,7.05)"><path d="M 520 140 L 512.02 139.42 L 514.61 134.08 Z" fill="var(--border-strong)" stroke="none"/></g>
+<g transform="translate(-36,7.05)"><text x="450" y="99" font-size="11" fill="var(--border-strong)" stroke="none" text-anchor="middle" font-weight="600">7</text></g>
+<g transform="translate(-36,7.05)"><line x1="380" y1="208" x2="514.6" y2="142.62" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round"/></g>
+<g transform="translate(-36,7.05)"><path d="M 520 140 L 514.61 145.92 L 512.02 140.58 Z" fill="var(--border-strong)" stroke="none"/></g>
+<g transform="translate(-36,7.05)"><text x="450" y="167" font-size="11" fill="var(--border-strong)" stroke="none" text-anchor="middle" font-weight="600">5</text></g>
+<g transform="translate(-36,7.05)"><circle cx="70" cy="140" r="17" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/></g>
+<g transform="translate(-36,7.05)"><text x="70" y="145" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">s</text></g>
+<g transform="translate(-36,7.05)"><circle cx="210" cy="72" r="17" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.8"/></g>
+<g transform="translate(-36,7.05)"><text x="210" y="77" font-size="12.5" fill="var(--border-strong)" stroke="none" text-anchor="middle" font-weight="600">a</text></g>
+<g transform="translate(-36,7.05)"><circle cx="210" cy="208" r="17" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.8"/></g>
+<g transform="translate(-36,7.05)"><text x="210" y="213" font-size="12.5" fill="var(--border-strong)" stroke="none" text-anchor="middle" font-weight="600">b</text></g>
+<g transform="translate(-36,7.05)"><circle cx="380" cy="72" r="17" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.8"/></g>
+<g transform="translate(-36,7.05)"><text x="380" y="77" font-size="12.5" fill="var(--border-strong)" stroke="none" text-anchor="middle" font-weight="600">c</text></g>
+<g transform="translate(-36,7.05)"><circle cx="380" cy="208" r="17" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.8"/></g>
+<g transform="translate(-36,7.05)"><text x="380" y="213" font-size="12.5" fill="var(--border-strong)" stroke="none" text-anchor="middle" font-weight="600">d</text></g>
+<g transform="translate(-36,7.05)"><circle cx="520" cy="140" r="17" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/></g>
+<g transform="translate(-36,7.05)"><text x="520" y="145" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">t</text></g>
+<g transform="translate(-36,7.05)"><line x1="290" y1="36" x2="290" y2="248" stroke="var(--amber)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="7 5"/></g>
+<g transform="translate(-36,7.05)"><text x="290" y="266" font-size="11.5" fill="var(--amber)" stroke="none" text-anchor="middle" font-weight="600">一条割：容量 6+4+9 = 19</text></g>
+<g transform="translate(-36,7.05)"><text x="300" y="296" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">但出口侧更紧：c→t 与 d→t 合计 7+5 = 12，这才是最小割</text></g>
+<g transform="translate(-36,7.05)"><text x="300" y="318" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">所以最大流是 12——找瓶颈比一条条增广路地试快得多</text></g></svg>
+```
+
 ```math
 label: 增广路的效果
 \text{找到增广路}\ \Rightarrow\ \text{匹配数增加 1}
@@ -109,6 +150,46 @@ answer: 不存在饱和左部的匹配
 
 - 增广路算法：Ford–Fulkerson（可能慢）、Edmonds–Karp（BFS 找最短路，$O(VE^2)$）、Dinic。
 - 最小割的容量等于最大流，割边就是瓶颈所在。
+
+**最大流最小割定理把两个看似无关的问题绑在一起，而它的用处是把别的问题"翻译"成网络流。**
+
+```example
+title: 二分图最大匹配转成最大流
+step: 左边 $n$ 个点、右边 $m$ 个点，原有的边容量设为 1
+step: 加超级源 $s$ 连所有左点，容量 1；加超级汇 $t$，所有右点连 $t$，容量 1
+step: 跑最大流，流值就是最大匹配数
+step: 容量 1 保证了每个点最多被用一次——这正是匹配的定义
+answer: 不用另写匹配算法，直接复用网络流
+```
+
+**这种"建模成流"的套路覆盖面很广：**
+
+| 原问题 | 怎么建模 |
+| --- | --- |
+| 二分图最大匹配 | 上面这个 |
+| 最小点覆盖 | König 定理：等于最大匹配 |
+| 项目选择收益最大化 | 最小割 |
+| 图像前景背景分割 | 最小割 |
+
+**第三、四行的共同点是「必须二选一，选错有代价」**——这类问题几乎总能写成最小割。
+
+**霍尔定理给了匹配存在性的一个判据：**
+
+```text
+二分图左侧每个子集 S 都满足 |N(S)| ≥ |S|  ⟺  存在覆盖左侧的完美匹配
+```
+
+**它的用法通常是反着来的**：要证明匹配**不存在**，只需找出一个 $S$ 使 $\lvert N(S)\rvert<\lvert S\rvert$。
+
+```example
+title: 用霍尔定理说明为什么配不上
+step: 三个工人 A B C，A 和 B 都只会岗位 1，C 会岗位 1 和 2
+step: 取 $S=\lbrace A,B\rbrace$，$N(S)=\lbrace 1\rbrace$
+step: $\lvert N(S)\rvert=1<2=\lvert S\rvert$
+answer: 不存在完美匹配，而且指出了瓶颈：A 和 B 抢同一个岗位
+```
+
+**找出违反霍尔条件的那个 $S$，等于直接给出了"哪里人手不够"的诊断**——这比只回答"配不上"有用得多。
 
 ## 五、自测清单
 

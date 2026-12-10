@@ -1418,8 +1418,377 @@ def d_la_dep():
     return f.wrap()
 
 
+# ==================== 离散：DFA 状态转移 ====================
+def d_ds_dfa():
+    f = Fig()
+    f.text(300, 20, '接受「含偶数个 1」的 DFA', 13, TXT, 'middle', '600')
+    cx = [180, 420]
+    cy = 120
+    for i, (x, lab, acc) in enumerate(((180, 'q₀', True), (420, 'q₁', False))):
+        f.add((x - 36, cy - 36, x + 36, cy + 36),
+              '<circle cx="%s" cy="%s" r="34" fill="none" stroke="%s" stroke-width="1.8"/>'
+              % (n(x), n(cy), ACC if acc else STRONG))
+        if acc:
+            f.add((x - 40, cy - 40, x + 40, cy + 40),
+                  '<circle cx="%s" cy="%s" r="39" fill="none" stroke="%s" stroke-width="1.5"/>' % (n(x), n(cy), ACC))
+        f.text(x, cy + 5, lab, 14, ACC if acc else TXT, 'middle', '600')
+    f.arrow(72, 120, 136, 120, MUT, 1.8, 9)
+    f.text(68, 110, '起始', 11, MUT, 'end')
+    f.add((144, 48, 456, 96),
+          '<path d="M 206 100 Q 300 44 394 100" fill="none" stroke="%s" stroke-width="1.7"/>' % TEA)
+    f.head(394, 100, 58, TEA, 8)
+    f.text(300, 50, '读到 1', 11.5, TEA, 'middle', '600')
+    f.add((144, 144, 456, 192),
+          '<path d="M 394 140 Q 300 196 206 140" fill="none" stroke="%s" stroke-width="1.7"/>' % TEA)
+    f.head(206, 140, 238, TEA, 8)
+    f.text(300, 190, '读到 1', 11.5, TEA, 'middle', '600')
+    f.add((126, 68, 180, 122),
+          '<path d="M 156 92 A 22 22 0 1 1 152 124" fill="none" stroke="%s" stroke-width="1.5"/>' % MUT)
+    f.head(152, 124, 100, MUT, 7)
+    f.text(118, 78, '读到 0', 11, MUT, 'end')
+    f.add((420, 68, 476, 122),
+          '<path d="M 444 92 A 22 22 0 1 0 448 124" fill="none" stroke="%s" stroke-width="1.5"/>' % MUT)
+    f.head(448, 124, 80, MUT, 7)
+    f.text(482, 78, '读到 0', 11, MUT, 'start')
+    f.text(180, 236, '接受态：1 的个数为偶', 11, ACC, 'middle')
+    f.text(420, 236, '非接受态：1 的个数为奇', 11, MUT, 'middle')
+    f.text(300, 268, '有限状态只记得住「奇偶」这一位，记不住「数了多少个」', 11.5, MUT, 'middle')
+    f.text(300, 290, '这正是 0ⁿ1ⁿ 不是正则语言的原因', 11.5, TXT, 'middle', '600')
+    return f.wrap()
+
+
+# ==================== 离散：离散数学的四块地图 ====================
+def d_ds_map():
+    f = Fig()
+    f.text(300, 20, '四块内容，都在回答「有限对象怎么数、怎么连、怎么证」', 13, TXT, 'middle', '600')
+    cfg = [('逻辑与证明', '命题 · 量词 · 证明方法', '回答「这句话对不对」', ACC),
+           ('集合与关系', '集合 · 关系 · 函数 · 等价类', '回答「怎么把对象分组」', TEA),
+           ('图论与树', '连通 · 路径 · 匹配 · 流', '回答「谁和谁连着」', AMB),
+           ('计数与递推', '排列组合 · 递推 · 生成函数', '回答「一共有多少个」', ACC)]
+    y = 48
+    for a, b, c, col in cfg:
+        f.box(50, y, 150, 50, a, col, 'none', 12.5, TXT)
+        f.text(214, y + 22, b, 11.5, TXT, 'start')
+        f.text(214, y + 40, c, 11, MUT, 'start')
+        y += 62
+    f.text(300, 312, '它们之间互相调用：证明用到计数，计数用到递推，递推常画成图',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 离散：四种计数模型 ====================
+def d_ds_count():
+    f = Fig()
+    f.text(300, 20, '从 n 个里取 k 个：两个问题决定用哪条公式', 13, TXT, 'middle', '600')
+    f.text(178, 58, '顺序重要？', 12.5, TXT, 'middle', '600')
+    f.text(428, 58, '能重复取？', 12.5, TXT, 'middle', '600')
+    cells = [('排列 Aⁿₖ', 'n!/(n−k)!', '是', '否', ACC),
+             ('重复排列 nᵏ', 'nᵏ', '是', '是', TEA),
+             ('组合 Cⁿₖ', 'n!/(k!(n−k)!)', '否', '否', AMB),
+             ('重复组合', 'C(n+k−1, k)', '否', '是', MUT)]
+    y = 78
+    for name, formula, ordr, rep, col in cells:
+        f.box(46, y, 146, 44, name, col, 'none', 12, TXT)
+        f.text(208, y + 27, formula, 12, TXT, 'start', '600')
+        f.text(372, y + 27, ordr, 12, col, 'middle', '600')
+        f.text(470, y + 27, rep, 12, col, 'middle', '600')
+        y += 54
+    f.text(372, 70, '顺序', 11, MUT, 'middle')
+    f.text(470, 70, '重复', 11, MUT, 'middle')
+    f.text(300, 316, '例：从 5 本书取 3 本摆在书架 → 顺序重要、不重复 → A⁵₃ = 60',
+           11.5, MUT, 'middle')
+    f.text(300, 338, '例：从 5 种糖果买 3 颗 → 顺序不重要、可重复 → C(7,3) = 35',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 离散：生成函数把选择变成乘法 ====================
+def d_ds_genfun():
+    f = Fig()
+    f.text(300, 20, '每个物品一个多项式，乘起来就是全部方案', 13, TXT, 'middle', '600')
+    items = [('1 元硬币', '任意多枚', '1 + x + x² + x³ + …', ACC),
+             ('2 元硬币', '任意多枚', '1 + x² + x⁴ + x⁶ + …', TEA),
+             ('5 元硬币', '最多一枚', '1 + x⁵', AMB)]
+    y = 50
+    for a, b, g, col in items:
+        f.box(44, y, 140, 46, a, col, 'none', 12, TXT)
+        f.text(196, y + 20, b, 11, MUT, 'start')
+        f.text(196, y + 38, g, 12, col, 'start', '600')
+        y += 56
+    f.line(44, 222, 556, 222, STRONG, 1.4)
+    f.text(300, 246, '三式相乘，xⁿ 的系数就是「凑出 n 元」的方案数', 12.5, TXT, 'middle', '600')
+    f.text(300, 272, '凑 6 元：展开后 x⁶ 的系数是 5', 12, AMB, 'middle', '600')
+    f.text(300, 294, '1×6 · 1×4+2 · 1×2+2×2 · 2×3 · 1+5', 11.5, MUT, 'middle')
+    f.text(300, 324, '「约束」直接写进每个因子里——这是生成函数最省事的地方', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 离散：度数与握手定理 ====================
+def d_ds_degree():
+    f = Fig()
+    import math as _m
+    f.text(300, 20, '所有点的度数加起来，正好是边数的两倍', 13, TXT, 'middle', '600')
+    pos = {'A': (170, 80), 'B': (300, 62), 'C': (430, 92), 'D': (400, 200), 'E': (210, 198)}
+    edges = [('A', 'B'), ('B', 'C'), ('C', 'D'), ('D', 'E'), ('E', 'A'), ('A', 'C'), ('B', 'E')]
+    for u, v in edges:
+        x1, y1 = pos[u]
+        x2, y2 = pos[v]
+        f.line(x1, y1, x2, y2, STRONG, 1.5)
+    deg = {k: 0 for k in pos}
+    for u, v in edges:
+        deg[u] += 1
+        deg[v] += 1
+    for k, (x, y) in pos.items():
+        f.add((x - 17, y - 17, x + 17, y + 17),
+              '<circle cx="%s" cy="%s" r="16" fill="var(--bg)" stroke="%s" stroke-width="1.8"/>' % (n(x), n(y), ACC))
+        f.text(x, y + 5, k, 12.5, ACC, 'middle', '600')
+        f.text(x, y - 24, 'deg %d' % deg[k], 10.5, MUT, 'middle')
+    f.text(300, 248, '度数和 = 3+3+3+2+3 = 14 = 2 × 7 条边  ✓', 12.5, TXT, 'middle', '600')
+    f.text(300, 274, '推论：度数为奇的顶点必定成双出现，这里是 A B C E 四个', 11.5, MUT, 'middle')
+    f.text(300, 296, '每条边给两端各加 1，所以总和一定是偶数', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 离散：真值表到电路 ====================
+def d_ds_logic():
+    f = Fig()
+    f.text(300, 20, '真值表 → 主析取范式 → 电路，是机械的三步', 13, TXT, 'middle', '600')
+    hdr = ['p', 'q', 'p→q']
+    rows = [('0', '0', '1'), ('0', '1', '1'), ('1', '0', '0'), ('1', '1', '1')]
+    x0, y0 = 52, 54
+    for j, h in enumerate(hdr):
+        f.text(x0 + 30 + j * 56, y0 + 16, h, 12, TXT, 'middle', '600')
+    for i, r in enumerate(rows):
+        yy = y0 + 28 + i * 30
+        mark = r[2] == '1'
+        if mark:
+            f.add((x0, yy, x0 + 170, yy + 26),
+                  '<rect x="%s" y="%s" width="170" height="26" rx="4" fill="%s" opacity="0.12" stroke="none"/>'
+                  % (n(x0), n(yy), ACC))
+        for j, v in enumerate(r):
+            f.text(x0 + 30 + j * 56, yy + 18, v, 12, ACC if mark else MUT, 'middle')
+    f.text(x0 + 85, y0 + 166, '取结果为 1 的三行', 11, ACC, 'middle', '600')
+    f.arrow(240, 128, 290, 128, MUT, 1.6, 9)
+    f.text(300, 76, '每行写一个小项：', 11.5, TXT, 'start', '600')
+    f.text(300, 100, '¬p∧¬q', 12, ACC, 'start')
+    f.text(300, 122, '¬p∧q', 12, ACC, 'start')
+    f.text(300, 144, 'p∧q', 12, ACC, 'start')
+    f.text(300, 176, '或起来：', 11.5, TXT, 'start', '600')
+    f.text(300, 198, '(¬p∧¬q) ∨ (¬p∧q) ∨ (p∧q)', 12, TEA, 'start', '600')
+    f.text(300, 222, '化简后 = ¬p ∨ q', 12.5, AMB, 'start', '600')
+    f.text(300, 262, '这正是「蕴含」的等值式', 11.5, MUT, 'start')
+    f.text(300, 294, '任何真值表都能这样还原成公式——所以「与或非」是功能完备的',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 离散：题型判断入口 ====================
+def d_ds_route():
+    f = Fig()
+    f.text(300, 20, '离散题的分流：先认对象，再选工具', 13, TXT, 'middle', '600')
+    rows = [('出现「所有 / 存在」', '翻成量词，注意否定要换量词', ACC),
+            ('出现「有多少种」', '先判顺序和重复，再套计数公式', TEA),
+            ('出现「能否连通 / 最短」', '画成图，数度数或跑 BFS', AMB),
+            ('出现「第 n 项」', '写递推，再解特征方程或用生成函数', ACC),
+            ('出现「证明不可能」', '反证、抽屉、不变量，三选一', TEA)]
+    y = 46
+    for a, b, col in rows:
+        f.box(48, y, 192, 42, a, col, 'none', 11.5, TXT)
+        f.arrow(244, y + 21, 274, y + 21, MUT, 1.3, 7)
+        f.text(284, y + 26, b, 11.5, MUT, 'start')
+        y += 52
+    f.text(300, 326, '最后一行最常被忘：「证明做不到」几乎总是找一个不变量',
+           11.5, TXT, 'middle', '600')
+    return f.wrap()
+
+
+# ==================== 离散：最大流最小割 ====================
+def d_ds_flow():
+    f = Fig()
+    f.text(300, 20, '最大流 = 最小割：瓶颈在哪，上限就在哪', 13, TXT, 'middle', '600')
+    pos = {'s': (70, 140), 'a': (210, 72), 'b': (210, 208), 'c': (380, 72), 'd': (380, 208), 't': (520, 140)}
+    edges = [('s', 'a', 10), ('s', 'b', 8), ('a', 'c', 6), ('a', 'd', 4),
+             ('b', 'd', 9), ('c', 't', 7), ('d', 't', 5)]
+    cut = {('a', 'c'), ('a', 'd'), ('b', 'd')}
+    for u, v, c in edges:
+        x1, y1 = pos[u]
+        x2, y2 = pos[v]
+        col = AMB if (u, v) in cut else STRONG
+        f.arrow(x1, y1, x2, y2, col, 2.0 if (u, v) in cut else 1.4, 8)
+        f.text((x1 + x2) / 2, (y1 + y2) / 2 - 7, str(c), 11, col, 'middle', '600')
+    for k, (x, y) in pos.items():
+        col = ACC if k in 'st' else STRONG
+        f.add((x - 18, y - 18, x + 18, y + 18),
+              '<circle cx="%s" cy="%s" r="17" fill="var(--bg)" stroke="%s" stroke-width="1.8"/>' % (n(x), n(y), col))
+        f.text(x, y + 5, k, 12.5, col, 'middle', '600')
+    f.line(290, 36, 290, 248, AMB, 1.6, '7 5')
+    f.text(290, 266, '一条割：容量 6+4+9 = 19', 11.5, AMB, 'middle', '600')
+    f.text(300, 296, '但出口侧更紧：c→t 与 d→t 合计 7+5 = 12，这才是最小割', 11.5, TXT, 'middle', '600')
+    f.text(300, 318, '所以最大流是 12——找瓶颈比一条条增广路地试快得多', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 离散：量词顺序 ====================
+def d_ds_quant():
+    f = Fig()
+    f.text(300, 20, '换一下量词顺序，说的就是两件事', 13, TXT, 'middle', '600')
+    f.box(36, 50, 254, 44, '∀x ∃y  P(x, y)', ACC, 'none', 13, TXT)
+    f.text(163, 114, '每个 x 都能找到配得上它的 y', 11.5, MUT, 'middle')
+    f.text(163, 134, 'y 可以随 x 变', 11.5, ACC, 'middle', '600')
+    for i, (xa, yb) in enumerate(((60, 60), (110, 150), (160, 100))):
+        f.dot(80 + i * 34, 166, 3.2, ACC)
+        f.dot(80 + i * 34 + 10, 206, 3.2, TEA)
+        f.arrow(80 + i * 34, 172, 80 + i * 34 + 10, 200, MUT, 1.1, 6)
+    f.text(163, 230, '三个 x 配了三个不同的 y', 11, MUT, 'middle')
+    f.box(310, 50, 254, 44, '∃y ∀x  P(x, y)', AMB, 'none', 13, TXT)
+    f.text(437, 114, '存在一个 y，对所有 x 都好使', 11.5, MUT, 'middle')
+    f.text(437, 134, 'y 必须是同一个', 11.5, AMB, 'middle', '600')
+    for i in range(3):
+        f.dot(390 + i * 34, 166, 3.2, ACC)
+        f.arrow(390 + i * 34, 172, 437, 200, MUT, 1.1, 6)
+    f.dot(437, 206, 3.4, AMB)
+    f.text(437, 230, '三个 x 共用同一个 y', 11, MUT, 'middle')
+    f.text(300, 266, '后者比前者强：∃y∀x ⟹ ∀x∃y，反过来不成立', 12, TXT, 'middle', '600')
+    f.text(300, 290, '「每个人都有母亲」为真，「有一个人是所有人的母亲」为假', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 离散：三种证明骨架 ====================
+def d_ds_proof():
+    f = Fig()
+    f.text(300, 20, '三种证法，起手式完全不同', 13, TXT, 'middle', '600')
+    cfg = [('直接证明', '假设前提 P', '推导', '得出结论 Q', ACC),
+           ('反证法', '假设 ¬Q 成立', '推导', '导出矛盾', AMB),
+           ('数学归纳', '验 n=1 成立', '设 n=k 成立', '推出 n=k+1', TEA)]
+    y = 48
+    for name, a, b, c, col in cfg:
+        f.text(62, y + 27, name, 12.5, col, 'start', '600')
+        f.box(152, y, 118, 44, a, col, 'none', 11, TXT)
+        f.arrow(274, y + 22, 300, y + 22, MUT, 1.3, 7)
+        f.box(304, y, 90, 44, b, MUT, 'none', 11, TXT)
+        f.arrow(398, y + 22, 424, y + 22, MUT, 1.3, 7)
+        f.box(428, y, 126, 44, c, col, 'none', 11, TXT)
+        y += 62
+    f.text(300, 252, '反证法适合「不存在 / 无理数 / 无穷多」这类否定性命题',
+           11.5, TXT, 'middle', '600')
+    f.text(300, 276, '归纳法适合带自然数参数的命题，但必须验基础步——跳过它能"证明"任何错话',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 离散：递推的展开树 ====================
+def d_ds_recur():
+    f = Fig()
+    f.text(300, 20, 'T(n) = 2T(n/2) + n 的展开树', 13, TXT, 'middle', '600')
+    levels = [(1, 'n', 'n'), (2, 'n/2', 'n'), (4, 'n/4', 'n')]
+    y = 54
+    for cnt, size, total in levels:
+        w = 420.0 / cnt - 10
+        for i in range(cnt):
+            x = 90 + i * (420.0 / cnt)
+            f.box(x, y, w, 36, size, ACC, 'none', 11.5, TXT)
+        f.text(538, y + 23, '合计 ' + total, 11.5, AMB, 'start', '600')
+        y += 54
+    f.text(300, y + 2, '⋯⋯  共 log₂n 层  ⋯⋯', 12, MUT, 'middle')
+    f.text(538, y + 2, '每层都是 n', 11.5, AMB, 'start', '600')
+    f.line(80, y + 22, 600, y + 22, STRONG, 1.4)
+    f.text(300, y + 46, 'T(n) = n × log₂n = Θ(n log n)', 13, TXT, 'middle', '600')
+    f.text(300, y + 72, '归并排序正是这个式子；换成 2T(n/2)+1 则每层减半，结果是 Θ(n)',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 离散：等价关系就是划分 ====================
+def d_ds_equiv():
+    f = Fig()
+    f.text(300, 20, '等价关系与划分是同一件事的两种说法', 13, TXT, 'middle', '600')
+    f.add((40, 46, 268, 250),
+          '<rect x="44" y="52" width="220" height="192" rx="14" fill="none" stroke="%s" stroke-width="1.5"/>' % STRONG)
+    f.text(154, 44, '集合 S = {0,1,…,8}', 11.5, MUT, 'middle')
+    groups = [('[0] = {0,3,6}', ACC, 76), ('[1] = {1,4,7}', TEA, 136), ('[2] = {2,5,8}', AMB, 196)]
+    for lab, col, yy in groups:
+        f.add((60, yy - 18, 252, yy + 22),
+              '<rect x="62" y="%s" width="186" height="40" rx="10" fill="%s" opacity="0.12" stroke="%s" stroke-width="1.3"/>'
+              % (n(yy - 16), col, col))
+        f.text(155, yy + 9, lab, 12, col, 'middle', '600')
+    f.text(154, 268, '模 3 同余的三个等价类', 11.5, TXT, 'middle', '600')
+    f.text(400, 72, '三条性质各对应一件事', 12.5, TXT, 'middle', '600')
+    pairs = [('自反 a~a', '每个元素都在自己的类里'),
+             ('对称 a~b⇒b~a', '同类关系不分先后'),
+             ('传递 a~b,b~c⇒a~c', '类不会"串门"，所以互不相交')]
+    yy = 106
+    for a, b in pairs:
+        f.text(300, yy, a, 12, ACC, 'start', '600')
+        f.text(300, yy + 20, b, 11, MUT, 'start')
+        yy += 52
+    f.text(300, 290, '缺任何一条，"类"就会重叠或漏掉元素，不再是划分', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 离散：容斥原理 ====================
+def d_ds_incl():
+    f = Fig()
+    f.text(300, 20, '容斥：加多了就减回去', 13, TXT, 'middle', '600')
+    cx, cy, r = 246, 150, 76
+    f.add((cx - r, cy - r, cx + r + 108, cy + r),
+          '<circle cx="%s" cy="%s" r="%s" fill="%s" opacity="0.14" stroke="%s" stroke-width="1.6"/>'
+          % (n(cx), n(cy), n(r), ACC, ACC))
+    f.add((cx + 108 - r, cy - r, cx + 108 + r, cy + r),
+          '<circle cx="%s" cy="%s" r="%s" fill="%s" opacity="0.14" stroke="%s" stroke-width="1.6"/>'
+          % (n(cx + 108), n(cy), n(r), TEA, TEA))
+    f.text(cx - 34, cy + 5, '|A| = 30', 12, ACC, 'middle', '600')
+    f.text(cx + 142, cy + 5, '|B| = 25', 12, TEA, 'middle', '600')
+    f.text(cx + 54, cy + 5, '12', 12.5, AMB, 'middle', '600')
+    f.text(cx + 54, cy + 24, '交集', 10.5, AMB, 'middle')
+    f.text(300, 252, '直接相加 30 + 25 = 55，但中间那 12 个被数了两遍', 11.5, MUT, 'middle')
+    f.text(300, 276, '|A ∪ B| = 30 + 25 − 12 = 43', 13, TXT, 'middle', '600')
+    f.text(300, 302, '三个集合时要「加单个 − 加两两 + 加三个」，符号交错', 11.5, MUT, 'middle')
+    return f.wrap()
+
+
+# ==================== 离散：树的三种遍历 ====================
+def d_ds_tree():
+    f = Fig()
+    f.text(300, 20, '同一棵树，三种遍历访问顺序不同', 13, TXT, 'middle', '600')
+    pos = {'A': (300, 60), 'B': (210, 128), 'C': (390, 128),
+           'D': (160, 196), 'E': (260, 196), 'F': (440, 196)}
+    edges = [('A', 'B'), ('A', 'C'), ('B', 'D'), ('B', 'E'), ('C', 'F')]
+    for u, v in edges:
+        f.line(pos[u][0], pos[u][1] + 16, pos[v][0], pos[v][1] - 16, STRONG, 1.5)
+    for k, (x, y) in pos.items():
+        f.add((x - 17, y - 17, x + 17, y + 17),
+              '<circle cx="%s" cy="%s" r="16" fill="var(--bg)" stroke="%s" stroke-width="1.8"/>' % (n(x), n(y), ACC))
+        f.text(x, y + 5, k, 12.5, ACC, 'middle', '600')
+    rows = [('前序（根左右）', 'A B D E C F', '复制一棵树', ACC),
+            ('中序（左根右）', 'D B E A C F', '二叉搜索树得到有序序列', TEA),
+            ('后序（左右根）', 'D E B F C A', '释放内存、算表达式值', AMB)]
+    y = 238
+    for a, b, c, col in rows:
+        f.text(76, y, a, 11.5, col, 'start', '600')
+        f.text(228, y, b, 12, TXT, 'start', '600')
+        f.text(350, y, c, 11, MUT, 'start')
+        y += 26
+    f.text(300, 336, '三者只差「根在什么时候访问」，左右子树的先后始终不变',
+           11.5, MUT, 'middle')
+    return f.wrap()
+
+
 # ==================== 登记表 ====================
 FIGURES = {
+    'lisan/tree': [(('## 二、',), d_ds_tree)],
+    'lisan/set': [(('## 三、',), d_ds_incl)],
+    'lisan/relation': [(('## 四、',), d_ds_equiv)],
+    'lisan/recurrence': [(('## 一、',), d_ds_recur)],
+    'lisan/proof': [(('## 一、',), d_ds_proof)],
+    'lisan/predicate': [(('## 四、',), d_ds_quant)],
+    'lisan/network': [(('## 二、',), d_ds_flow)],
+    'lisan/map': [(('## 三、',), d_ds_route)],
+    'lisan/logic': [(('## 二、',), d_ds_logic)],
+    'lisan/graph': [(('## 一、',), d_ds_degree)],
+    'lisan/generating': [(('## 一、',), d_ds_genfun)],
+    'lisan/count': [(('## 一、',), d_ds_count)],
+    'lisan/bridge': [(('## 四、',), d_ds_map)],
+    'lisan/automata': [(('## 一、',), d_ds_dfa)],
     'xiandai/vector': [(('## 二、',), d_la_dep)],
     'xiandai/system': [(('## 三、',), d_la_solset)],
     'xiandai/space': [(('## 二、',), d_la_dim)],

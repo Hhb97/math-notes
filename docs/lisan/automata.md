@@ -15,6 +15,34 @@ tags: [自动机, 正则语言, DFA, 形式语言, 进阶]
 
 判断一个 0-1 串里 1 的个数是奇数还是偶数，只需要两个状态——这就是有限状态机的核心思想：**状态是历史的压缩**。
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 502.32 316.27" width="502.32" height="316.27" style="max-width:502.32px"><g transform="translate(-30,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">接受「含偶数个 1」的 DFA</text></g>
+<g transform="translate(-30,7.05)"><circle cx="180" cy="120" r="34" fill="none" stroke="var(--accent)" stroke-width="1.8"/></g>
+<g transform="translate(-30,7.05)"><circle cx="180" cy="120" r="39" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-30,7.05)"><text x="180" y="125" font-size="14" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">q₀</text></g>
+<g transform="translate(-30,7.05)"><circle cx="420" cy="120" r="34" fill="none" stroke="var(--border-strong)" stroke-width="1.8"/></g>
+<g transform="translate(-30,7.05)"><text x="420" y="125" font-size="14" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">q₁</text></g>
+<g transform="translate(-30,7.05)"><line x1="72" y1="120" x2="129.25" y2="120" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round"/></g>
+<g transform="translate(-30,7.05)"><path d="M 136 120 L 127.64 123.34 L 127.64 116.66 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-30,7.05)"><text x="68" y="110" font-size="11" fill="var(--muted)" stroke="none" text-anchor="end">起始</text></g>
+<g transform="translate(-30,7.05)"><path d="M 206 100 Q 300 44 394 100" fill="none" stroke="var(--teal)" stroke-width="1.7"/></g>
+<g transform="translate(-30,7.05)"><path d="M 394 100 L 387.55 95.27 L 392.58 92.13 Z" fill="var(--teal)" stroke="none"/></g>
+<g transform="translate(-30,7.05)"><text x="300" y="50" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">读到 1</text></g>
+<g transform="translate(-30,7.05)"><path d="M 394 140 Q 300 196 206 140" fill="none" stroke="var(--teal)" stroke-width="1.7"/></g>
+<g transform="translate(-30,7.05)"><path d="M 206 140 L 212.45 144.73 L 207.42 147.87 Z" fill="var(--teal)" stroke="none"/></g>
+<g transform="translate(-30,7.05)"><text x="300" y="190" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">读到 1</text></g>
+<g transform="translate(-30,7.05)"><path d="M 156 92 A 22 22 0 1 1 152 124" fill="none" stroke="var(--muted)" stroke-width="1.5"/></g>
+<g transform="translate(-30,7.05)"><path d="M 152 124 L 150.57 117.15 L 155.69 118.05 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-30,7.05)"><text x="118" y="78" font-size="11" fill="var(--muted)" stroke="none" text-anchor="end">读到 0</text></g>
+<g transform="translate(-30,7.05)"><path d="M 444 92 A 22 22 0 1 0 448 124" fill="none" stroke="var(--muted)" stroke-width="1.5"/></g>
+<g transform="translate(-30,7.05)"><path d="M 448 124 L 444.31 118.05 L 449.43 117.15 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-30,7.05)"><text x="482" y="78" font-size="11" fill="var(--muted)" stroke="none" text-anchor="start">读到 0</text></g>
+<g transform="translate(-30,7.05)"><text x="180" y="236" font-size="11" fill="var(--accent)" stroke="none" text-anchor="middle">接受态：1 的个数为偶</text></g>
+<g transform="translate(-30,7.05)"><text x="420" y="236" font-size="11" fill="var(--muted)" stroke="none" text-anchor="middle">非接受态：1 的个数为奇</text></g>
+<g transform="translate(-30,7.05)"><text x="300" y="268" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">有限状态只记得住「奇偶」这一位，记不住「数了多少个」</text></g>
+<g transform="translate(-30,7.05)"><text x="300" y="290" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">这正是 0ⁿ1ⁿ 不是正则语言的原因</text></g></svg>
+```
+
 ```defs
 五元组 | $M=(Q,\Sigma,\delta,q_0,F)$ | 状态集、字母表、转移函数、起始状态、接受状态集
 DFA | $\delta:Q\times\Sigma\to Q$ | 每个状态每个输入恰好一条出边
@@ -100,6 +128,40 @@ answer: 该语言不是正则语言
 
 > [!TIP] 学完能做什么
 > 正则表达式引擎、词法分析器、协议状态机、硬件控制器，本质都是有限自动机。理解了状态爆炸，就理解了为什么复杂规则不要硬写正则。
+
+**三者的表达力完全相同，但大小可以差指数级。**
+
+| 模型 | 描述什么 | 转成 DFA 的代价 |
+| --- | --- | --- |
+| 正则表达式 | 模式 | 可能指数爆炸 |
+| NFA | 带猜测的自动机 | 子集构造，最坏 $2^n$ |
+| DFA | 确定的状态机 | — |
+
+```example
+title: 子集构造的指数爆炸，一个具体的族
+step: 取语言「倒数第 $n$ 个字符是 1」，字母表 $\lbrace 0,1\rbrace$
+step: NFA 只要 $n+1$ 个状态：猜一个位置，然后数 $n$ 步
+step: DFA 必须记住最近 $n$ 个字符，否则无法判断
+step: 最近 $n$ 个字符共有 $2^n$ 种，每种都要是不同状态
+answer: $n=20$ 时 NFA 用 21 个状态，DFA 需要 1048576 个——这是下界，不是实现不好
+```
+
+**所以正则引擎有两条路线：**
+
+```text
+DFA 引擎（grep、RE2）     匹配一定是 O(文本长度)，但不支持反向引用
+回溯引擎（PCRE、Java）    功能多，但最坏情况指数时间
+```
+
+**后者会导致真实的线上事故**。经典的灾难性回溯模式：
+
+```text
+正则 (a+)+$ 碰上输入 "aaaaaaaaaaaaaaaaaaaaX"
+引擎要尝试所有把 a 串切成若干段的方式，共 2^n 种
+20 个 a 就要几秒，30 个 a 要几十分钟
+```
+
+**这叫 ReDoS**，是一类真实的拒绝服务漏洞。防法有两条：用 RE2 这类保证线性时间的引擎，或者给正则匹配加超时。**认出 `(x+)+`、`(x*)*`、`(x|x)*` 这三种嵌套量词形状，是代码审查时的基本功。**
 
 ```quiz
 choice | 判断「二进制串中 1 的个数为偶数」至少需要几个状态 | 2 ;; 1 ;; 3 ;; 无穷多 | A | 只需记「偶数 / 奇数」两种状态，起始为偶数。

@@ -79,6 +79,27 @@ answer: 不是等价关系，是自反且传递的偏序关系
 
 关系 $R$ 的三条性质决定它的用途：
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454.5 316.27" width="454.5" height="316.27" style="max-width:454.5px"><g transform="translate(-24,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">等价关系与划分是同一件事的两种说法</text></g>
+<g transform="translate(-24,7.05)"><rect x="44" y="52" width="220" height="192" rx="14" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/></g>
+<g transform="translate(-24,7.05)"><text x="154" y="44" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">集合 S = {0,1,…,8}</text></g>
+<g transform="translate(-24,7.05)"><rect x="62" y="60" width="186" height="40" rx="10" fill="var(--accent)" opacity="0.12" stroke="var(--accent)" stroke-width="1.3"/></g>
+<g transform="translate(-24,7.05)"><text x="155" y="85" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">[0] = {0,3,6}</text></g>
+<g transform="translate(-24,7.05)"><rect x="62" y="120" width="186" height="40" rx="10" fill="var(--teal)" opacity="0.12" stroke="var(--teal)" stroke-width="1.3"/></g>
+<g transform="translate(-24,7.05)"><text x="155" y="145" font-size="12" fill="var(--teal)" stroke="none" text-anchor="middle" font-weight="600">[1] = {1,4,7}</text></g>
+<g transform="translate(-24,7.05)"><rect x="62" y="180" width="186" height="40" rx="10" fill="var(--amber)" opacity="0.12" stroke="var(--amber)" stroke-width="1.3"/></g>
+<g transform="translate(-24,7.05)"><text x="155" y="205" font-size="12" fill="var(--amber)" stroke="none" text-anchor="middle" font-weight="600">[2] = {2,5,8}</text></g>
+<g transform="translate(-24,7.05)"><text x="154" y="268" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">模 3 同余的三个等价类</text></g>
+<g transform="translate(-24,7.05)"><text x="400" y="72" font-size="12.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">三条性质各对应一件事</text></g>
+<g transform="translate(-24,7.05)"><text x="300" y="106" font-size="12" fill="var(--accent)" stroke="none" text-anchor="start" font-weight="600">自反 a~a</text></g>
+<g transform="translate(-24,7.05)"><text x="300" y="126" font-size="11" fill="var(--muted)" stroke="none" text-anchor="start">每个元素都在自己的类里</text></g>
+<g transform="translate(-24,7.05)"><text x="300" y="158" font-size="12" fill="var(--accent)" stroke="none" text-anchor="start" font-weight="600">对称 a~b⇒b~a</text></g>
+<g transform="translate(-24,7.05)"><text x="300" y="178" font-size="11" fill="var(--muted)" stroke="none" text-anchor="start">同类关系不分先后</text></g>
+<g transform="translate(-24,7.05)"><text x="300" y="210" font-size="12" fill="var(--accent)" stroke="none" text-anchor="start" font-weight="600">传递 a~b,b~c⇒a~c</text></g>
+<g transform="translate(-24,7.05)"><text x="300" y="230" font-size="11" fill="var(--muted)" stroke="none" text-anchor="start">类不会"串门"，所以互不相交</text></g>
+<g transform="translate(-24,7.05)"><text x="300" y="290" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">缺任何一条，"类"就会重叠或漏掉元素，不再是划分</text></g></svg>
+```
+
 ```defs
 自反 | $\forall x,\ (x,x)\in R$ | 等价关系、偏序都要
 对称 | $(x,y)\in R\Rightarrow(y,x)\in R$ | 等价关系需要
@@ -104,6 +125,37 @@ answer: 三个等价类正好把整数集划分开
 
 - 判断关系性质：在关系矩阵上看对角线与对称性，在关系图上看自环与双向边。
 - 传递闭包用 Warshall 算法（$R$ 的矩阵反复「或」上自身平方）最稳。
+
+**三条性质缺一条会怎样，各举一例。**
+
+| 关系 | 自反 | 对称 | 传递 | 能分类吗 |
+| --- | --- | --- | --- | --- |
+| 「模 3 同余」 | ✓ | ✓ | ✓ | **能**，分成 3 类 |
+| 「相差不超过 1」 | ✓ | ✓ | ✗ | 不能，类会互相重叠 |
+| 「小于」 | ✗ | ✗ | ✓ | 不能 |
+| 「是……的朋友」 | ✓ | ✓ | ✗ | 不能，朋友的朋友不一定是朋友 |
+
+```example
+title: 传递性断了会发生什么
+step: 取关系「$\lvert a-b\rvert\le 1$」，在 $\lbrace 1,2,3\rbrace$ 上
+step: $1\sim 2$，$2\sim 3$，但 $1\not\sim 3$
+step: 若硬要分类：1 的"类"是 $\lbrace1,2\rbrace$，2 的"类"是 $\lbrace1,2,3\rbrace$
+step: 两个类不相等也不互斥 → 不是划分
+answer: 传递性正是保证「类要么相同要么不交」的那一条
+```
+
+**等价关系 ↔ 划分的对应是一一的**，这是离散里最常用的结构性结论之一。它的实际用处是：**想对一堆对象分类时，先检查你定义的"相似"是不是等价关系。** 不是的话，分类就会出现歧义。
+
+**几个常见的等价关系，以及它们的商集：**
+
+```text
+整数模 n 同余        → Z/nZ，n 个剩余类，是密码学的基础
+向量相差一个子空间    → 商空间，线代里的 V/W
+图的同构             → 同构类，图论计数的对象
+进程状态的双模拟      → 行为等价，验证里用来化简状态空间
+```
+
+**最后一行是个实用例子**：模型检查时状态空间可能上亿，但很多状态"行为上无法区分"。按双模拟等价把它们合并成一个，状态数常常能降几个数量级——**而这个合并之所以安全，正是因为双模拟是等价关系，商集良定义。**
 
 ## 五、自测清单
 

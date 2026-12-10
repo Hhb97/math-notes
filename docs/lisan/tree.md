@@ -45,6 +45,37 @@ answer: 该图是树
 方法 | Prim 算法 | 从某顶点出发，每次选连接已选与未选顶点的最小边
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 427 362.27" width="427" height="362.27" style="max-width:427px"><g transform="translate(-60,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">同一棵树，三种遍历访问顺序不同</text></g>
+<g transform="translate(-60,7.05)"><line x1="300" y1="76" x2="210" y2="112" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-60,7.05)"><line x1="300" y1="76" x2="390" y2="112" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-60,7.05)"><line x1="210" y1="144" x2="160" y2="180" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-60,7.05)"><line x1="210" y1="144" x2="260" y2="180" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-60,7.05)"><line x1="390" y1="144" x2="440" y2="180" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/></g>
+<g transform="translate(-60,7.05)"><circle cx="300" cy="60" r="16" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/></g>
+<g transform="translate(-60,7.05)"><text x="300" y="65" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">A</text></g>
+<g transform="translate(-60,7.05)"><circle cx="210" cy="128" r="16" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/></g>
+<g transform="translate(-60,7.05)"><text x="210" y="133" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">B</text></g>
+<g transform="translate(-60,7.05)"><circle cx="390" cy="128" r="16" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/></g>
+<g transform="translate(-60,7.05)"><text x="390" y="133" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">C</text></g>
+<g transform="translate(-60,7.05)"><circle cx="160" cy="196" r="16" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/></g>
+<g transform="translate(-60,7.05)"><text x="160" y="201" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">D</text></g>
+<g transform="translate(-60,7.05)"><circle cx="260" cy="196" r="16" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/></g>
+<g transform="translate(-60,7.05)"><text x="260" y="201" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">E</text></g>
+<g transform="translate(-60,7.05)"><circle cx="440" cy="196" r="16" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/></g>
+<g transform="translate(-60,7.05)"><text x="440" y="201" font-size="12.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">F</text></g>
+<g transform="translate(-60,7.05)"><text x="76" y="238" font-size="11.5" fill="var(--accent)" stroke="none" text-anchor="start" font-weight="600">前序（根左右）</text></g>
+<g transform="translate(-60,7.05)"><text x="228" y="238" font-size="12" fill="var(--text)" stroke="none" text-anchor="start" font-weight="600">A B D E C F</text></g>
+<g transform="translate(-60,7.05)"><text x="350" y="238" font-size="11" fill="var(--muted)" stroke="none" text-anchor="start">复制一棵树</text></g>
+<g transform="translate(-60,7.05)"><text x="76" y="264" font-size="11.5" fill="var(--teal)" stroke="none" text-anchor="start" font-weight="600">中序（左根右）</text></g>
+<g transform="translate(-60,7.05)"><text x="228" y="264" font-size="12" fill="var(--text)" stroke="none" text-anchor="start" font-weight="600">D B E A C F</text></g>
+<g transform="translate(-60,7.05)"><text x="350" y="264" font-size="11" fill="var(--muted)" stroke="none" text-anchor="start">二叉搜索树得到有序序列</text></g>
+<g transform="translate(-60,7.05)"><text x="76" y="290" font-size="11.5" fill="var(--amber)" stroke="none" text-anchor="start" font-weight="600">后序（左右根）</text></g>
+<g transform="translate(-60,7.05)"><text x="228" y="290" font-size="12" fill="var(--text)" stroke="none" text-anchor="start" font-weight="600">D E B F C A</text></g>
+<g transform="translate(-60,7.05)"><text x="350" y="290" font-size="11" fill="var(--muted)" stroke="none" text-anchor="start">释放内存、算表达式值</text></g>
+<g transform="translate(-60,7.05)"><text x="300" y="336" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">三者只差「根在什么时候访问」，左右子树的先后始终不变</text></g></svg>
+```
+
 ```math
 label: 生成树的规模
 \text{任何生成树都有 }n-1\text{ 条边（}n\text{ 为顶点数）}
@@ -106,6 +137,41 @@ answer: 频率高的字符码短，平均码长最小
 
 - 判断是否为树：连通 + 边数 = 顶点数 − 1，两条都查。
 - 生成树计数可用矩阵树定理（拉普拉斯矩阵的任一余子式）。
+
+**树的三个等价定义，用哪个取决于你手上有什么。**
+
+| 定义 | 验证代价 | 什么时候用 |
+| --- | --- | --- |
+| 连通且无环 | 要跑一次搜索 | 定义本身 |
+| 连通且 $\lvert E\rvert=\lvert V\rvert-1$ | **数一下就行** | 最省事 |
+| 任意两点间有唯一路径 | 概念性 | 用来推性质 |
+
+```example
+title: 用边数快速排除
+step: 一个图有 10 个顶点、12 条边，问它是不是树
+step: 树要求 $E=V-1=9$，现在有 12 条
+step: 多了 3 条 → 至少有 3 个独立的环
+answer: 不是树。连搜索都不用跑，数边就够了
+```
+
+**生成树的两个经典算法，适用场景不同：**
+
+```text
+Kruskal：按边权从小到大加，不成环就要    → 边稀疏时快，O(E log E)
+Prim：  从一个点开始，每次加最近的点    → 边稠密时快，O(V²) 或 O(E + V log V)
+```
+
+**两者都是贪心，而且都正确**——这在算法里不常见。原因是最小生成树有**割性质**：任何一个割里权最小的边一定在某棵最小生成树中。两个算法都在反复利用这一条，只是选割的方式不同。
+
+```example
+title: 一个边权相同就会出问题的误解
+step: 若所有边权互不相同，最小生成树**唯一**
+step: 若有相同权值，可能有多棵最小生成树，但总权重一样
+step: 所以两个算法在有重复权值时可能给出不同的树
+answer: 结果不同不是 bug——题目若要求"输出最小生成树"，任何一棵都对
+```
+
+**树在计算机里为什么无处不在？** 因为 $E=V-1$ 意味着**结构最省**：用最少的边保持连通。文件系统、DOM、语法树、索引（B 树）、决策树，都在利用这同一个性质——**加一条边就有环，减一条边就断开，树正好卡在这个临界点上。**
 
 ## 五、自测清单
 

@@ -58,6 +58,36 @@ answer: 边数 12，且不能一笔画
 注意 | 初始条件 | 递推式与初始条件要配套
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 352.27" width="452" height="352.27" style="max-width:452px"><g transform="translate(-32,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">离散题的分流：先认对象，再选工具</text></g>
+<g transform="translate(-32,7.05)"><rect x="48" y="46" width="192" height="42" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-32,7.05)"><text x="144" y="71.03" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">出现「所有 / 存在」</text></g>
+<g transform="translate(-32,7.05)"><line x1="244" y1="67" x2="268.75" y2="67" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-32,7.05)"><path d="M 274 67 L 267.5 69.6 L 267.5 64.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-32,7.05)"><text x="284" y="72" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">翻成量词，注意否定要换量词</text></g>
+<g transform="translate(-32,7.05)"><rect x="48" y="98" width="192" height="42" rx="9" fill="none" stroke="var(--teal)" stroke-width="1.5"/></g>
+<g transform="translate(-32,7.05)"><text x="144" y="123.03" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">出现「有多少种」</text></g>
+<g transform="translate(-32,7.05)"><line x1="244" y1="119" x2="268.75" y2="119" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-32,7.05)"><path d="M 274 119 L 267.5 121.6 L 267.5 116.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-32,7.05)"><text x="284" y="124" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">先判顺序和重复，再套计数公式</text></g>
+<g transform="translate(-32,7.05)"><rect x="48" y="150" width="192" height="42" rx="9" fill="none" stroke="var(--amber)" stroke-width="1.5"/></g>
+<g transform="translate(-32,7.05)"><text x="144" y="175.03" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">出现「能否连通 / 最短」</text></g>
+<g transform="translate(-32,7.05)"><line x1="244" y1="171" x2="268.75" y2="171" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-32,7.05)"><path d="M 274 171 L 267.5 173.6 L 267.5 168.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-32,7.05)"><text x="284" y="176" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">画成图，数度数或跑 BFS</text></g>
+<g transform="translate(-32,7.05)"><rect x="48" y="202" width="192" height="42" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/></g>
+<g transform="translate(-32,7.05)"><text x="144" y="227.03" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">出现「第 n 项」</text></g>
+<g transform="translate(-32,7.05)"><line x1="244" y1="223" x2="268.75" y2="223" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-32,7.05)"><path d="M 274 223 L 267.5 225.6 L 267.5 220.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-32,7.05)"><text x="284" y="228" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">写递推，再解特征方程或用生成函数</text></g>
+<g transform="translate(-32,7.05)"><rect x="48" y="254" width="192" height="42" rx="9" fill="none" stroke="var(--teal)" stroke-width="1.5"/></g>
+<g transform="translate(-32,7.05)"><text x="144" y="279.02" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">出现「证明不可能」</text></g>
+<g transform="translate(-32,7.05)"><line x1="244" y1="275" x2="268.75" y2="275" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/></g>
+<g transform="translate(-32,7.05)"><path d="M 274 275 L 267.5 277.6 L 267.5 272.4 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-32,7.05)"><text x="284" y="280" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">反证、抽屉、不变量，三选一</text></g>
+<g transform="translate(-32,7.05)"><text x="300" y="326" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">最后一行最常被忘：「证明做不到」几乎总是找一个不变量</text></g></svg>
+```
+
 > [!CAUTION] 别把「至少」当成「恰好」
 > 「至少一人」通常用补集计数：总数减去「一人都没有」的情况。直接分类容易漏算或重复。
 
@@ -84,6 +114,35 @@ n+1\text{ 个物体}\Rightarrow\text{鸽巢}
 
 - 大题先画图、列表，把抽象条件变成可见结构。
 - 证明题写清「用哪种方法、对什么量归纳」再动笔。
+
+**最后那类「证明不可能」最需要练，给三个常用不变量。**
+
+```example
+title: 残缺棋盘的多米诺覆盖
+step: 8×8 棋盘去掉对角两个格，能否用 31 个 1×2 多米诺骨牌铺满？
+step: 染色：按国际象棋黑白相间染，对角两格**同色**
+step: 去掉后剩 32 个一色、30 个另一色
+step: 每块骨牌必定盖住一黑一白，31 块盖住 31 黑 31 白
+answer: 32 ≠ 31，不可能。这个"黑白数量差"就是不变量
+```
+
+**三类最常见的不变量：**
+
+| 不变量 | 典型题面 | 怎么找 |
+| --- | --- | --- |
+| **奇偶性** | 翻硬币、走棋盘、交换位置 | 看每步操作改变了什么的奇偶 |
+| **染色 / 分类计数** | 铺砖、覆盖、填格 | 给格子染色，数各色的数量 |
+| **某个量单调不增** | 排序、归约、游戏必胜 | 构造一个只减不增的整数量 |
+
+```example
+title: 第三类的一个例子：15 数码问题
+step: 把空格看作第 16 块，定义「逆序数 + 空格所在行」的奇偶
+step: 每次滑动：横移不改变逆序数，纵移改变逆序数 ±3 或 ±1 且行数变 1
+step: 可以验证这个组合量的奇偶**永远不变**
+answer: 所以只有一半的初始局面可以还原——另一半不是你没找到方法，是真的不可能
+```
+
+**找不变量的通用思路：问「每一步操作保持了什么不变」。** 操作能改变很多东西，但总有一两个量纹丝不动；找到它，再证明起点和终点的这个量不同，就完成了不可能性证明。
 
 ## 五、自测清单
 

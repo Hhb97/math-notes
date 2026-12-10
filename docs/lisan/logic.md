@@ -45,6 +45,40 @@ answer: 关键是先给简单命题命名，再翻译联结词
 定义 | 可满足式 | 至少存在一种赋值使其为真
 ```
 
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 441.69 320.27" width="441.69" height="320.27" style="max-width:441.69px"><g transform="translate(-36,7.05)"><text x="300" y="20" font-size="13" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">真值表 → 主析取范式 → 电路，是机械的三步</text></g>
+<g transform="translate(-36,7.05)"><text x="82" y="70" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">p</text></g>
+<g transform="translate(-36,7.05)"><text x="138" y="70" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">q</text></g>
+<g transform="translate(-36,7.05)"><text x="194" y="70" font-size="12" fill="var(--text)" stroke="none" text-anchor="middle" font-weight="600">p→q</text></g>
+<g transform="translate(-36,7.05)"><rect x="52" y="82" width="170" height="26" rx="4" fill="var(--accent)" opacity="0.12" stroke="none"/></g>
+<g transform="translate(-36,7.05)"><text x="82" y="100" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">0</text></g>
+<g transform="translate(-36,7.05)"><text x="138" y="100" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">0</text></g>
+<g transform="translate(-36,7.05)"><text x="194" y="100" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">1</text></g>
+<g transform="translate(-36,7.05)"><rect x="52" y="112" width="170" height="26" rx="4" fill="var(--accent)" opacity="0.12" stroke="none"/></g>
+<g transform="translate(-36,7.05)"><text x="82" y="130" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">0</text></g>
+<g transform="translate(-36,7.05)"><text x="138" y="130" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">1</text></g>
+<g transform="translate(-36,7.05)"><text x="194" y="130" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">1</text></g>
+<g transform="translate(-36,7.05)"><text x="82" y="160" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">1</text></g>
+<g transform="translate(-36,7.05)"><text x="138" y="160" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">0</text></g>
+<g transform="translate(-36,7.05)"><text x="194" y="160" font-size="12" fill="var(--muted)" stroke="none" text-anchor="middle">0</text></g>
+<g transform="translate(-36,7.05)"><rect x="52" y="172" width="170" height="26" rx="4" fill="var(--accent)" opacity="0.12" stroke="none"/></g>
+<g transform="translate(-36,7.05)"><text x="82" y="190" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">1</text></g>
+<g transform="translate(-36,7.05)"><text x="138" y="190" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">1</text></g>
+<g transform="translate(-36,7.05)"><text x="194" y="190" font-size="12" fill="var(--accent)" stroke="none" text-anchor="middle">1</text></g>
+<g transform="translate(-36,7.05)"><text x="137" y="220" font-size="11" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">取结果为 1 的三行</text></g>
+<g transform="translate(-36,7.05)"><line x1="240" y1="128" x2="283.25" y2="128" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/></g>
+<g transform="translate(-36,7.05)"><path d="M 290 128 L 281.64 131.34 L 281.64 124.66 Z" fill="var(--muted)" stroke="none"/></g>
+<g transform="translate(-36,7.05)"><text x="300" y="76" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="start" font-weight="600">每行写一个小项：</text></g>
+<g transform="translate(-36,7.05)"><text x="300" y="100" font-size="12" fill="var(--accent)" stroke="none" text-anchor="start">¬p∧¬q</text></g>
+<g transform="translate(-36,7.05)"><text x="300" y="122" font-size="12" fill="var(--accent)" stroke="none" text-anchor="start">¬p∧q</text></g>
+<g transform="translate(-36,7.05)"><text x="300" y="144" font-size="12" fill="var(--accent)" stroke="none" text-anchor="start">p∧q</text></g>
+<g transform="translate(-36,7.05)"><text x="300" y="176" font-size="11.5" fill="var(--text)" stroke="none" text-anchor="start" font-weight="600">或起来：</text></g>
+<g transform="translate(-36,7.05)"><text x="300" y="198" font-size="12" fill="var(--teal)" stroke="none" text-anchor="start" font-weight="600">(¬p∧¬q) ∨ (¬p∧q) ∨ (p∧q)</text></g>
+<g transform="translate(-36,7.05)"><text x="300" y="222" font-size="12.5" fill="var(--amber)" stroke="none" text-anchor="start" font-weight="600">化简后 = ¬p ∨ q</text></g>
+<g transform="translate(-36,7.05)"><text x="300" y="262" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="start">这正是「蕴含」的等值式</text></g>
+<g transform="translate(-36,7.05)"><text x="300" y="294" font-size="11.5" fill="var(--muted)" stroke="none" text-anchor="middle">任何真值表都能这样还原成公式——所以「与或非」是功能完备的</text></g></svg>
+```
+
 ```math
 label: $p\to q$ 的真值表
 \begin{array}{c|c|c}p&q&p\to q\\\hline T&T&T\\T&F&F\\F&T&T\\F&F&T\end{array}
@@ -108,6 +142,39 @@ answer: 其实等值——吸收律常常能把「看起来复杂」的式子直
 
 - 判断重言式：化简到只剩 $\mathbf{T}$；或找反例赋值。
 - 逻辑等价与「值相等」是一回事，可以放心地做代数变形。
+
+**从真值表到电路，三步都是机械的。** 以「三人表决，多数通过」为例：
+
+```example
+title: 三变量多数函数的完整推导
+step: 真值表里结果为 1 的行有四行：$(0,1,1),(1,0,1),(1,1,0),(1,1,1)$
+step: 每行写一个小项：$\lnot p\land q\land r$，$p\land\lnot q\land r$，$p\land q\land\lnot r$，$p\land q\land r$
+step: 析取起来得主析取范式
+step: 化简：合并后三项 $(p\land q)\lor(q\land r)\lor(p\land r)$
+answer: 四个与门加一个或门 → 化简后只要三个与门加一个或门，省下一个门
+```
+
+**为什么这个过程保证能走通？** 因为任何真值表都能这样还原——$\lbrace\land,\lor,\lnot\rbrace$ 是**功能完备**的。
+
+**更强的结论：只用一个联结词就够。**
+
+```text
+与非 NAND：  ¬p = p↑p
+             p∧q = (p↑q)↑(p↑q)
+             p∨q = (p↑p)↑(q↑q)
+```
+
+**这就是为什么现实的芯片大量用 NAND 门**：一种门能搭出任何电路，工艺上只需优化一种结构。
+
+**化简的两条常用路线：**
+
+| 方法 | 适用 | 代价 |
+| --- | --- | --- |
+| 等值演算 | 变量少，形式规整 | 靠经验，容易漏 |
+| **卡诺图** | 变量 $\le$ 4 | **机械，保证最简** |
+| Quine–McCluskey | 变量多 | 可编程，但指数时间 |
+
+**逻辑最小化在一般情形是 NP 难的**，所以第三行的指数时间不是算法写得差。**实际 EDA 工具用的是启发式，不追求绝对最简，只追求"足够好且算得完"**——这和前面讲的「近似算法」是同一种妥协。
 
 ## 五、自测清单
 
